@@ -1,0 +1,16 @@
+/* ============================================================
+   CHIP
+   Usado em: Especialidades (card) e WhatsApp (detalhes)
+============================================================ */
+
+.salao-chip {
+    padding: 4px 10px;
+
+    border-radius: 6px;
+
+    background: rgba(255, 255, 255, .05);
+    color: var(--muted);
+
+    font-size: .68rem;
+    font-weight: 600;
+}

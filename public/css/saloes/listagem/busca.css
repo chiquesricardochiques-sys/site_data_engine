@@ -1,0 +1,153 @@
+
+/* ============================================================
+   LISTAGEM — BUSCA E FILTROS
+   Visual minimalista
+============================================================ */
+
+.saloes-busca {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px auto;
+    align-items: end;
+    gap: 10px;
+
+    padding: 13px;
+    margin-bottom: 28px;
+
+    background: #1c1c1c;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* CAMPOS */
+
+.saloes-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.saloes-campo label {
+    color: #bdbdbd;
+    font-size: .72rem;
+    font-weight: 600;
+}
+
+.saloes-campo input,
+.saloes-campo select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+
+    padding: 0 11px;
+
+    background: #151515;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+
+    font-family: inherit;
+    font-size: .82rem;
+
+    transition: border-color .2s;
+}
+
+.saloes-campo input::placeholder {
+    color: #686868;
+}
+
+.saloes-campo input:focus,
+.saloes-campo select:focus {
+    border-color: var(--primary);
+}
+
+.saloes-campo select {
+    cursor: pointer;
+}
+
+/* BOTÃO PERTO DE MIM */
+
+.saloes-btn-perto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    height: 40px;
+    padding: 0 13px;
+
+    background: rgba(255, 193, 7, .08);
+    color: var(--primary);
+
+    border: 1px solid rgba(255, 193, 7, .35);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: .78rem;
+    font-weight: 700;
+
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.saloes-btn-perto:hover,
+.saloes-btn-perto.ativo {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+}
+
+.saloes-btn-perto i {
+    font-size: .9rem;
+}
+
+/* TABLET */
+
+@media (max-width: 800px) {
+    .saloes-busca {
+        grid-template-columns: 1fr 180px;
+    }
+
+    .saloes-btn-perto {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    .saloes-busca {
+        grid-template-columns: 1fr;
+        gap: 9px;
+
+        padding: 11px;
+        margin-bottom: 20px;
+
+        border-radius: 10px;
+    }
+
+    .saloes-campo {
+        gap: 4px;
+    }
+
+    .saloes-campo label {
+        font-size: .68rem;
+    }
+
+    .saloes-campo input,
+    .saloes-campo select {
+        height: 37px;
+        font-size: .78rem;
+        border-radius: 7px;
+    }
+
+    .saloes-btn-perto {
+        grid-column: auto;
+        height: 37px;
+        font-size: .75rem;
+    }
+}

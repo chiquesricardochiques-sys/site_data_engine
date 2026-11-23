@@ -1,34 +1,93 @@
-<header>
-    <div class="logo">
-        {{#if textos.logo_img}}
-            <img src="/img/{{textos.logo_img}}" alt="{{textos.header_title}}" style="height:40px;">
-        {{else}}
-            <i class="fas fa-bolt"></i> {{textos.header_title}}
-        {{/if}}
-    </div>
 
-    
-    <div class="menu-toggle" id="mobile-menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
+<header class="header-client">
+    <div class="header-container">
 
-    <nav class="nav-menu headers" id="nav-list">
-        <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/client/profile">Perfil</a></li>
-            <li><a href="/client/my-schedules">meus agendamentos</a></li>
-            <li><a href="/client/schedule" style="color: var(--accent); border: 1px solid var(--accent); padding: 8px 20px; border-radius: 5px;">Agendar</a></li>
-        </ul>
-    </nav>
+        <!-- LOGO -->
+        <a href="/" class="logo">
+            {{#if textos.logo_img}}
+                <img src="/img/{{textos.logo_img}}" alt="{{textos.header_title}}">
+            {{else}}
+                <i class="fas fa-scissors"></i>
+                <span>{{textos.header_title}}</span>
+            {{/if}}
+        </a>
+
+        <!-- BOTÃO MOBILE -->
+        <button
+            type="button"
+            class="menu-toggle"
+            id="mobile-menu"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="nav-list"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- NAVEGAÇÃO -->
+        <nav class="nav-menu headers" id="nav-list">
+            <ul>
+                <li><a href="/" class="header-link"><i class="fas fa-home"></i> Início</a></li>
+                <li><a href="/client/schedule" class="header-link"><i class="far fa-calendar-alt"></i> Agendar</a></li>
+                <li><a href="/client/my-schedules" class="header-link"><i class="fas fa-list"></i> Meus agendamentos</a></li>
+                <li><a href="/client/profile" class="header-link"><i class="far fa-user-circle"></i> Perfil</a></li>
+            </ul>
+        </nav>
+
+    </div>
 </header>
-<script>
-    const menuToggle = document.getElementById('mobile-menu');
-    const navList = document.getElementById('nav-list');
 
-    menuToggle.addEventListener('click', () => {
-        menuToggle.classList.toggle('open');
-        navList.classList.toggle('active');
+<!-- CABEÇALHO DINÂMICO DA PÁGINA -->
+{{#if paginaTopo}}
+<section class="pagina-topo">
+    {{#if paginaTopo.etiqueta}}
+        <span class="pagina-topo-etiqueta">{{paginaTopo.etiqueta}}</span>
+    {{/if}}
+
+    <h1>{{paginaTopo.titulo}}</h1>
+
+    {{#if paginaTopo.descricao}}
+        <p>{{paginaTopo.descricao}}</p>
+    {{/if}}
+</section>
+{{/if}}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const menuToggle = document.getElementById("mobile-menu");
+    const navList = document.getElementById("nav-list");
+
+    if (!menuToggle || !navList) return;
+
+    menuToggle.addEventListener("click", function () {
+        const aberto = menuToggle.classList.toggle("open");
+        navList.classList.toggle("active", aberto);
+        menuToggle.setAttribute("aria-expanded", String(aberto));
     });
+
+    navList.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            menuToggle.classList.remove("open");
+            navList.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+
+    const currentPath = window.location.pathname;
+
+    navList.querySelectorAll("a").forEach(function (link) {
+        const itemPath = new URL(link.href, window.location.origin).pathname;
+        const ativo = currentPath === itemPath;
+
+        link.classList.toggle("active", ativo);
+
+        if (ativo) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+});
 </script>

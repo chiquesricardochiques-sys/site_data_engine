@@ -1,0 +1,47 @@
+/* ============================================================
+   LOGO DO SALÃO
+   Usado em: Card da listagem e capa dos detalhes
+============================================================ */
+
+.salao-logo {
+    position: absolute;
+    z-index: 2;
+
+    left: 19px;
+    bottom: -30px;
+
+    width: 76px;
+    height: 76px;
+
+    display: grid;
+    place-items: center;
+
+    overflow: hidden;
+
+    border: 4px solid var(--card);
+    border-radius: 22px;
+
+    background: #303030;
+    color: var(--primary);
+
+    font-size: 1.7rem;
+    font-weight: 900;
+
+    box-shadow: 0 7px 20px rgba(0, 0, 0, .4);
+}
+
+.salao-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 600px) {
+    .salao-logo {
+        left: 15px;
+        width: 70px;
+        height: 70px;
+        bottom: -28px;
+    }
+}

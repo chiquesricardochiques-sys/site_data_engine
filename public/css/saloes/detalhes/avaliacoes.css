@@ -1,0 +1,22 @@
+/* ============================================================
+   DETALHES — AVALIAÇÕES
+   Usado em: .detalhes-avaliacao (precisa vir depois de servicos.css)
+============================================================ */
+
+.detalhes-estrelas {
+    display: block;
+
+    color: var(--sl-destaque);
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(255, 193, 7, .35);
+}
+
+.detalhes-avaliacao p {
+    margin: 8px 0 0;
+    color: #c4c4c4;
+}
+
+.detalhes-avaliacao > small {
+    flex-shrink: 0;
+}

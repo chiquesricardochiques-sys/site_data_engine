@@ -1,0 +1,140 @@
+/* ============================================================
+   BOTÕES (.salao-btn)
+   Usado em: Card da listagem e botão fixo dos detalhes
+============================================================ */
+
+.salao-btn {
+    position: relative;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    height: 42px;
+    padding: 0 16px;
+
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    
+    /* Transição suave otimizada com cubic-bezier para mais fluidez */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+/* Micro-interação de clique (afunda levemente) */
+.salao-btn:active {
+    transform: translateY(2px) scale(0.98);
+}
+
+.salao-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* ============================================================
+   Variação: Ver detalhes (Contorno Dark Elegante)
+============================================================ */
+
+.salao-btn-detalhes {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.salao-btn-detalhes:hover {
+    border-color: rgba(255, 193, 7, .4);
+    background: rgba(255, 193, 7, 0.05);
+    color: var(--primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
+}
+
+.salao-btn-detalhes:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   Variação: Agendar (Dourado Metálico 3D de Alto Impacto)
+============================================================ */
+
+/* Animação temporal 3D: o botão dá um "pulso" sutil sozinho de tempos em tempos */
+@keyframes pulso3D {
+    0%, 100% {
+        transform: translateY(0) rotateX(0deg);
+        box-shadow: 
+            0 4px 0 #997400,
+            0 8px 18px rgba(255, 193, 7, 0.25);
+    }
+    50% {
+        transform: translateY(-3px) rotateX(4deg);
+        box-shadow: 
+            0 7px 0 #997400,
+            0 14px 26px rgba(255, 193, 7, 0.4);
+    }
+}
+
+.salao-btn-agendar {
+    /* Gradiente dourado premium para dar profundidade */
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    background: linear-gradient(135deg, #ffd700 0%, #ffc107 50%, #e0a800 100%);
+    color: #121212; /* Texto escuro contrasta perfeitamente com o dourado */
+    
+    /* Efeito 3D: Sombra inferior grossa simulando o "corpo" sólido do botão + sombra difusa */
+    box-shadow: 
+        0 4px 0 #997400,
+        0 8px 18px rgba(255, 193, 7, 0.25);
+        
+    transform-style: preserve-3d;
+    
+    /* Ativa a animação automática rodando a cada 5 segundos para chamar atenção */
+    animation: pulso3D 5s infinite ease-in-out;
+}
+
+/* Efeito de brilho (shimmer) cruzando o botão no hover */
+.salao-btn-agendar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+    transition: 0.5s;
+}
+
+.salao-btn-agendar:hover::after {
+    left: 100%;
+}
+
+/* Hover: flutua um pouco mais e aumenta o brilho da sombra */
+.salao-btn-agendar:hover {
+    animation-play-state: paused; /* Pausa o pulso automático se o mouse estiver em cima */
+    transform: translateY(-3px);
+    border-color: rgba(255, 215, 0, 0.9);
+    box-shadow: 
+        0 6px 0 #997400,
+        0 12px 24px rgba(255, 193, 7, 0.4);
+}
+
+/* Clique: o botão afunda fisicamente, zerando a borda inferior 3D */
+.salao-btn-agendar:active {
+    transform: translateY(2px);
+    box-shadow: 
+        0 1px 0 #997400,
+        0 3px 8px rgba(255, 193, 7, 0.2);
+}

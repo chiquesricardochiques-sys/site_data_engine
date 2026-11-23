@@ -1,0 +1,138 @@
+<main class="detalhes">
+
+    <a href="/" class="detalhes-voltar">
+        <i class="fa-solid fa-arrow-left"></i> Voltar aos salões
+    </a>
+
+    <!-- CAPA + LOGO -->
+    <section class="detalhes-capa">
+        {{#if salao.img_salao}}
+            <img src="{{salao.img_salao}}" alt="Capa de {{salao.nome}}" class="detalhes-capa-img">
+        {{/if}}
+
+        <div class="salao-logo">
+            {{#if salao.logo_url}}
+                <img src="{{salao.logo_url}}" alt="Logo de {{salao.nome}}">
+            {{else}}
+                {{salao.inicial}}
+            {{/if}}
+        </div>
+    </section>
+
+    <!-- IDENTIDADE -->
+    <section class="detalhes-cabecalho">
+        <h1>{{salao.nome}}</h1>
+
+        {{#if salao.endereco}}
+            <p class="detalhes-endereco">{{salao.endereco}}{{#if salao.local}} · {{salao.local}}{{/if}}</p>
+        {{else}}
+            {{#if salao.local}}<p class="detalhes-endereco">{{salao.local}}</p>{{/if}}
+        {{/if}}
+
+        <div class="salao-tags">
+            {{#if salao.nota_fmt}}
+                <em class="salao-nota"><i class="fa-solid fa-star"></i> {{salao.nota_fmt}} ({{salao.total_avaliacoes}})</em>
+            {{else}}
+                <em class="salao-nota salao-nota-nova">Novo</em>
+            {{/if}}
+
+            {{#if salao.whatsapp_link}}
+                <a class="salao-chip" href="{{salao.whatsapp_link}}" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            {{/if}}
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="detalhes-secao">
+        <h2>Serviços</h2>
+
+        {{#if servicos.length}}
+            <ul class="detalhes-lista">
+                {{#each servicos}}
+                    <li class="detalhes-item">
+                        <div>
+                            <strong>{{this.nome}}</strong>
+                            {{#if this.descricao}}<p>{{this.descricao}}</p>{{/if}}
+                            <small>{{this.duracao_fmt}}</small>
+                        </div>
+                        <span class="detalhes-preco">{{this.preco_fmt}}</span>
+                    </li>
+                {{/each}}
+            </ul>
+        {{else}}
+            <p class="detalhes-vazio">Este salão ainda não cadastrou serviços.</p>
+        {{/if}}
+    </section>
+
+    <!-- PROFISSIONAIS -->
+    <section class="detalhes-secao">
+        <h2>Profissionais</h2>
+
+        {{#if profissionais.length}}
+            <ul class="detalhes-equipe">
+                {{#each profissionais}}
+                    <li class="detalhes-prof">
+                        <div class="detalhes-prof-foto">
+                            {{#if this.foto_url}}
+                                <img src="{{this.foto_url}}" alt="{{this.nome}}" loading="lazy">
+                            {{else}}
+                                {{this.inicial}}
+                            {{/if}}
+                        </div>
+                        <strong>{{this.nome}}</strong>
+                        {{#if this.especialidade}}<small>{{this.especialidade}}</small>{{/if}}
+                    </li>
+                {{/each}}
+            </ul>
+        {{else}}
+            <p class="detalhes-vazio">Nenhum profissional cadastrado.</p>
+        {{/if}}
+    </section>
+
+    <!-- HORÁRIOS -->
+    {{#if horarios.length}}
+        <section class="detalhes-secao">
+            <h2>Horário de funcionamento</h2>
+
+            <ul class="detalhes-horarios">
+                {{#each horarios}}
+                    <li class="{{#if this.hoje}}hoje{{/if}}">
+                        <span>{{this.dia_label}}</span>
+                        <span>{{this.texto}}</span>
+                    </li>
+                {{/each}}
+            </ul>
+        </section>
+    {{/if}}
+
+    <!-- AVALIAÇÕES -->
+    <section class="detalhes-secao">
+        <h2>Avaliações</h2>
+
+        {{#if avaliacoes.length}}
+            <ul class="detalhes-lista">
+                {{#each avaliacoes}}
+                    <li class="detalhes-item detalhes-avaliacao">
+                        <div>
+                            <span class="detalhes-estrelas">{{this.estrelas}}</span>
+                            {{#if this.comentario}}<p>{{this.comentario}}</p>{{/if}}
+                        </div>
+                        <small>{{this.data}}</small>
+                    </li>
+                {{/each}}
+            </ul>
+        {{else}}
+            <p class="detalhes-vazio">Ainda não há avaliações. Elas aparecem depois dos primeiros atendimentos concluídos.</p>
+        {{/if}}
+    </section>
+
+    <!-- AÇÃO PRINCIPAL -->
+    <div class="detalhes-cta">
+        <a href="/s/{{salao.slug}}" class="salao-btn salao-btn-agendar">
+            Agendar neste salão <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+</main>

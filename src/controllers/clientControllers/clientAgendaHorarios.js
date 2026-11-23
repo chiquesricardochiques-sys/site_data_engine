@@ -1,6 +1,7 @@
 const salaoApi = require('../../services/salaoApi.service');
 
 const REGEX_DATA = /^\d{4}-\d{2}-\d{2}$/;
+const REGEX_HORA = /^\d{2}:\d{2}$/;
 
 // ============================================================
 // Helpers
@@ -36,10 +37,13 @@ function lerErro(req) {
     return mensagem;
 }
 
-// Monta /client/schedule?profissional_id=..&data=..&servico_id=..&servico_id=..
+// Monta /client/schedule?profissional_id=..&data=..&hora=..&servico_id=..&obs=..
+// Serve para voltar à tela (erro ou depois do login) com a escolha preservada.
 function urlAgendamento({
     profissional_id,
     data,
+    hora,
+    obs,
     servico_ids = []
 } = {}) {
     const params = new URLSearchParams();
@@ -50,6 +54,14 @@ function urlAgendamento({
 
     if (data && REGEX_DATA.test(data)) {
         params.set('data', data);
+    }
+
+    if (hora && REGEX_HORA.test(hora)) {
+        params.set('hora', hora);
+    }
+
+    if (obs) {
+        params.set('obs', String(obs).slice(0, 300));
     }
 
     servico_ids.forEach(id => {
@@ -93,7 +105,7 @@ async function obterIdClienteSessao(req) {
 }
 
 // ============================================================
-// AJAX - horários disponíveis
+// AJAX - horários disponíveis (aberto, sem login)
 // Responde: { usa_horarios, horarios }
 // ============================================================
 
@@ -127,7 +139,7 @@ async function horariosAjax(req, res) {
 }
 
 // ============================================================
-// GET /schedule - mostrar tela de agendamento
+// GET /schedule - tela de agendamento (aberta, sem login)
 // ============================================================
 
 async function mostrarAgendamento(req, res) {
@@ -165,6 +177,26 @@ async function mostrarAgendamento(req, res) {
 
         const servicosSelecionados = normalizarIds(req.query.servico_id);
 
+        // Escolha que voltou do login (ou de um erro): horário e observação
+        const horaQuery = REGEX_HORA.test(String(req.query.hora || ''))
+            ? String(req.query.hora)
+            : '';
+
+        const observacoes = String(req.query.obs || '').slice(0, 300);
+
+        const horariosView = horariosDisponiveis.map(horario => ({
+            ...horario,
+            selecionado:
+                Boolean(horaQuery) &&
+                horario.disponivel &&
+                horario.hora === horaQuery
+        }));
+
+        // Se o horário já foi ocupado nesse meio tempo, não marca nada
+        const horaSelecionada = horariosView.some(h => h.selecionado)
+            ? horaQuery
+            : '';
+
         // Campos prontos pra view (a tela usa "selecionado" para marcar os cards)
         const servicosView = servicos.map(servico => ({
             ...servico,
@@ -188,7 +220,9 @@ async function mostrarAgendamento(req, res) {
                 servicos: servicosView,
                 profissionais: profissionaisView,
                 currentDate,
-                horariosDisponiveis,
+                horariosDisponiveis: horariosView,
+                selectedHora: horaSelecionada,
+                observacoes,
                 selectedServicos: servicosSelecionados,
                 selectedProfissional,
                 selectedData,
@@ -200,7 +234,7 @@ async function mostrarAgendamento(req, res) {
     } catch (error) {
         console.error('Erro ao carregar tela de agendamento:', error);
 
-        // Profissional/data da URL inválidos:
+        // Profissional/data da URL inválidos (ou de outro salão):
         // tenta novamente sem parâmetros.
         if (
             (error.status === 400 || error.status === 404) &&
@@ -214,7 +248,12 @@ async function mostrarAgendamento(req, res) {
 }
 
 // ============================================================
-// POST /schedule - criar agendamento
+// POST /schedule - confirmar agendamento
+//
+// Logado: agenda.
+// Deslogado: guarda para onde voltar e manda para o login; depois do
+// login a tela volta com profissional, data, horário, serviços e
+// observação já marcados.
 // ============================================================
 
 async function agendarHorario(req, res) {
@@ -228,26 +267,84 @@ async function agendarHorario(req, res) {
 
     const servico_ids = normalizarIds(servico_id);
 
-    // Para onde voltar se algo der errado
+    // Para onde voltar (erro ou depois do login), com a escolha preservada
     const voltar = urlAgendamento({
         profissional_id,
         data,
+        hora,
+        obs: observacoes,
         servico_ids
     });
+
+    // ---------------------------------------------------------
+    // Não logado: só aqui o login passa a ser exigido
+    // ---------------------------------------------------------
+    if (!verificarLogin(req)) {
+        if (!profissional_id || !servico_ids.length || !data || !hora) {
+            guardarErro(
+                req,
+                'Selecione profissional, serviço, data e horário.'
+            );
+
+            return res.redirect(voltar);
+        }
+
+        req.session.aposLogin = voltar;
+
+        return req.session.save(() => res.redirect('/login'));
+    }
+
+    // ---------------------------------------------------------
+    // Salão escolhido pelo cliente (vem da sessão)
+    // ---------------------------------------------------------
+    const salao = req.session.salao;
+
+    if (!salao?.id) {
+        guardarErro(req, 'Selecione um salão antes de agendar.');
+
+        return res.redirect('/');
+    }
+
+    const cliente = req.session.cliente;
+
+    const nome_cliente = String(cliente.nome || '').trim();
+    const telefone_cliente = String(cliente.telefone || '').trim();
+
+    if (!nome_cliente || !telefone_cliente) {
+        console.error(
+            'Sessão do cliente sem nome ou telefone:',
+            { nome: cliente.nome, telefone: cliente.telefone }
+        );
+
+        guardarErro(
+            req,
+            'Seu cadastro está sem nome ou telefone. Entre novamente.'
+        );
+
+        return res.redirect(voltar);
+    }
 
     try {
         // O Go identifica o cliente pelo id interno (id_cliente)
         const id_cliente = await obterIdClienteSessao(req);
 
-        const result = await salaoApi.agendarHorario({
-            auth_user_id: req.session.cliente.auth_user_id,
+        const payload = {
+            salao_id: salao.id,
+            auth_user_id: cliente.auth_user_id,
             id_cliente,
+            nome_cliente,
+            telefone_cliente,
             servico_ids,
-            profissional_id,
+            profissional_id: Number(profissional_id),
             data,
-            hora: hora || null,
-            observacoes: observacoes || null
-        });
+            hora,
+            observacao: observacoes || null
+        };
+
+        // Remover depois de confirmar que está tudo indo certo
+        console.log('Payload agendamento:', payload);
+
+        const result = await salaoApi.agendarHorario(payload);
 
         if (!result || result.success !== true) {
             guardarErro(
@@ -279,7 +376,7 @@ async function agendarHorario(req, res) {
 }
 
 // ============================================================
-// AJAX - serviços do profissional selecionado
+// AJAX - serviços do profissional selecionado (aberto, sem login)
 // Responde: { success: true, servicos: [...] }
 // ============================================================
 
@@ -296,7 +393,10 @@ async function servicosAjax(req, res) {
     }
 
     try {
-        const servicos = await salaoApi.servicosProfissional(profissionalId);
+        const result = await salaoApi.servicosProfissional(profissionalId);
+
+        // O request() devolve o body inteiro: { success, data: { servicos } }
+        const servicos = result?.data?.servicos ?? [];
 
         // Formata o preço para exibição correta (ex: 50,00)
         const servicosView = servicos.map(servico => ({

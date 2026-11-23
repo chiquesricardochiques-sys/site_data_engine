@@ -16,9 +16,22 @@ const {
 // perfil
 const { mostrarPerfil, atualizarPerfil, mostrarAlterarPerfil } = require("./clientControllers/clientPerfil")
 
+// salões (tela inicial multi-salão)
+const {
+    mostrarSaloes,
+    saloesAjax,
+    entrarNoSalao,
+    trocarSalao,
+    detalhesSalao,
+    avaliarAtendimento
+} = require("./clientControllers/clientSaloes");
 
 
 module.exports = {
+    mostrarSaloes,
+    saloesAjax,
+    entrarNoSalao,
+    trocarSalao,
     deletarAgendamento,
     home,
     mostrarAgendamento,
@@ -30,6 +43,8 @@ module.exports = {
     horariosAjax,
     historicoAgendamentos,
     mostrarDados, 
-    servicosAjax
+    servicosAjax,
+    detalhesSalao,
+    avaliarAtendimento
 };
 

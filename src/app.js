@@ -11,6 +11,8 @@ const helpers = require('./utils/helpers');
 
 const clientRoutes = require('./routes/client.routes');
 
+const publicRoutes = require('./routes/public.routes'); // ajuste o caminho se for outro
+
 // Rotas públicas ficam fora de circulação por enquanto
 // const publicRoutes = require('./routes/public.routes');
 
@@ -88,6 +90,13 @@ const clientLayout = (req, res, next) => {
 // ========================================
 // ROTAS
 // ========================================
+
+// Públicas: lista de salões, /s/:slug, login, cadastro, recuperação de senha
+app.use(
+    '/',
+    clientLayout,
+    publicRoutes
+);
 
 // HOME PRINCIPAL DO SISTEMA
 // Agora "/" é a Home do cliente

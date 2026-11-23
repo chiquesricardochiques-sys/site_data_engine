@@ -1,0 +1,44 @@
+/* ============================================================
+   CORTE RÁPIDO — SALÕES (arquivo principal)
+   Identidade visual: Dark Premium / Gold
+
+   Este arquivo só importa os componentes.
+   Para mexer em algo, abra o arquivo do componente em ./saloes/.
+   A ORDEM dos imports importa: é a mesma ordem do CSS original.
+============================================================ */
+
+/* ---------- COMPARTILHADOS ---------- */
+@import url("./saloes/compartilhados/logo.css");
+@import url("./saloes/compartilhados/botoes.css");
+@import url("./saloes/compartilhados/nota.css");
+@import url("./saloes/compartilhados/tags.css");
+@import url("./saloes/compartilhados/chip.css");
+
+/* ---------- LISTAGEM (.saloes) ---------- */
+@import url("./saloes/listagem/container.css");
+@import url("./saloes/listagem/topo.css");
+@import url("./saloes/listagem/erro.css");
+@import url("./saloes/listagem/busca.css");
+@import url("./saloes/listagem/resultados.css");
+@import url("./saloes/listagem/grid.css");
+@import url("./saloes/listagem/card.css");
+@import url("./saloes/listagem/card-capa.css");
+@import url("./saloes/listagem/card-info.css");
+@import url("./saloes/listagem/card-acoes.css");
+@import url("./saloes/listagem/ver-mais.css");
+
+/* ---------- DETALHES (.detalhes) ---------- */
+@import url("./saloes/detalhes/container.css");
+@import url("./saloes/detalhes/voltar.css");
+@import url("./saloes/detalhes/capa.css");
+@import url("./saloes/detalhes/identidade.css");
+@import url("./saloes/detalhes/secoes.css");
+@import url("./saloes/detalhes/servicos.css");
+@import url("./saloes/detalhes/profissionais.css");
+@import url("./saloes/detalhes/horarios.css");
+@import url("./saloes/detalhes/avaliacoes.css");
+@import url("./saloes/detalhes/vazio.css");
+@import url("./saloes/detalhes/cta.css");
+
+/* ---------- ACESSIBILIDADE ---------- */
+@import url("./saloes/acessibilidade.css");

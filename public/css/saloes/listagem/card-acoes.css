@@ -1,0 +1,14 @@
+/* ============================================================
+   CARD — AÇÕES
+   Usado em: .salao-acoes (Ver detalhes / Agendar)
+============================================================ */
+
+.salao-acoes {
+    display: flex;
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(255, 255, 255, .07);
+}

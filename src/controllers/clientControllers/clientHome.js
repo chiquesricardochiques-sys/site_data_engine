@@ -5,6 +5,8 @@ const salaoApi = require('../../services/salaoApi.service');
 // mesmo se o aparelho do cliente estiver em outro fuso.
 const FUSO_SALAO = '-03:00';
 
+const URL_AGENDAR = '/client/schedule';
+
 const ROTULOS_STATUS = {
     pendente: 'Pendente',
     confirmado: 'Confirmado'
@@ -50,11 +52,13 @@ function montarUrlWhatsapp(salao) {
     return `https://wa.me/${numero}?text=${mensagem}`;
 }
 
-// Profissional sem foto: a view mostra a inicial do nome no lugar
+// Profissional sem foto: a view mostra a inicial do nome no lugar.
+// url_agendar abre a tela de agendar já com esse profissional selecionado.
 function prepararProfissionais(lista) {
     return (lista || []).map(profissional => ({
         ...profissional,
-        inicial: String(profissional.nome || '?').trim().charAt(0).toUpperCase()
+        inicial: String(profissional.nome || '?').trim().charAt(0).toUpperCase(),
+        url_agendar: `${URL_AGENDAR}?profissional_id=${profissional.id}`
     }));
 }
 
@@ -102,6 +106,7 @@ function prepararProximoAgendamento(item) {
         fim_ms: fimValido ? fim.getTime() : null
     };
 }
+
 // Home do cliente logado. Se o /client-home falhar, a página ainda
 // abre com a home pública (só fica sem o cartão do próximo agendamento).
 async function carregarHomeCliente(authUserId) {
@@ -118,7 +123,7 @@ async function carregarHomeCliente(authUserId) {
 }
 
 // ============================================================
-// GET /home
+// GET /client/home - informações do salão (aberta, sem login)
 // ============================================================
 
 async function home(req, res) {
@@ -149,6 +154,9 @@ async function home(req, res) {
             proximoAgendamento: prepararProximoAgendamento(
                 data.proximo_agendamento
             ),
+
+            // botão central "Agendar horário"
+            urlAgendar: URL_AGENDAR,
 
             // cartão de localização e ações
             urlMapa,

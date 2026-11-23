@@ -1,0 +1,71 @@
+/* ============================================================
+   DETALHES — HORÁRIOS
+   Usado em: .detalhes-horarios
+============================================================ */
+
+.detalhes-horarios {
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    background: var(--card);
+}
+
+.detalhes-horarios li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 14px 18px;
+
+    border-bottom: 1px solid var(--sl-borda);
+
+    color: #c4c4c4;
+    font-size: .9rem;
+}
+
+.detalhes-horarios li:last-child {
+    border-bottom: 0;
+}
+
+/* Linha de hoje */
+
+.detalhes-horarios li.hoje {
+    position: relative;
+
+    background: rgba(255, 193, 7, .09);
+    color: var(--sl-destaque);
+    font-weight: 800;
+}
+
+.detalhes-horarios li.hoje::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 4px;
+
+    background: var(--primary);
+    box-shadow: 0 0 14px rgba(255, 193, 7, .6);
+}
+
+.detalhes-horarios li.hoje span:first-child::after {
+    content: "HOJE";
+
+    margin-left: 10px;
+    padding: 3px 8px;
+
+    border-radius: 30px;
+
+    background: var(--primary);
+    color: var(--on-primary);
+
+    font-size: .6rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    vertical-align: 1px;
+}

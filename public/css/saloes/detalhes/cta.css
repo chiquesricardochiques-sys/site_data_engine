@@ -1,0 +1,48 @@
+/* ============================================================
+   DETALHES — BOTÃO FIXO (CTA)
+   Usado em: .detalhes-cta
+============================================================ */
+
+.detalhes-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 28px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+
+    background: linear-gradient(
+        180deg,
+        rgba(22, 24, 27, 0) 0%,
+        rgba(22, 24, 27, .92) 45%,
+        rgba(22, 24, 27, 1) 100%
+    );
+
+    pointer-events: none;
+}
+
+.detalhes-cta .salao-btn {
+    flex: none;
+    width: min(100%, 680px);
+    height: 56px;
+
+    border-radius: 15px;
+
+    font-size: .95rem;
+
+    pointer-events: auto;
+
+    box-shadow: 0 10px 30px rgba(255, 193, 7, .28);
+}
+
+.detalhes-cta .salao-btn i {
+    transition: transform .25s;
+}
+
+.detalhes-cta .salao-btn:hover i {
+    transform: translateX(5px);
+}

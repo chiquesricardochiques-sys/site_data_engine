@@ -45,6 +45,88 @@
     padding: 0 20px;
 }
 
+
+/* ============================================================
+   ADICIONAR no final do styleSaloes.css
+   Ajuste as 3 variáveis abaixo para as cores do seu tema.
+   ============================================================ */
+
+:root {
+    --sl-destaque: #c9a24b;           /* cor principal (botão agendar, nota) */
+    --sl-borda: rgba(128, 128, 128, .25);
+    --sl-suave: rgba(128, 128, 128, .12);
+}
+
+/* ---------- CARD (lista) ---------- */
+
+/* o card agora é <article>; ele não é mais um link inteiro */
+.salao-card { display: block; }
+
+.salao-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.salao-nota {
+    font-style: normal;
+    font-size: .85rem;
+    white-space: nowrap;
+    color: var(--sl-destaque);
+}
+
+.salao-nota-nova { color: inherit; opacity: .6; }
+
+.salao-status { font-style: normal; font-size: .8rem; font-weight: 600; }
+.salao-status.aberto { color: #2e9b5a; }
+.salao-status.fechado { color: #c0453b; }
+
+.salao-preco,
+.salao-equipe { font-style: normal; font-size: .8rem; opacity: .85; }
+
+.salao-especialidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-top: .5rem;
+}
+
+.salao-chip {
+    font-size: .75rem;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    background: var(--sl-suave);
+    color: inherit;
+    text-decoration: none;
+}
+
+.salao-acoes {
+    display: flex;
+    gap: .5rem;
+    margin-top: .9rem;
+}
+
+.salao-btn {
+    flex: 1;
+    text-align: center;
+    padding: .6rem .8rem;
+    border-radius: 10px;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--sl-borda);
+    color: inherit;
+}
+
+.salao-btn-agendar {
+    background: var(--sl-destaque);
+    border-color: var(--sl-destaque);
+    color: #111;
+}
+
+
+
 /* ---------------- STATUS CARD ---------------- */
 
 /* ============================================================
@@ -78,6 +160,159 @@
     border-radius: 50%;
     background: var(--brand);
 }
+
+
+
+
+
+/* ============================================================
+   IDENTIDADE DO SALÃO
+============================================================ */
+
+.client-home .salon-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 110px;
+    padding: 18px;
+
+    background: linear-gradient(145deg, #22262b, #15171a);
+    border: 1px solid rgba(255, 193, 7, 0.18);
+    border-radius: 14px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+}
+
+.client-home .salon-logo {
+    flex-shrink: 0;
+
+    width: 76px;
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    object-fit: cover;
+
+    color: var(--brand);
+    background: #111317;
+
+    border: 2px solid rgba(255, 193, 7, 0.7);
+    border-radius: 13px;
+
+    font-size: 28px;
+}
+
+.client-home .salon-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.client-home .salon-name {
+    margin: 0 0 8px;
+
+    color: var(--text-main);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+.client-home .salon-address {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.client-home .salon-address::before {
+    content: "\f3c5";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: var(--brand);
+    margin-right: 6px;
+}
+
+/* ============================================================
+   BOTÃO PRINCIPAL — AGENDAR HORÁRIO
+============================================================ */
+
+.client-home .cta-agendar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 18px;
+
+    color: var(--text-dark);
+    background: linear-gradient(135deg, #ffdb4d, #FFC107);
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
+    box-shadow: 0 5px 18px rgba(255, 193, 7, 0.16);
+
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.client-home .cta-agendar i {
+    font-size: 18px;
+}
+
+.client-home .cta-agendar:hover {
+    color: var(--text-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(255, 193, 7, 0.28);
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+============================================================ */
+
+@media (max-width: 480px) {
+    .client-home .salon-header {
+        gap: 12px;
+        min-height: 95px;
+        padding: 14px;
+    }
+
+    .client-home .salon-logo {
+        width: 64px;
+        height: 64px;
+        font-size: 24px;
+    }
+
+    .client-home .salon-name {
+        font-size: 16px;
+    }
+
+    .client-home .salon-address {
+        font-size: 11px;
+    }
+
+    .client-home .cta-agendar {
+        min-height: 48px;
+        font-size: 13px;
+    }
+}
+
+
+
+
+
 
 /* ============================================================
    ETAPA 2: STATUS CARD (TÉCNICA BEFORE + AFTER MASCARADO)

@@ -1,0 +1,54 @@
+/* ============================================================
+   DETALHES — SEÇÕES
+   Usado em: .detalhes-secao (título e listas base)
+============================================================ */
+
+.detalhes-secao {
+    margin-top: 38px;
+}
+
+.detalhes-secao h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 0 0 16px;
+
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -.3px;
+}
+
+.detalhes-secao h2::before {
+    content: "";
+
+    width: 4px;
+    height: 20px;
+
+    border-radius: 4px;
+
+    background: linear-gradient(180deg, #ffd95a, #c8a85a);
+    box-shadow: 0 0 12px rgba(255, 193, 7, .45);
+}
+
+/* Lista base (serviços e avaliações) */
+
+.detalhes-lista,
+.detalhes-equipe,
+.detalhes-horarios {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.detalhes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .detalhes-secao {
+        margin-top: 32px;
+    }
+}

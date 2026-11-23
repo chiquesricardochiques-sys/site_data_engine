@@ -1,0 +1,54 @@
+/* ============================================================
+   CARD — CAPA
+   Usado em: .salao-capa
+============================================================ */
+
+.salao-capa {
+    position: relative;
+    flex-shrink: 0;
+    height: 205px;
+    width: 100%;
+
+    overflow: visible;
+
+    background:
+        radial-gradient(circle at 70% 30%, #414141, transparent 45%),
+        linear-gradient(135deg, #333333, #111111);
+}
+
+.salao-capa::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, .02) 35%,
+        rgba(0, 0, 0, .48) 100%
+    );
+
+    pointer-events: none;
+}
+
+.salao-capa-img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.salao-card:hover .salao-capa-img {
+    transform: scale(1.07);
+}
+
+@media (max-width: 600px) {
+    .salao-capa {
+        height: 195px;
+    }
+}

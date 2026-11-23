@@ -1,420 +1,428 @@
-/* =========================================================
-   HEADER
-   ========================================================= */
 
-header {
-    position: relative;
+/* ============================================================
+   HEADER - HAIRLINK
+============================================================ */
+
+.header-client {
+    position: fixed;
+    top: 0;
+    left: 0;
     z-index: 1000;
-
     width: 100%;
-    min-height: 70px;
+    min-height: 68px;
+
+    background: rgba(0, 0, 0, .97);
+    border-bottom: 1px solid #FFC107;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .35);
+    backdrop-filter: blur(10px);
+}
+
+.header-container {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 68px;
+    margin: 0 auto;
+    padding: 0 28px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    padding: 0 22px;
-
-    background: #000000;
-
-    border-bottom:
-        1px solid rgba(255, 193, 7, 0.2);
-
-    box-shadow:
-        0 3px 15px rgba(0, 0, 0, 0.3);
-
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    gap: 25px;
 }
 
+/* LOGO */
 
-/* =========================================================
-   LOGO
-   ========================================================= */
-
-.logo {
+.header-client .logo {
     display: flex;
     align-items: center;
+    gap: 10px;
 
     color: #FFC107;
-
+    text-decoration: none;
     font-family: 'Montserrat', sans-serif;
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 800;
-
-    letter-spacing: 0.5px;
+    white-space: nowrap;
 }
 
-.logo img {
-    width: auto;
-    height: 40px !important;
-
+.header-client .logo img {
+    display: block;
+    max-height: 40px;
+    max-width: 180px;
     object-fit: contain;
 }
 
+/* MENU DESKTOP */
 
-/* =========================================================
-   MENU HAMBURGUER
-   ========================================================= */
-
-.menu-toggle {
-    width: 30px;
-    height: 30px;
-
+.header-client .nav-menu {
     display: flex;
-    flex-direction: column;
-
-    justify-content: center;
     align-items: center;
-
-    gap: 5px;
-
-    cursor: pointer;
+    margin-left: auto;
 }
 
-.menu-toggle span {
-    width: 22px;
-    height: 2.5px;
-
-    background: #ffffff;
-
-    border-radius: 2px;
-
-    transition:
-        transform 0.3s ease,
-        opacity 0.3s ease;
-}
-
-
-/* =========================================================
-   MENU ABERTO
-   ========================================================= */
-
-.menu-toggle.open span:nth-child(1) {
-    transform:
-        translateY(7.5px)
-        rotate(45deg);
-}
-
-.menu-toggle.open span:nth-child(2) {
-    opacity: 0;
-}
-
-.menu-toggle.open span:nth-child(3) {
-    transform:
-        translateY(-7.5px)
-        rotate(-45deg);
-}
-
-
-/* =========================================================
-   NAV MOBILE
-   ========================================================= */
-
-.nav-menu {
-    position: absolute;
-
-    top: 70px;
-    left: 0;
-
-    width: 100%;
-
-    background: #111317;
-
-    border-bottom:
-        1px solid rgba(255, 193, 7, 0.2);
-
-    box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.4);
-
-    opacity: 0;
-    visibility: hidden;
-
-    transform: translateY(-10px);
-
-    transition:
-        opacity 0.25s ease,
-        transform 0.25s ease,
-        visibility 0.25s ease;
-}
-
-.nav-menu.active {
-    opacity: 1;
-    visibility: visible;
-
-    transform: translateY(0);
-}
-
-.nav-menu ul {
-    list-style: none;
-
+.header-client .nav-menu ul {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
 
-    padding: 15px 20px 20px;
-
+    padding: 0;
     margin: 0;
-
-    gap: 4px;
+    list-style: none;
 }
 
-.nav-menu li {
-    width: 100%;
+.header-client .nav-menu li {
+    display: flex;
+    align-items: center;
 }
 
-.nav-menu a {
-    display: block;
+.header-client .nav-menu a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 
-    width: 100%;
+    padding: 10px 15px;
+    border-radius: 6px;
 
-    padding: 12px 10px;
-
-    color: #ffffff;
-
-    font-size: 16px;
+    color: #f1f1f1;
+    text-decoration: none;
+    font-size: 13px;
     font-weight: 600;
 
-    text-decoration: none;
-
-    border-radius: 8px;
-
-    background:
-        rgba(255, 255, 255, 0.05);
-
-    transition:
-        background 0.25s ease,
-        color 0.25s ease;
+    transition: background .2s ease, color .2s ease;
 }
 
-.nav-menu a:hover {
+.header-client .nav-menu a:hover,
+.header-client .nav-menu a.active {
     color: #FFC107;
-
-    background:
-        rgba(255, 193, 7, 0.08);
+    background: rgba(255, 193, 7, .09);
 }
 
+/* BOTÃO AGENDAR */
 
-/* =========================================================
-   BOTÃO ADMIN / AGENDAR
-   ========================================================= */
-
-.nav-menu .btn-admin {
-    margin-top: 8px;
-
-    padding: 12px 10px;
-
-    color: #000000;
-
+.header-client .nav-menu a[href="/client/schedule"] {
+    color: #000;
     background: #FFC107;
-
-    border: none;
-
-    border-radius: 8px;
-
-    text-align: center;
-
+    border: 1px solid #FFC107;
     font-weight: 800;
-
-    text-transform: uppercase;
 }
 
-.nav-menu .btn-admin:hover {
-    color: #000000;
+.header-client .nav-menu a[href="/client/schedule"]:hover {
+    color: #000;
+    background: #e5ad00;
+    border-color: #e5ad00;
+}
+
+/* MENU HAMBÚRGUER */
+
+.header-client .menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+
+    padding: 9px;
+    border: 1px solid rgba(255, 193, 7, .35);
+    border-radius: 6px;
+
+    background: transparent;
+    cursor: pointer;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.header-client .menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
 
     background: #FFC107;
+    border-radius: 2px;
 
-    transform: none;
+    transition: transform .25s ease, opacity .25s ease;
 }
 
+.header-client .menu-toggle.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
 
-/* =========================================================
-   FOOTER NAVIGATION
-   ========================================================= */
+.header-client .menu-toggle.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.header-client .menu-toggle.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ============================================================
+   CABEÇALHO DINÂMICO DAS PÁGINAS
+============================================================ */
+
+.pagina-topo {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto 24px;
+    padding: 22px 28px 0;
+}
+
+.pagina-topo-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-bottom: 9px;
+
+    color: #FFC107;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.pagina-topo-etiqueta::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+
+    background: #FFC107;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255, 193, 7, .5);
+}
+
+.pagina-topo h1 {
+    margin: 0 0 8px;
+
+    color: #fff;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.pagina-topo p {
+    max-width: 600px;
+    margin: 0;
+
+    color: #aaa;
+    font-size: .88rem;
+    line-height: 1.55;
+}
+
+/* ============================================================
+   FOOTER - NAVEGAÇÃO INFERIOR
+============================================================ */
 
 .footer-nav {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 9999;
+
     width: 100%;
+    min-height: 58px;
 
     display: flex;
-    flex-direction: row;
-
     align-items: center;
     justify-content: space-around;
 
-    background: #000000;
+    padding: 6px 10px;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom));
 
-    border-top:
-        1px solid #333333;
-
-    box-shadow:
-        0 -3px 15px rgba(0, 0, 0, 0.25);
+    background: #050505;
+    border-top: 1px solid rgba(255, 193, 7, .35);
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, .3);
 }
 
-
-/* =========================================================
-   NAV ITEM
-   ========================================================= */
-
 .footer-nav .nav-item {
-    position: relative;
-
     flex: 1;
+    min-width: 0;
 
     display: flex;
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
+    gap: 4px;
 
-    padding-top: 8px;
-    padding-bottom: 8px;
+    padding: 5px 3px;
 
-    color: #666666;
-
+    color: #888;
     text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
 
-    transition:
-        color 0.2s ease,
-        transform 0.2s ease;
+    transition: color .2s ease;
 }
-
-
-/* =========================================================
-   ÍCONE
-   ========================================================= */
 
 .footer-nav .nav-item i {
-    color: #666666;
-
-    font-size: 22px;
-
-    line-height: 22px;
-
-    transition:
-        color 0.2s ease,
-        transform 0.2s ease;
+    font-size: 19px;
 }
-
-
-/* =========================================================
-   LABEL
-   ========================================================= */
-
-/*
-   No React Native o label só aparece
-   quando o item está ativo.
-*/
 
 .footer-nav .nav-item span {
     display: none;
-
-    margin-top: 2px;
-
-    color: #FFC107;
-
-    font-size: 10px;
-    font-weight: 700;
-
-    line-height: 12px;
-
-    text-transform: uppercase;
-
-    letter-spacing: 0.5px;
 }
-
-
-/* =========================================================
-   ITEM ATIVO
-   ========================================================= */
 
 .footer-nav .nav-item.active {
     color: #FFC107;
 }
 
-
-/* =========================================================
-   LABEL DO ITEM ATIVO
-   ========================================================= */
-
 .footer-nav .nav-item.active span {
     display: block;
 }
 
+/* ============================================================
+   ESPAÇAMENTO DA PÁGINA
+============================================================ */
 
-/* =========================================================
-   ÍCONE ATIVO
-   ========================================================= */
-
-.footer-nav .nav-item.active i {
-    color: #FFFFFF;
+body {
+    padding-top: 68px;
+    padding-bottom: calc(65px + env(safe-area-inset-bottom));
 }
 
-
-/* =========================================================
-   INDICADOR DOURADO DO ITEM ATIVO
-   ========================================================= */
-
-.footer-nav .nav-item.active::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 20px;
-    right: 20px;
-
-    height: 3px;
-
-    background: #FFC107;
-
-    border-bottom-left-radius: 3px;
-    border-bottom-right-radius: 3px;
-}
-
-
-/* =========================================================
-   HOVER FOOTER
-   ========================================================= */
-
-.footer-nav .nav-item:hover {
-    color: #FFC107;
-}
-
-.footer-nav .nav-item:hover i {
-    color: #FFC107;
-
-    transform: translateY(-1px);
-}
-
-
-/* =========================================================
+/* ============================================================
    RESPONSIVIDADE
-   ========================================================= */
+============================================================ */
 
-@media (max-width: 480px) {
+@media (max-width: 760px) {
 
-    header {
-        padding: 0 18px;
+    .header-client {
+        min-height: 58px;
     }
 
-    .logo {
-        font-size: 16px;
+    .header-container {
+        min-height: 58px;
+        padding: 0 16px;
     }
 
-    .logo img {
-        height: 40px !important;
+    .header-client .logo {
+        font-size: 17px;
     }
 
-    .footer-nav .nav-item {
-        padding-top: 8px;
-        padding-bottom: 8px;
+    .header-client .logo img {
+        max-height: 35px;
+    }
+
+    .header-client .menu-toggle {
+        display: flex;
+    }
+
+    .header-client .nav-menu {
+        position: absolute;
+        top: 58px;
+        left: 0;
+
+        width: 100%;
+        display: block;
+
+        background: #080808;
+        border-bottom: 1px solid #FFC107;
+
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+
+        transition: opacity .2s ease,
+                    transform .2s ease,
+                    visibility .2s ease;
+    }
+
+    .header-client .nav-menu.active {
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .header-client .nav-menu ul {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        padding: 8px 16px 14px;
+    }
+
+    .header-client .nav-menu li {
+        width: 100%;
+    }
+
+    .header-client .nav-menu a {
+        width: 100%;
+        justify-content: flex-start;
+
+        padding: 14px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, .06);
+        border-radius: 0;
+    }
+
+    .header-client .nav-menu a[href="/client/schedule"] {
+        justify-content: center;
+        margin-top: 10px;
+        border-radius: 6px;
+    }
+
+    /* CABEÇALHO DINÂMICO */
+
+    .pagina-topo {
+        padding: 15px 16px 0;
+        margin-bottom: 18px;
+    }
+
+    .pagina-topo-etiqueta {
+        margin-bottom: 6px;
+        font-size: .62rem;
+    }
+
+    .pagina-topo h1 {
+        font-size: 1.55rem;
+        margin-bottom: 6px;
+    }
+
+    .pagina-topo p {
+        font-size: .76rem;
+    }
+
+    body {
+        padding-top: 58px;
+        padding-bottom: calc(65px + env(safe-area-inset-bottom));
+    }
+}
+
+/* ============================================================
+   TELAS MUITO PEQUENAS
+============================================================ */
+
+@media (max-width: 380px) {
+
+    .header-container {
+        padding: 0 12px;
+    }
+
+    .header-client .logo {
+        font-size: 15px;
+    }
+
+    .pagina-topo {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .pagina-topo h1 {
+        font-size: 1.4rem;
+    }
+
+    .footer-nav {
+        padding-left: 4px;
+        padding-right: 4px;
     }
 
     .footer-nav .nav-item i {
-        font-size: 22px;
+        font-size: 17px;
     }
 
-    .footer-nav .nav-item.active::before {
-        left: 20px;
-        right: 20px;
+    .footer-nav .nav-item {
+        font-size: 10px;
     }
 }

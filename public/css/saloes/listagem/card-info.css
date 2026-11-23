@@ -1,0 +1,75 @@
+/* ============================================================
+   CARD — INFORMAÇÕES
+   Usado em: .salao-info (nome, nota, endereço, especialidades)
+============================================================ */
+
+.salao-info {
+    position: relative;
+
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 190px;
+
+    padding: 43px 19px 18px;
+}
+
+/* Nome + nota (linha do topo) */
+
+.salao-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+.salao-info strong {
+    display: block;
+    overflow: hidden;
+
+    color: var(--text);
+    font-size: 1.12rem;
+    font-weight: 800;
+    letter-spacing: -.3px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.salao-info .salao-nome {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Endereço */
+
+.salao-info .salao-endereco {
+    display: block;
+    overflow: hidden;
+
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.5;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Especialidades */
+
+.salao-especialidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+@media (max-width: 600px) {
+    .salao-info {
+        min-height: 180px;
+        padding: 42px 16px 16px;
+    }
+}

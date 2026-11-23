@@ -1,0 +1,51 @@
+/* ============================================================
+   DETALHES — CONTAINER E VARIÁVEIS
+   Usado em: .detalhes (variáveis e entrada suave)
+============================================================ */
+
+.detalhes {
+    --card: #222222;
+    --card-date: #1e1e1e;
+    --card-soft: #1c1c1c;
+    --primary: #FFC107;
+    --on-primary: #000000;
+    --border: #333333;
+    --text: #FFFFFF;
+    --muted: #808080;
+    --danger: #ff8080;
+    --success: #80ff9f;
+    --sl-suave: #2a2a2a;
+    --sl-borda: rgba(255, 255, 255, .08);
+    --sl-destaque: #FFC107;
+
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 16px 130px;
+
+    color: var(--text);
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Entrada suave das seções */
+
+@keyframes detalhes-entrada {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.detalhes > * {
+    animation: detalhes-entrada .55s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.detalhes > *:nth-child(2) { animation-delay: .05s; }
+.detalhes > *:nth-child(3) { animation-delay: .10s; }
+.detalhes > *:nth-child(4) { animation-delay: .15s; }
+.detalhes > *:nth-child(5) { animation-delay: .20s; }
+.detalhes > *:nth-child(6) { animation-delay: .25s; }
+.detalhes > *:nth-child(7) { animation-delay: .30s; }
+
+@media (max-width: 600px) {
+    .detalhes {
+        padding: 14px 12px 125px;
+    }
+}

@@ -1,13 +1,67 @@
 <div class="app-content client-home">
 
     <!-- ======================================================
-         STATUS DO CLIENTE / CONVITE PARA LOGIN
+         INFORMAÇÕES DO SALÃO
+         ====================================================== -->
+    {{#if salao}}
+        <section class="home-section">
+            <div class="salon-header">
+
+                {{#if salao.logo_url}}
+                    <img
+                        class="salon-logo"
+                        src="{{salao.logo_url}}"
+                        alt="{{salao.nome}}"
+                    >
+                {{else}}
+                    <span class="salon-logo">
+                        <i class="fas fa-cut"></i>
+                    </span>
+                {{/if}}
+
+                <div class="salon-info">
+                    <h1 class="salon-name">{{salao.nome}}</h1>
+
+                    {{#if salao.endereco}}
+                        <p class="salon-address">
+                            {{salao.endereco}}
+                            {{#if salao.cidade}}
+                                · {{salao.cidade}}{{#if salao.estado}} - {{salao.estado}}{{/if}}
+                            {{/if}}
+                        </p>
+                    {{else}}
+                        {{#if salao.cidade}}
+                            <p class="salon-address">
+                                {{salao.cidade}}{{#if salao.estado}} - {{salao.estado}}{{/if}}
+                            </p>
+                        {{/if}}
+                    {{/if}}
+                </div>
+
+            </div>
+        </section>
+    {{/if}}
+
+
+    <!-- ======================================================
+         BOTÃO CENTRAL: AGENDAR HORÁRIO (aberto, sem login)
+         ====================================================== -->
+    <section class="home-section">
+        <a class="cta-agendar" href="/client/schedule">
+            <i class="far fa-calendar-plus"></i>
+            Agendar horário
+        </a>
+    </section>
+
+
+    <!-- ======================================================
+         STATUS DO CLIENTE / CONVITE PARA ENTRAR
          ====================================================== -->
     <section class="home-section">
         <div class="status-wrap">
 
             <h2 class="section-title">
-                {{#if logado}}O seu status{{else}}Acesse sua conta{{/if}}
+                {{#if logado}}O seu status{{else}}Sua conta{{/if}}
             </h2>
 
             <div class="status-card">
@@ -96,29 +150,23 @@
                     {{else}}
 
                         <p class="status-message">
-                            Você não tem horários agendados no momento.
+                            Você não tem horários agendados neste salão no momento.
                         </p>
-
-                        <a
-                            href="/client/schedule"
-                            class="ghost-btn"
-                        >
-                            Agendar Novo Horário
-                        </a>
 
                     {{/if}}
 
                 {{else}}
 
                     <p class="status-message">
-                        Faça login para ver seus agendamentos e marcar um novo horário.
+                        Escolha seu profissional e agende à vontade.
+                        Você só precisa entrar na hora de confirmar.
                     </p>
 
                     <a
                         href="/login"
                         class="ghost-btn"
                     >
-                        Fazer Login
+                        Entrar
                     </a>
 
                     <a
@@ -193,7 +241,7 @@
                         </div>
 
                         <span class="specialist-btn">
-                            Agendar
+                            Agendar horário
                         </span>
 
                     </a>
@@ -209,79 +257,90 @@
 
     <!-- ======================================================
          AÇÕES RÁPIDAS
-         mapa | whatsapp | sair
+         mapa | whatsapp | trocar salão | sair
          ====================================================== -->
-    {{#if temAcoes}}
+    <section class="home-section">
 
-        <section class="home-section">
+        <div class="actions-row">
 
-            <div class="actions-row">
+            {{#if urlMapa}}
 
-                {{#if urlMapa}}
+                <a
+                    class="action-item"
+                    style="--tint: #FFC107"
+                    href="{{urlMapa}}"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <span class="action-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </span>
 
-                    <a
-                        class="action-item"
-                        style="--tint: #FFC107"
-                        href="{{urlMapa}}"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        <span class="action-card">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </span>
+                    <span class="action-label">
+                        Mapa
+                    </span>
+                </a>
 
-                        <span class="action-label">
-                            Mapa
-                        </span>
-                    </a>
-
-                {{/if}}
+            {{/if}}
 
 
-                {{#if urlWhatsapp}}
+            {{#if urlWhatsapp}}
 
-                    <a
-                        class="action-item"
-                        style="--tint: #25D366"
-                        href="{{urlWhatsapp}}"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        <span class="action-card">
-                            <i class="fab fa-whatsapp"></i>
-                        </span>
+                <a
+                    class="action-item"
+                    style="--tint: #25D366"
+                    href="{{urlWhatsapp}}"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    <span class="action-card">
+                        <i class="fab fa-whatsapp"></i>
+                    </span>
 
-                        <span class="action-label">
-                            WhatsApp
-                        </span>
-                    </a>
+                    <span class="action-label">
+                        WhatsApp
+                    </span>
+                </a>
 
-                {{/if}}
+            {{/if}}
 
 
-                {{#if logado}}
+            <a
+                class="action-item"
+                style="--tint: #5da9e3"
+                href="/trocar-salao"
+            >
+                <span class="action-card">
+                    <i class="fas fa-exchange-alt"></i>
+                </span>
 
-                    <a
-                        class="action-item"
-                        style="--tint: #e35d5d"
-                        href="/logout"
-                    >
-                        <span class="action-card">
-                            <i class="fas fa-sign-out-alt"></i>
-                        </span>
+                <span class="action-label">
+                    Trocar salão
+                </span>
+            </a>
 
-                        <span class="action-label">
-                            Sair
-                        </span>
-                    </a>
 
-                {{/if}}
+            {{#if logado}}
 
-            </div>
+                <a
+                    class="action-item"
+                    style="--tint: #e35d5d"
+                    href="/logout"
+                >
+                    <span class="action-card">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </span>
 
-        </section>
+                    <span class="action-label">
+                        Sair
+                    </span>
+                </a>
 
-    {{/if}}
+            {{/if}}
+
+        </div>
+
+    </section>
 
 </div>
 

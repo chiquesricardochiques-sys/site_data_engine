@@ -1,0 +1,84 @@
+/* ============================================================
+   DETALHES — SERVIÇOS
+   Usado em: .detalhes-item (também base das avaliações)
+============================================================ */
+
+.detalhes-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 16px 18px;
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    background: var(--card);
+
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+}
+
+.detalhes-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 193, 7, .45);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .3);
+}
+
+.detalhes-item > div {
+    min-width: 0;
+}
+
+.detalhes-item strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -.2px;
+}
+
+.detalhes-item p {
+    margin: 5px 0 8px;
+
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1.55;
+}
+
+.detalhes-item small {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #9a9a9a;
+    font-size: .74rem;
+    font-weight: 600;
+}
+
+.detalhes-item:not(.detalhes-avaliacao) small::before {
+    content: "\23F1";
+    font-size: .8rem;
+}
+
+/* Preço em pílula dourada */
+
+.detalhes-preco {
+    flex-shrink: 0;
+
+    padding: 7px 13px;
+
+    border: 1px solid rgba(255, 193, 7, .25);
+    border-radius: 30px;
+
+    background: rgba(255, 193, 7, .08);
+    color: var(--primary);
+
+    font-size: .88rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .detalhes-item {
+        padding: 14px;
+    }
+}

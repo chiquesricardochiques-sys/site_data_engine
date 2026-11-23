@@ -13,7 +13,7 @@
 
         <input type="hidden" name="profissional_id" id="profissionalInput" value="{{selectedProfissional}}">
         <input type="hidden" name="data" id="dataInput" value="{{selectedData}}">
-        <input type="hidden" name="hora" id="horaInput" value="">
+        <input type="hidden" name="hora" id="horaInput" value="{{selectedHora}}">
 
         <!-- ================= PROFISSIONAL ================= -->
         <section class="sel-section">
@@ -54,7 +54,7 @@
 
             <div class="hours-grid" id="horariosGrid">
                 {{#each horariosDisponiveis}}
-                    <div class="hour-card {{#unless this.disponivel}}disabled {{this.motivo}}{{/unless}}"
+                    <div class="hour-card {{#if this.selecionado}}selected{{/if}} {{#unless this.disponivel}}disabled {{this.motivo}}{{/unless}}"
                          data-hora="{{this.hora}}"
                          {{#unless this.disponivel}}title="Horário indisponível"{{/unless}}>{{this.hora}}</div>
                 {{else}}
@@ -105,7 +105,7 @@
             <textarea name="observacoes"
                       class="notes-input"
                       rows="3"
-                      placeholder="Ex: Prefiro sala climatizada, se possível."></textarea>
+                      placeholder="Ex: Prefiro sala climatizada, se possível.">{{observacoes}}</textarea>
         </section>
 
         <!-- ================= RESUMO + CONFIRMAR ================= -->
@@ -116,11 +116,9 @@
                 </p>
             </div>
 
-            {{#if logado}}
-                <button type="submit" class="confirm-btn" id="confirmBtn">Confirmar</button>
-            {{else}}
-                <a href="/login" class="confirm-btn">Fazer Login para Agendar</a>
-            {{/if}}
+            <button type="submit" class="confirm-btn" id="confirmBtn">
+                {{#if logado}}Confirmar{{else}}Entrar e confirmar{{/if}}
+            </button>
         </div>
 
     </form>
@@ -145,6 +143,8 @@
 
     // "hoje" vem do servidor (horário de Brasília), não do relógio do aparelho
     const HOJE = '{{currentDate}}';
+
+    const LOGADO = {{#if logado}}true{{else}}false{{/if}};
 
     let usaHorarios = {{#if semHorarios}}false{{else}}true{{/if}};
     let ultimaBusca = 0;
@@ -256,8 +256,8 @@
             label.dataset.duracao = servico.duracao_minutos;
             label.dataset.preco = servico.preco;
 
-            const fotoHtml = servico.foto_url 
-                ? `<img class="pro-img" src="${servico.foto_url}" alt="${servico.nome}" loading="lazy">` 
+            const fotoHtml = servico.foto_url
+                ? `<img class="pro-img" src="${servico.foto_url}" alt="${servico.nome}" loading="lazy">`
                 : `<span class="no-photo">Sem foto</span>`;
 
             label.innerHTML = `
@@ -423,7 +423,7 @@
 
         if (confirmBtn) {
             confirmBtn.disabled = true;
-            confirmBtn.textContent = 'Agendando...';
+            confirmBtn.textContent = LOGADO ? 'Agendando...' : 'Indo para o login...';
         }
     });
 

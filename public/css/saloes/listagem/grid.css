@@ -1,0 +1,39 @@
+
+/* ============================================================
+   LISTAGEM — GRID DE SALÕES
+============================================================ */
+
+.saloes-lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.saloes-lista li {
+    min-width: 0;
+    height: 100%;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    .saloes-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    .saloes-lista {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}

@@ -2,39 +2,42 @@ const express = require('express');
 
 const router = express.Router();
 
-const publicRouters = require('./public.routes');
-
 const clientController = require('../controllers/clientController');
-// const authClient = require('../middlewares/authClient');
+const salaoSelecionado = require('../middlewares/salaoSelecionado');
+const exigirLogin = require('../middlewares/exigirLogin');
 
-// Todas as rotas do cliente precisam de autenticação
-// router.use(authClient);
+// ------------------------------------------------------------
+// PERFIL: precisa de login (é da conta, não depende do salão)
+// ------------------------------------------------------------
+router.get('/profile', exigirLogin, clientController.mostrarPerfil);
+router.get('/profile/edit', exigirLogin, clientController.mostrarAlterarPerfil);
+router.post('/profile', exigirLogin, clientController.atualizarPerfil);
 
-router.use('/', publicRouters);
+// ------------------------------------------------------------
+// ABERTAS: precisam só do salão escolhido (sem login)
+// Sem salão na sessão, o middleware manda para "/" (lista de salões)
+// ------------------------------------------------------------
 
-// Home do cliente
-router.get('/', clientController.home);
+// Home do salão (informações + profissionais)
+router.get(['/', '/home'], salaoSelecionado, clientController.home);
 
-// AJAX - horários disponíveis
-router.get('/ajax/horarios', clientController.horariosAjax);
-router.post('/client/schedule/servicos', clientController.servicosAjax);
+// AJAX
+router.get('/ajax/horarios', salaoSelecionado, clientController.horariosAjax);
+router.post('/schedule/servicos', salaoSelecionado, clientController.servicosAjax);
 
-// Agendamento
-router.get('/schedule', clientController.mostrarAgendamento);
-router.post('/schedule', clientController.agendarHorario);
+// Tela de agendar
+router.get('/schedule', salaoSelecionado, clientController.mostrarAgendamento);
 
-// Meus agendamentos
-router.get('/my-schedules', clientController.meusAgendamentos);
-router.get('/my-schedules/history', clientController.historicoAgendamentos);
-router.post('/my-schedules/delete', clientController.deletarAgendamento);
-router.get('/my-schedules/details/:id', clientController.mostrarDados);
+// O POST decide sozinho: logado agenda; deslogado vai para o login
+// e volta com a escolha preservada.
+router.post('/schedule', salaoSelecionado, clientController.agendarHorario);
 
-// Perfil
-router.get('/profile', clientController.mostrarPerfil);
-
-// Perfil — tela de alteração
-router.get('/profile/edit', clientController.mostrarAlterarPerfil);
-
-router.post('/profile', clientController.atualizarPerfil);
+// ------------------------------------------------------------
+// PRIVADAS: login + salão
+// ------------------------------------------------------------
+router.get('/my-schedules', exigirLogin, clientController.meusAgendamentos);
+router.get('/my-schedules/history', exigirLogin, clientController.historicoAgendamentos);
+router.post('/my-schedules/delete', exigirLogin, clientController.deletarAgendamento);
+router.get('/my-schedules/details/:id', exigirLogin, clientController.mostrarDados);
 
 module.exports = router;

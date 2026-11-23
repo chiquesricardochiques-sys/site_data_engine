@@ -1,0 +1,31 @@
+/* ============================================================
+   NOTA / AVALIAÇÃO
+   Usado em: Card da listagem e identidade dos detalhes
+============================================================ */
+
+.salao-nota {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+
+    color: var(--primary);
+    font-size: .78rem;
+    font-weight: 800;
+}
+
+.salao-nota i {
+    font-size: .72rem;
+}
+
+.salao-nota-nova {
+    padding: 4px 9px;
+
+    border: 1px solid rgba(255, 193, 7, .25);
+    border-radius: 30px;
+
+    background: rgba(255, 193, 7, .08);
+    font-size: .66rem;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}

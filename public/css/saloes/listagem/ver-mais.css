@@ -1,0 +1,49 @@
+/* ============================================================
+   LISTAGEM — BOTÃO "VER MAIS"
+   Usado em: .saloes-mais
+============================================================ */
+
+.saloes-mais {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    min-width: 190px;
+    margin: 35px auto 0;
+    padding: 14px 24px;
+
+    border: 1px solid rgba(255, 193, 7, .4);
+    border-radius: 12px;
+
+    background: rgba(255, 193, 7, .08);
+    color: var(--primary);
+
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: .25s;
+}
+
+.saloes-mais:hover:not(:disabled) {
+    background: var(--primary);
+    color: var(--on-primary);
+    transform: translateY(-2px);
+}
+
+.saloes-mais:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.saloes-mais[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .saloes-mais {
+        width: 100%;
+    }
+}

@@ -6,18 +6,27 @@ const authService = require('../services/authApi.service');
 
 // ============================================================
 // LOGOUT
+// Sai da conta, mas mantém o salão escolhido.
 // ============================================================
 
 function logoutCliente(req, res) {
-    req.session.destroy(() => {
-        res.redirect('/');
+    const salao = req.session?.salao || null;
+
+    req.session.regenerate(() => {
+        if (salao) {
+            req.session.salao = salao;
+        }
+
+        req.session.save(() =>
+            res.redirect(salao ? '/client/home' : '/')
+        );
     });
 }
 
 
-// // ============================================================
-// // CADASTRO
-// // ============================================================
+// ============================================================
+// CADASTRO
+// ============================================================
 
 async function mostrarCadastro(req, res) {
     return res.render('public/register', {
@@ -40,6 +49,22 @@ async function mostrarLogin(req, res) {
         register: true,
         navbarPublic: true
     });
+}
+
+
+// Só aceita caminhos internos (evita redirecionar para outro site).
+function destinoSeguro(url) {
+    if (typeof url !== 'string') return null;
+
+    if (
+        !url.startsWith('/') ||
+        url.startsWith('//') ||
+        url.includes('\\')
+    ) {
+        return null;
+    }
+
+    return url;
 }
 
 
@@ -156,7 +181,13 @@ async function loginCliente(req, res) {
 
         // ----------------------------------------------------
         // 3. Cria uma nova sessão
+        //
+        // O regenerate apaga a sessão inteira; por isso o salão
+        // escolhido e a página de destino são guardados e restaurados.
         // ----------------------------------------------------
+
+        const salaoEscolhido = req.session.salao || null;
+        const aposLogin = req.session.aposLogin || null;
 
         await new Promise((resolve, reject) => {
             req.session.regenerate((erro) => {
@@ -168,20 +199,16 @@ async function loginCliente(req, res) {
             });
         });
 
+        if (salaoEscolhido) {
+            req.session.salao = salaoEscolhido;
+        }
+
         // ----------------------------------------------------
         // 4. Guarda os dados do usuário na sessão
         //
-        // A API Auth atualmente retorna:
-        //
-        // user.id
-        // user.nome
-        // user.email
-        // user.telefone
-        // user.status
-        // user.email_verificado
-        //
-        // Não inventamos access_token nem id_cliente,
-        // porque eles não vieram na resposta apresentada.
+        // A API Auth retorna:
+        //   user.id, user.nome, user.email, user.telefone,
+        //   user.status, user.email_verificado
         // ----------------------------------------------------
 
         req.session.cliente = {
@@ -216,10 +243,13 @@ async function loginCliente(req, res) {
         await garantirRelacaoCliente(usuario);
 
         // ----------------------------------------------------
-        // 7. Login concluído
+        // 7. Login concluído: volta para onde o cliente estava
         // ----------------------------------------------------
 
-        return res.redirect('/');
+        return res.redirect(
+            destinoSeguro(aposLogin) ||
+            (req.session.salao ? '/client/home' : '/')
+        );
 
     } catch (error) {
         console.error(
@@ -442,179 +472,6 @@ async function validarEmail(req, res) {
         });
     }
 }
-
-
-// ============================================================
-// LOGIN
-// ============================================================
-
-// async function mostrarLogin(req, res) {
-//     return res.render('public/login', {
-//         page: 'login',
-//         register: true,
-//         navbarPublic: true
-//     });
-// }
-
-
-// async function loginCliente(req, res) {
-//     const email = String(
-//         req.body.email || ''
-//     ).trim().toLowerCase();
-
-//     const senha = String(
-//         req.body.senha || ''
-//     );
-
-//     try {
-//         if (!email || !senha) {
-//             return res.status(400).render(
-//                 'public/login',
-//                 {
-//                     layout: 'client',
-//                     page: 'login',
-//                     error: 'Informe seu e-mail e sua senha.',
-//                     navbarPublic: true
-//                 }
-//             );
-//         }
-
-//         // ----------------------------------------------------
-//         // 1. Autentica na API central de autenticação
-//         // ----------------------------------------------------
-
-//         const result = await authService.login(
-//             email,
-//             senha
-//         );
-
-//         if (
-//             !result ||
-//             result.success !== true ||
-//             !result.user
-//         ) {
-//             return res.status(401).render(
-//                 'public/login',
-//                 {
-//                     layout: 'client',
-//                     page: 'login',
-//                     error:
-//                         'Não foi possível entrar. Verifique seus dados.',
-//                     navbarPublic: true
-//                 }
-//             );
-//         }
-
-//         const usuario = result.user;
-
-//         // ----------------------------------------------------
-//         // 2. Verifica o estado da conta
-//         // ----------------------------------------------------
-
-//         if (
-//             usuario.status !== 'ativo' ||
-//             usuario.email_verificado !== true
-//         ) {
-//             return res.status(403).render(
-//                 'public/login',
-//                 {
-//                     layout: 'client',
-//                     page: 'login',
-//                     error:
-//                         'Sua conta precisa estar ativa e com o e-mail confirmado.',
-//                     navbarPublic: true
-//                 }
-//             );
-//         }
-
-//         // ----------------------------------------------------
-//         // 3. Cria uma nova sessão
-//         // ----------------------------------------------------
-
-//         await new Promise((resolve, reject) => {
-//             req.session.regenerate((erro) => {
-//                 if (erro) {
-//                     return reject(erro);
-//                 }
-
-//                 resolve();
-//             });
-//         });
-
-//         // ----------------------------------------------------
-//         // 4. Guarda os dados do usuário na sessão
-//         //
-//         // A API Auth atualmente retorna:
-//         //
-//         // user.id
-//         // user.nome
-//         // user.email
-//         // user.telefone
-//         // user.status
-//         // user.email_verificado
-//         //
-//         // Não inventamos access_token nem id_cliente,
-//         // porque eles não vieram na resposta apresentada.
-//         // ----------------------------------------------------
-
-//         req.session.cliente = {
-//             auth_user_id: usuario.id,
-//             nome: usuario.nome,
-//             email: usuario.email,
-//             telefone: usuario.telefone || '',
-//             status: usuario.status,
-//             email_verificado: usuario.email_verificado
-//         };
-
-//         // ----------------------------------------------------
-//         // 5. Salva a sessão
-//         // ----------------------------------------------------
-
-//         await new Promise((resolve, reject) => {
-//             req.session.save((erroSalvar) => {
-//                 if (erroSalvar) {
-//                     return reject(erroSalvar);
-//                 }
-
-//                 resolve();
-//             });
-//         });
-
-//         // ----------------------------------------------------
-//         // 6. Login concluído
-//         // ----------------------------------------------------
-
-//         return res.redirect('/');
-
-//     } catch (error) {
-//         console.error(
-//             'Erro ao autenticar cliente:',
-//             {
-//                 status: error.status,
-//                 message: error.message,
-//                 data: error.data
-//             }
-//         );
-
-//         const status =
-//             error.status === 401
-//                 ? 401
-//                 : 500;
-
-//         return res.status(status).render(
-//             'public/login',
-//             {
-//                 layout: 'client',
-//                 page: 'login',
-//                 error:
-//                     error.status === 401
-//                         ? 'E-mail ou senha inválidos.'
-//                         : 'Erro ao realizar login. Tente novamente.',
-//                 navbarPublic: true
-//             }
-//         );
-//     }
-// }
 
 
 // ============================================================
@@ -876,7 +733,8 @@ async function validarRecuperacao(
 
 
 // ============================================================
-// HOME PÚBLICA
+// HOME PÚBLICA (antiga; não é mais roteada: a raiz "/" agora é a
+// lista de salões). Precisa de salão no contexto se for usada.
 // ============================================================
 
 async function home(req, res) {

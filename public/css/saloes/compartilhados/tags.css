@@ -1,0 +1,79 @@
+/* ============================================================
+   TAGS
+   Usado em: Card da listagem e identidade dos detalhes
+============================================================ */
+
+.salao-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 3px;
+}
+
+.salao-tags em {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 10px;
+
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 30px;
+
+    background: var(--card-date);
+    color: #b5b5b5;
+
+    font-size: .69rem;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.salao-tags em i {
+    font-size: .7rem;
+}
+
+/* Distância */
+
+.salao-tags .salao-distancia {
+    color: var(--primary);
+    border-color: rgba(255, 193, 7, .17);
+    background: rgba(255, 193, 7, .07);
+}
+
+/* Você tem horário marcado */
+
+.salao-tags .tem-horario {
+    color: var(--success);
+    border-color: rgba(128, 255, 159, .15);
+    background: rgba(128, 255, 159, .07);
+}
+
+/* Aberto / Fechado */
+
+.salao-tags .salao-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.salao-tags .salao-status.aberto {
+    color: var(--success);
+    border-color: rgba(128, 255, 159, .15);
+    background: rgba(128, 255, 159, .07);
+}
+
+.salao-tags .salao-status.fechado {
+    color: var(--danger);
+    border-color: rgba(255, 128, 128, .15);
+    background: rgba(255, 128, 128, .07);
+}
+
+/* Preço */
+
+.salao-tags .salao-preco {
+    color: var(--text);
+}
