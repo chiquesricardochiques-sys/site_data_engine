@@ -1,13 +1,11 @@
-/* @import URL("./styleMySchedules.css"); */
+
 /* ============================================================
-   HOME DO CLIENTE
-   Mesmos valores (cores, tamanhos, espaçamentos) do app mobile.
-   Tudo escopado em .client-home pra não vazar pro resto do site
-   (por isso .section-title, .status-badge etc. não conflitam).
+   HOME DO CLIENTE — HAIRLINK
+   Dark Premium / Gold
+   Layout priorizado para celular
    ============================================================ */
 
 .client-home {
-    /* paleta oficial CorteRapido */
     --brand: #FFC107;
     --brand-light: #ffdb4d;
     --text-main: #ffffff;
@@ -21,11 +19,14 @@
     --success: #8fd19e;
     --danger: #dc7777;
 
+    width: 100%;
     max-width: 720px;
     margin: 0 auto;
-    padding: 20px 0 30px;
+    padding: 12px 0 25px;
+
     background: var(--bg-app);
     color: var(--text-main);
+
     box-sizing: border-box;
 }
 
@@ -39,28 +40,30 @@
     text-decoration: none;
 }
 
-.client-home .home-section {
-    width: 100%;
-    margin-top: 25px;
-    padding: 0 20px;
+.client-home a:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
 }
 
+.client-home .home-section {
+    width: 100%;
+    margin-top: 20px;
+    padding: 0 14px;
+}
 
 /* ============================================================
-   ADICIONAR no final do styleSaloes.css
-   Ajuste as 3 variáveis abaixo para as cores do seu tema.
+   CARDS DE SALÕES
    ============================================================ */
 
 :root {
-    --sl-destaque: #c9a24b;           /* cor principal (botão agendar, nota) */
+    --sl-destaque: #c9a24b;
     --sl-borda: rgba(128, 128, 128, .25);
     --sl-suave: rgba(128, 128, 128, .12);
 }
 
-/* ---------- CARD (lista) ---------- */
-
-/* o card agora é <article>; ele não é mais um link inteiro */
-.salao-card { display: block; }
+.salao-card {
+    display: block;
+}
 
 .salao-topo {
     display: flex;
@@ -76,14 +79,31 @@
     color: var(--sl-destaque);
 }
 
-.salao-nota-nova { color: inherit; opacity: .6; }
+.salao-nota-nova {
+    color: inherit;
+    opacity: .6;
+}
 
-.salao-status { font-style: normal; font-size: .8rem; font-weight: 600; }
-.salao-status.aberto { color: #2e9b5a; }
-.salao-status.fechado { color: #c0453b; }
+.salao-status {
+    font-style: normal;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.salao-status.aberto {
+    color: #2e9b5a;
+}
+
+.salao-status.fechado {
+    color: #c0453b;
+}
 
 .salao-preco,
-.salao-equipe { font-style: normal; font-size: .8rem; opacity: .85; }
+.salao-equipe {
+    font-style: normal;
+    font-size: .8rem;
+    opacity: .85;
+}
 
 .salao-especialidades {
     display: flex;
@@ -98,7 +118,6 @@
     border-radius: 999px;
     background: var(--sl-suave);
     color: inherit;
-    text-decoration: none;
 }
 
 .salao-acoes {
@@ -114,7 +133,6 @@
     border-radius: 10px;
     font-size: .9rem;
     font-weight: 600;
-    text-decoration: none;
     border: 1px solid var(--sl-borda);
     color: inherit;
 }
@@ -125,75 +143,62 @@
     color: #111;
 }
 
-
-
-/* ---------------- STATUS CARD ---------------- */
-
 /* ============================================================
-   ETAPA 1: STATUS WRAP & SECTION TITLE (MINIMALISTA)
+   TÍTULOS DE SEÇÃO
    ============================================================ */
-
-.client-home .status-wrap {
-    width: 100%;
-    margin-bottom: 12px;
-    padding: 0 12px;
-}
 
 .client-home .section-title {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin: 0 0 6px;
-    font-size: 10px;
+
+    margin: 0 0 10px;
+
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
     text-transform: uppercase;
+
     color: var(--text-secondary);
 }
 
-/* Detalhe minimalista: um ponto indicador com a cor da marca */
 .client-home .section-title::before {
     content: '';
-    display: inline-block;
-    width: 4px;
-    height: 4px;
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: var(--brand);
 }
 
-
-
-
-
 /* ============================================================
    IDENTIDADE DO SALÃO
-============================================================ */
+   ============================================================ */
 
 .client-home .salon-header {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 
     width: 100%;
-    min-height: 110px;
-    padding: 18px;
+    min-height: 85px;
+    padding: 13px;
 
     background: linear-gradient(145deg, #22262b, #15171a);
     border: 1px solid rgba(255, 193, 7, 0.18);
-    border-radius: 14px;
+    border-radius: 13px;
 
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
 }
 
 .client-home .salon-logo {
-    flex-shrink: 0;
-
-    width: 76px;
-    height: 76px;
-
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
+
+    width: 62px;
+    height: 62px;
 
     object-fit: cover;
 
@@ -201,9 +206,9 @@
     background: #111317;
 
     border: 2px solid rgba(255, 193, 7, 0.7);
-    border-radius: 13px;
+    border-radius: 12px;
 
-    font-size: 28px;
+    font-size: 24px;
 }
 
 .client-home .salon-info {
@@ -212,10 +217,10 @@
 }
 
 .client-home .salon-name {
-    margin: 0 0 8px;
+    margin: 0 0 5px;
 
     color: var(--text-main);
-    font-size: 19px;
+    font-size: 17px;
     font-weight: 800;
     line-height: 1.3;
 
@@ -226,8 +231,9 @@
     margin: 0;
 
     color: var(--text-secondary);
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .client-home .salon-address::before {
@@ -235,22 +241,128 @@
     font-family: "Font Awesome 6 Free";
     font-weight: 900;
     color: var(--brand);
-    margin-right: 6px;
+    margin-right: 5px;
 }
 
 /* ============================================================
-   BOTÃO PRINCIPAL — AGENDAR HORÁRIO
-============================================================ */
+   IMAGEM PRINCIPAL DO SALÃO
+   ============================================================ */
+
+.client-home .salon-image-section {
+    margin-top: 16px;
+}
+
+.client-home .salon-main-image {
+    width: 100%;
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 193, 7, 0.12);
+
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+}
+
+.client-home .salon-main-image img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 300px;
+    min-height: 150px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 14px;
+}
+
+/* ============================================================
+   GALERIA DO SALÃO
+   ============================================================ */
+
+.client-home .salon-gallery-section {
+    margin-top: 20px;
+}
+
+.client-home .salon-gallery-header {
+    margin-bottom: 10px;
+}
+
+.client-home .salon-gallery-scroll {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    width: 100%;
+    padding: 2px 0 8px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.client-home .salon-gallery-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.client-home .salon-gallery-item {
+    position: relative;
+
+    flex: 0 0 190px;
+    width: 190px;
+    max-width: 75%;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 193, 7, 0.12);
+
+    scroll-snap-align: start;
+}
+
+.client-home .salon-gallery-item img {
+    display: block;
+
+    width: 100%;
+    height: 135px;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.client-home .salon-gallery-description {
+    margin: 0;
+    padding: 8px 10px;
+
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   BOTÃO PRINCIPAL — AGENDAR
+   ============================================================ */
 
 .client-home .cta-agendar {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 9px;
 
     width: 100%;
-    min-height: 52px;
-    padding: 12px 18px;
+    min-height: 48px;
+    padding: 11px 15px;
 
     color: var(--text-dark);
     background: linear-gradient(135deg, #ffdb4d, #FFC107);
@@ -258,168 +370,141 @@
     border: none;
     border-radius: 10px;
 
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: .4px;
     text-transform: uppercase;
 
-    box-shadow: 0 5px 18px rgba(255, 193, 7, 0.16);
+    box-shadow: 0 4px 14px rgba(255, 193, 7, 0.15);
 
     transition: transform .2s ease, box-shadow .2s ease;
 }
 
 .client-home .cta-agendar i {
-    font-size: 18px;
+    font-size: 17px;
 }
 
 .client-home .cta-agendar:hover {
     color: var(--text-dark);
     transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(255, 193, 7, 0.28);
+    box-shadow: 0 7px 18px rgba(255, 193, 7, 0.25);
 }
 
 /* ============================================================
-   RESPONSIVIDADE
-============================================================ */
-
-@media (max-width: 480px) {
-    .client-home .salon-header {
-        gap: 12px;
-        min-height: 95px;
-        padding: 14px;
-    }
-
-    .client-home .salon-logo {
-        width: 64px;
-        height: 64px;
-        font-size: 24px;
-    }
-
-    .client-home .salon-name {
-        font-size: 16px;
-    }
-
-    .client-home .salon-address {
-        font-size: 11px;
-    }
-
-    .client-home .cta-agendar {
-        min-height: 48px;
-        font-size: 13px;
-    }
-}
-
-
-
-
-
-
-/* ============================================================
-   ETAPA 2: STATUS CARD (TÉCNICA BEFORE + AFTER MASCARADO)
+   STATUS DO CLIENTE
    ============================================================ */
+
+.client-home .status-wrap {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 0 5px;
+}
 
 .client-home .status-card {
     position: relative;
     width: 100%;
-    padding: 14px;
+    padding: 13px;
+
     border-radius: 12px;
-    background: transparent; /* Fundo transparente pois o ::after será a máscara */
-    overflow: visible; /* Deixa a aura do ::before vazar */
+    background: transparent;
+
+    overflow: visible;
     z-index: 1;
 }
 
-/* 1. BEFORE: O Brilho/Aura Animado que fica atrás */
 .client-home .status-card::before {
     content: '';
     position: absolute;
-    inset: -3px; /* Vaza 3px para fora de todas as bordas */
-    border-radius: 15px;
-    
-    /* Gradiente vibrante para o efeito de borda iluminada */
-    background: linear-gradient(135deg, rgba(255, 193, 7, 0.7), rgba(255, 193, 7, 0.15));
-    
-    filter: blur(8px); /* Deixa a aura suave */
+    inset: -2px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 193, 7, 0.55),
+        rgba(255, 193, 7, 0.08)
+    );
+
+    filter: blur(7px);
     animation: borderGlowPulse 4s ease-in-out infinite alternate;
-    z-index: -2; /* Fica no fundo de tudo */
+
+    z-index: -2;
     pointer-events: none;
 }
 
-/* 2. AFTER: O Miolo do Card que esconde o brilho no centro */
-/* 2. AFTER: O Miolo do Card em 3D que esconde o brilho no centro */
 .client-home .status-card::after {
     content: '';
     position: absolute;
     inset: 0;
+
     border-radius: 12px;
-    
-    /* Gradiente cinza diagonal mais marcado para profundidade 3D */
-    background: linear-gradient(145deg, #282c34 0%, #121418 100%);
-    
-    /* Borda muito sutil em toda a volta */
+
+    background: linear-gradient(
+        145deg,
+        #282c34 0%,
+        #121418 100%
+    );
+
     border: 1px solid rgba(255, 255, 255, 0.08);
-    
-    /* RELEVO 3D: 
-       1. Linha de luz branca no topo/esquerda (highlights)
-       2. Sombra escura profunda embaixo/direita (depth)
-       3. Sombra projetada para fora sobre a luz do fundo */
-    box-shadow: 
-        inset 1px 1px 1px rgba(255, 255, 255, 0.2),  /* Luz alta no topo/esquerda */
-        inset -2px -2px 4px rgba(0, 0, 0, 0.8),       /* Sombreamento embaixo/direita */
-        0 10px 25px rgba(0, 0, 0, 0.6);               /* Sombra externa trazendo o card pra frente */
-                
-    z-index: -1; /* Fica acima do ::before e abaixo do texto */
+
+    box-shadow:
+        inset 1px 1px 1px rgba(255, 255, 255, 0.15),
+        inset -2px -2px 4px rgba(0, 0, 0, 0.7),
+        0 8px 20px rgba(0, 0, 0, 0.5);
+
+    z-index: -1;
     pointer-events: none;
 }
 
-/* Animação que faz a borda "respirar" */
 @keyframes borderGlowPulse {
     0% {
-        opacity: 0.1;
+        opacity: .1;
         filter: blur(5px);
     }
+
     100% {
-        opacity: 0.4;
-        filter: blur(10px);
+        opacity: .4;
+        filter: blur(9px);
     }
 }
-
-
-
-
-
-/* ============================================================
-   ETAPA 3: STATUS HEADER, GREETING & BADGE
-   ============================================================ */
 
 .client-home .status-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+
     margin-bottom: 10px;
 }
 
 .client-home .greeting {
+    min-width: 0;
+
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.2px;
     color: var(--text-main);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* Sutil relevo no texto */
+
+    overflow-wrap: anywhere;
 }
 
-/* Etiqueta de status estilo "Pílula" moderna */
 .client-home .status-badge {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 4px 9px;
+
+    flex-shrink: 0;
+    padding: 4px 8px;
+
     border-radius: 20px;
-    background: rgba(0, 0, 0, 0.35); /* Fundo escuro translúcido */
-    border: 1px solid rgba(255, 255, 255, 0.08); /* Borda bem delicada */
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: .4px;
     text-transform: uppercase;
+
     color: var(--brand-light);
 }
 
@@ -428,42 +513,30 @@
     color: var(--brand);
 }
 
-/* Variações de cor da pílula conforme o status do agendamento */
-.client-home .status-badge.status-confirmado { 
-    color: var(--success); 
+.client-home .status-badge.status-confirmado,
+.client-home .status-badge.status-concluido {
+    color: var(--success);
     border-color: rgba(143, 209, 158, 0.25);
     background: rgba(143, 209, 158, 0.08);
 }
 
-.client-home .status-badge.status-concluido { 
-    color: var(--success); 
-    border-color: rgba(143, 209, 158, 0.25);
-    background: rgba(143, 209, 158, 0.08);
-}
-
-.client-home .status-badge.status-cancelado { 
-    color: var(--danger); 
+.client-home .status-badge.status-cancelado {
+    color: var(--danger);
     border-color: rgba(220, 119, 119, 0.25);
     background: rgba(220, 119, 119, 0.08);
 }
 
-
-
-
-
-
-
-
-
 .client-home .status-details {
-    margin-bottom: 12px;
+    margin-bottom: 11px;
 }
 
 .client-home .status-services {
-    margin: 0 0 2px;
-    font-size: 13px;
+    margin: 0 0 3px;
+
+    font-size: 12px;
     font-weight: 600;
     color: var(--text-main);
+
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -471,8 +544,9 @@
 
 .client-home .status-info {
     margin: 0;
+
     font-size: 11px;
-    line-height: 16px;
+    line-height: 17px;
     color: var(--text-secondary);
 }
 
@@ -482,16 +556,21 @@
 }
 
 .client-home .status-message {
-    margin: 0 0 16px;
-    font-size: 12px;
-    line-height: 18px;
+    margin: 0 0 13px;
+
+    font-size: 11px;
+    line-height: 17px;
     color: var(--text-secondary);
 }
 
-/* // contador regressivo  */
+/* ============================================================
+   CONTADOR REGRESSIVO
+   ============================================================ */
+
 .client-home .countdown {
-    margin-bottom: 12px;
-    padding: 10px;
+    margin-bottom: 11px;
+    padding: 9px;
+
     border-radius: 8px;
     background: rgba(0, 0, 0, 0.2);
 }
@@ -501,46 +580,62 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    margin-bottom: 4px;
-    font-size: 11px;
+
+    margin-bottom: 5px;
+
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.5px;
+    letter-spacing: .3px;
     text-transform: uppercase;
+
     color: var(--brand-light);
 }
 
 .client-home .progress-bg {
     width: 100%;
     height: 4px;
+
     border-radius: 2px;
     overflow: hidden;
+
     background: rgba(255, 255, 255, 0.1);
 }
 
 .client-home .progress-fill {
     width: 0;
     height: 100%;
+
     border-radius: 2px;
     background: var(--brand);
-    transition: width 0.4s linear;
+
+    transition: width .4s linear;
 }
 
-/* // botão primário: ghost (transparente, borda amarela)  */
+/* ============================================================
+   BOTÕES DE CONTA
+   ============================================================ */
+
 .client-home .ghost-btn {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 100%;
-    height: 38px;
-    border: 1.5px solid var(--brand);
+    min-height: 36px;
+    padding: 8px;
+
+    border: 1px solid var(--brand);
     border-radius: 8px;
+
     background: transparent;
-    font-size: 11px;
+
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.3px;
+    letter-spacing: .3px;
     text-transform: uppercase;
+
     color: var(--brand);
-    transition: background 0.2s;
+    transition: background .2s;
 }
 
 .client-home .ghost-btn:hover {
@@ -549,10 +644,12 @@
 
 .client-home .text-link {
     display: block;
-    margin-top: 12px;
+    margin-top: 10px;
+
     text-align: center;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
+
     color: var(--text-secondary);
 }
 
@@ -560,35 +657,263 @@
     color: var(--brand-light);
 }
 
-/* ---------------- ESPECIALISTAS ---------------- */
+/* ============================================================
+   NOSSOS SERVIÇOS
+   ============================================================ */
+
+.client-home .services-section {
+    margin-top: 24px;
+}
+
+.client-home .services-header {
+    margin-bottom: 12px;
+    padding: 0 3px;
+}
+
+.client-home .services-title {
+    margin: 0 0 4px;
+
+    color: var(--text-main);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.client-home .services-subtitle {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* CARROSSEL */
+
+.client-home .services-scroll {
+    display: flex;
+    align-items: stretch;
+    gap: 11px;
+
+    width: 100%;
+    padding: 3px 2px 10px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.client-home .services-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* CARD */
+
+.client-home .service-card {
+    display: flex;
+    flex: 0 0 210px;
+    flex-direction: column;
+
+    width: 210px;
+    min-width: 210px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 193, 7, 0.15);
+    border-radius: 12px;
+
+    background: linear-gradient(145deg, #22262b, #121418);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+    scroll-snap-align: start;
+    color: var(--text-main);
+}
+
+/* FOTO */
+
+.client-home .service-image-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 120px;
+    min-height: 120px;
+
+    overflow: hidden;
+    background: #111317;
+}
+
+.client-home .service-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.client-home .service-image-placeholder {
+    color: rgba(255, 193, 7, 0.65);
+
+    background: linear-gradient(145deg, #282c34, #111317);
+
+    font-size: 36px;
+}
+
+/* INFORMAÇÕES */
+
+.client-home .service-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    padding: 11px;
+}
+
+.client-home .service-name {
+    margin: 0 0 5px;
+
+    color: var(--text-main);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+.client-home .service-description {
+    display: -webkit-box;
+
+    margin: 0 0 9px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    line-height: 1.4;
+
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+/* PREÇO E TEMPO */
+
+.client-home .service-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    margin-top: auto;
+    margin-bottom: 10px;
+}
+
+.client-home .service-price {
+    color: var(--brand-light);
+
+    font-size: 16px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.client-home .service-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    color: var(--text-secondary);
+
+    font-size: 9px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.client-home .service-duration i {
+    color: var(--brand);
+    font-size: 10px;
+}
+
+/* BOTÃO */
+
+.client-home .service-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: 100%;
+    min-height: 34px;
+    padding: 7px;
+
+    border: 1px solid var(--brand);
+    border-radius: 7px;
+
+    background: var(--brand);
+
+    color: var(--text-dark);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+}
+
+.client-home .service-btn i {
+    font-size: 11px;
+}
+
+.client-home .service-btn:hover {
+    color: var(--text-dark);
+    background: var(--brand-light);
+}
+
+/* ============================================================
+   NOSSOS ESPECIALISTAS
+   ============================================================ */
 
 .client-home .specialists-header {
-    margin-bottom: 24px;
-    padding: 0 16px;
+    margin-bottom: 10px;
+    padding: 0 3px;
 }
 
 .client-home .specialists-title {
     margin: 0 0 4px;
-    font-size: 22px;
+
+    font-size: 18px;
     font-weight: 800;
-    letter-spacing: 0.8px;
+    letter-spacing: .5px;
     text-transform: uppercase;
+
     color: var(--text-main);
 }
 
 .client-home .specialists-subtitle {
     margin: 0;
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.2px;
+
+    font-size: 11px;
     color: var(--text-secondary);
 }
 
 .client-home .specialists-scroll {
     display: flex;
-    gap: 12px;
-    /* 25 do container + 20 do card: espaço pra etiqueta que vaza no topo */
-    padding: 45px 16px 8px;
+    gap: 11px;
+
+    padding: 27px 2px 8px;
+
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -600,62 +925,70 @@
 
 .client-home .specialist-card {
     position: relative;
+
     display: flex;
-    flex: 0 0 150px;
+    flex: 0 0 125px;
     flex-direction: column;
     justify-content: space-between;
-    width: 150px;
-    height: 210px;
-    border-radius: 16px;
-    background: #000;
-    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.3);
-    color: var(--text-main);
-    transition: transform 0.2s;
-}
 
-.client-home .specialist-card:hover {
-    transform: translateY(-3px);
+    width: 125px;
+    height: 175px;
+
+    border-radius: 12px;
+    overflow: visible;
+
+    background: #000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+
+    color: var(--text-main);
 }
 
 .client-home .specialist-photo {
     position: absolute;
     inset: 0;
+
     width: 100%;
     height: 100%;
-    border-radius: 16px;
+
+    border-radius: 12px;
     object-fit: cover;
 }
 
-/* sem foto: inicial do nome */
 .client-home .specialist-initial {
     position: absolute;
     inset: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 16px;
-    font-size: 64px;
+
+    border-radius: 12px;
+
+    font-size: 52px;
     font-weight: 800;
-    color: rgba(255, 193, 7, 0.25);
+
+    color: rgba(255, 193, 7, 0.3);
     background: linear-gradient(160deg, #1e2125, #000);
 }
 
-/* etiqueta vazando pelo topo */
 .client-home .specialty-badge {
     position: absolute;
-    top: -20px;
-    right: 12px;
+    top: -15px;
+    right: 7px;
     z-index: 10;
-    max-width: 126px;
-    padding: 6px 10px;
-    border-radius: 8px;
+
+    max-width: 110px;
+    padding: 5px 7px;
+
+    border-radius: 7px;
     background: var(--brand);
-    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.3);
-    font-size: 10px;
+
+    font-size: 8px;
     font-weight: 800;
-    letter-spacing: 0.5px;
     text-transform: uppercase;
+
     color: var(--text-dark);
+
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -664,13 +997,15 @@
 .client-home .specialist-name {
     position: relative;
     z-index: 2;
-    padding: 10px;
-    border-radius: 16px 16px 0 0;
-    background: rgba(0, 0, 0, 0.4);
-    font-size: 15px;
+
+    padding: 8px;
+
+    border-radius: 12px 12px 0 0;
+    background: rgba(0, 0, 0, 0.55);
+
+    font-size: 12px;
     font-weight: 800;
-    text-align: left;
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -679,30 +1014,39 @@
 .client-home .specialist-btn {
     position: relative;
     z-index: 2;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 34px;
-    margin: 10px;
-    border-radius: 16px;
+
+    min-height: 29px;
+    margin: 7px;
+
+    border-radius: 8px;
     background: var(--brand);
-    font-size: 12px;
+
+    font-size: 9px;
     font-weight: 800;
-    letter-spacing: 0.5px;
     text-transform: uppercase;
+
     color: var(--text-dark);
 }
 
-/* ---------------- AÇÕES RÁPIDAS ---------------- */
+/* ============================================================
+   AÇÕES RÁPIDAS
+   ============================================================ */
 
 .client-home .actions-row {
     display: flex;
     width: 100%;
-    padding: 12px 0;
-    border-radius: 15px;
+
+    padding: 10px 0;
+    border-radius: 13px;
+
     background: var(--bg-actions);
     box-shadow: 0 4px 3px rgba(0, 0, 0, 0.3);
-    margin-bottom: 50px;
+
+    margin-bottom: 35px;
 }
 
 .client-home .action-item {
@@ -711,38 +1055,139 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 0 3px;
+
+    min-width: 0;
+    padding: 0 2px;
 }
 
 .client-home .action-card {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
-    margin-bottom: 2px;
-    border: 1.2px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
+
+    width: 42px;
+    height: 42px;
+    margin-bottom: 4px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+
     background: rgba(255, 255, 255, 0.02);
-    font-size: 22px;
+
+    font-size: 19px;
     color: #a19f99;
-    transition: all 0.2s;
+
+    transition: all .2s;
 }
 
-/* brilho neon ao tocar / passar o mouse (igual ao "pressed" do app) */
 .client-home .action-item:hover .action-card,
-.client-home .action-item:active .action-card {
+.client-home .action-item:active .action-card,
+.client-home .action-item:focus-visible .action-card {
     border-color: var(--tint);
     background: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 0 15px var(--tint);
+    box-shadow: 0 0 12px var(--tint);
     color: var(--tint);
     text-shadow: 0 0 8px var(--tint);
 }
 
 .client-home .action-label {
-    font-size: 8px;
+    font-size: 9px;
     font-weight: 700;
     text-align: center;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.15);
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   AJUSTES PARA TELAS MAIORES
+   ============================================================ */
+
+@media (min-width: 481px) {
+    .client-home {
+        padding-top: 20px;
+    }
+
+    .client-home .home-section {
+        margin-top: 25px;
+        padding: 0 20px;
+    }
+
+    .client-home .salon-header {
+        min-height: 105px;
+        padding: 17px;
+    }
+
+    .client-home .salon-logo {
+        width: 72px;
+        height: 72px;
+    }
+
+    .client-home .salon-name {
+        font-size: 19px;
+    }
+
+    .client-home .salon-main-image img {
+        max-height: 380px;
+    }
+
+    .client-home .salon-gallery-item {
+        flex-basis: 230px;
+        width: 230px;
+    }
+
+    .client-home .salon-gallery-item img {
+        height: 170px;
+    }
+
+    .client-home .services-title,
+    .client-home .specialists-title {
+        font-size: 21px;
+    }
+
+    .client-home .service-card {
+        flex-basis: 235px;
+        width: 235px;
+        min-width: 235px;
+    }
+
+    .client-home .service-image-wrap {
+        height: 145px;
+        min-height: 145px;
+    }
+
+    .client-home .service-info {
+        padding: 14px;
+    }
+
+    .client-home .service-name {
+        font-size: 16px;
+    }
+
+    .client-home .service-price {
+        font-size: 18px;
+    }
+
+    .client-home .specialist-card {
+        flex-basis: 145px;
+        width: 145px;
+        height: 200px;
+    }
+}
+
+/* ============================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .client-home .status-card::before {
+        animation: none;
+        opacity: .3;
+    }
+
+    .client-home *,
+    .client-home *::before,
+    .client-home *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }

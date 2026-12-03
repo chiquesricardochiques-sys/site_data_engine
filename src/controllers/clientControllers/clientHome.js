@@ -1,9 +1,5 @@
-const salaoApi = require('../../services/salaoApi.service');
 
-// Brasil não tem horário de verão desde 2019: horário de Brasília = -03:00.
-// O contador usa o instante exato (epoch), então funciona
-// mesmo se o aparelho do cliente estiver em outro fuso.
-const FUSO_SALAO = '-03:00';
+const salaoApi = require('../../services/salaoApi.service');
 
 const URL_AGENDAR = '/client/schedule';
 
@@ -11,6 +7,14 @@ const ROTULOS_STATUS = {
     pendente: 'Pendente',
     confirmado: 'Confirmado'
 };
+
+// DEBUG: liga/desliga os logs
+const DEBUG = true;
+
+function debug(titulo, valor) {
+    if (!DEBUG) return;
+    console.log(`[HOME DEBUG] ${titulo}:`, valor);
+}
 
 // ============================================================
 // Helpers
@@ -52,15 +56,86 @@ function montarUrlWhatsapp(salao) {
     return `https://wa.me/${numero}?text=${mensagem}`;
 }
 
-// Profissional sem foto: a view mostra a inicial do nome no lugar.
-// url_agendar abre a tela de agendar já com esse profissional selecionado.
+// ============================================================
+// Preparar profissionais
+// ============================================================
+
 function prepararProfissionais(lista) {
     return (lista || []).map(profissional => ({
         ...profissional,
-        inicial: String(profissional.nome || '?').trim().charAt(0).toUpperCase(),
+        inicial: String(profissional.nome || '?')
+            .trim()
+            .charAt(0)
+            .toUpperCase(),
+
         url_agendar: `${URL_AGENDAR}?profissional_id=${profissional.id}`
     }));
 }
+
+// ============================================================
+// Preparar serviços
+//
+// Mantém os campos que vieram da API Go:
+// id, servico_id, nome, descricao, img,
+// preco e duracao_minutos.
+// ============================================================
+
+function prepararServicos(lista) {
+    if (!Array.isArray(lista)) return [];
+
+    return lista
+        .filter(servico => servico && servico.servico_id)
+        .map(servico => ({
+            ...servico,
+
+            imagem: servico.img || null,
+
+            preco_fmt: Number(servico.preco || 0).toLocaleString(
+                'pt-BR',
+                {
+                    style: 'currency',
+                    currency: 'BRL'
+                }
+            ),
+
+            duracao_fmt: servico.duracao_minutos
+                ? `${servico.duracao_minutos} min`
+                : null,
+
+            url_agendar: URL_AGENDAR
+        }));
+}
+
+// ============================================================
+// Preparar imagens do salão
+//
+// banner = saloes.img_salao; se vazio, usa a imagem
+// principal da galeria.
+//
+// A galeria não repete a imagem do banner.
+// ============================================================
+
+function prepararImagensSalao(data) {
+    const salao = data?.salao || {};
+
+    const todas = Array.isArray(data?.imagens)
+        ? data.imagens.filter(imagem => imagem && imagem.url)
+        : [];
+
+    const principal = todas.find(imagem => imagem.principal);
+
+    const imgSalao = salao.img_salao || principal?.url || null;
+
+    return {
+        logo_url: salao.logo_url || null,
+        img_salao: imgSalao,
+        imagens: todas.filter(imagem => imagem.url !== imgSalao)
+    };
+}
+
+// ============================================================
+// Próximo agendamento
+// ============================================================
 
 function prepararProximoAgendamento(item) {
     if (!item) return null;
@@ -107,39 +182,112 @@ function prepararProximoAgendamento(item) {
     };
 }
 
-// Home do cliente logado. Se o /client-home falhar, a página ainda
-// abre com a home pública (só fica sem o cartão do próximo agendamento).
+// ============================================================
+// Carregar Home do cliente
+// ============================================================
+
 async function carregarHomeCliente(authUserId) {
     try {
-        return await salaoApi.clientHome(authUserId);
+        const result = await salaoApi.clientHome(authUserId);
+
+        return {
+            result,
+            origem: 'GO /client-home'
+        };
+
     } catch (error) {
         console.error(
             'Erro ao carregar /client-home, usando home pública:',
             error.data || error.message
         );
 
-        return salaoApi.home();
+        const result = await salaoApi.home();
+
+        return {
+            result,
+            origem: 'GO /home (FALLBACK, o /client-home falhou)'
+        };
     }
 }
 
 // ============================================================
-// GET /client/home - informações do salão (aberta, sem login)
+// GET /client/home
 // ============================================================
 
 async function home(req, res) {
     try {
+        debug('controller', 'CLIENT HOME rodou');
+
         const cliente = req.session?.cliente || null;
         const logado = Boolean(cliente?.auth_user_id);
 
-        const result = logado
-            ? await carregarHomeCliente(cliente.auth_user_id)
-            : await salaoApi.home();
+        debug('logado', logado);
+        debug('session.cliente', cliente);
+
+        let result;
+        let origem;
+
+        if (logado) {
+            ({ result, origem } = await carregarHomeCliente(
+                cliente.auth_user_id
+            ));
+        } else {
+            result = await salaoApi.home();
+            origem = 'GO /home (visitante sem login)';
+        }
 
         const data = result.data || {};
         const salao = data.salao || null;
 
+        // ====================================================
+        // DEBUG: dados recebidos da API Go
+        // ====================================================
+
+        debug('origem dos dados', origem);
+        debug('chaves em data', Object.keys(data));
+
+        debug('salao (imagens)', {
+            nome: salao?.nome,
+            logo_url: salao?.logo_url,
+            img_salao: salao?.img_salao
+        });
+
+        debug('data.imagens', data.imagens);
+        debug('qtd profissionais', (data.profissionais || []).length);
+        debug('qtd serviços', (data.servicos || []).length);
+
+        debug('data.servicos', data.servicos);
+        debug('proximo_agendamento (cru)', data.proximo_agendamento);
+
+        // ====================================================
+        // Preparar dados para a view
+        // ====================================================
+
         const urlMapa = montarUrlMapa(salao);
         const urlWhatsapp = montarUrlWhatsapp(salao);
+
+        const imagensSalao = prepararImagensSalao(data);
+
+        const profissionais = prepararProfissionais(
+            data.profissionais
+        );
+
+        const servicos = prepararServicos(
+            data.servicos
+        );
+
+        const proximoAgendamento = prepararProximoAgendamento(
+            data.proximo_agendamento
+        );
+
+        // ====================================================
+        // DEBUG: dados enviados para a view
+        // ====================================================
+
+        debug('imagensSalao -> view', imagensSalao);
+        debug('profissionais -> view', profissionais);
+        debug('servicos -> view', servicos);
+        debug('proximoAgendamento -> view', proximoAgendamento);
 
         return res.render('client/home', {
             styleClient: 'homeStyle.css',
@@ -150,15 +298,17 @@ async function home(req, res) {
 
             textos: data.textos || {},
             salao,
-            profissionais: prepararProfissionais(data.profissionais),
-            proximoAgendamento: prepararProximoAgendamento(
-                data.proximo_agendamento
-            ),
 
-            // botão central "Agendar horário"
+            imagensSalao,
+            profissionais,
+            servicos,
+
+            proximoAgendamento,
+
+            // Botão central "Agendar horário"
             urlAgendar: URL_AGENDAR,
 
-            // cartão de localização e ações
+            // Cartão de localização e ações
             urlMapa,
             urlWhatsapp,
             temAcoes: Boolean(urlMapa || urlWhatsapp || logado)
@@ -170,7 +320,9 @@ async function home(req, res) {
             error.data || error.message
         );
 
-        return res.status(500).send('Erro ao carregar página inicial');
+        return res.status(500).send(
+            'Erro ao carregar página inicial'
+        );
     }
 }
 

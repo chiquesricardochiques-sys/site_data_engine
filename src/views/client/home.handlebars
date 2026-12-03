@@ -1,87 +1,209 @@
+
 <div class="app-content client-home">
 
     <!-- ======================================================
          INFORMAÇÕES DO SALÃO
          ====================================================== -->
+
     {{#if salao}}
+
         <section class="home-section">
+
             <div class="salon-header">
 
                 {{#if salao.logo_url}}
+
                     <img
                         class="salon-logo"
                         src="{{salao.logo_url}}"
                         alt="{{salao.nome}}"
+                        loading="lazy"
                     >
+
                 {{else}}
+
                     <span class="salon-logo">
                         <i class="fas fa-cut"></i>
                     </span>
+
                 {{/if}}
 
                 <div class="salon-info">
-                    <h1 class="salon-name">{{salao.nome}}</h1>
+
+                    <h1 class="salon-name">
+                        {{salao.nome}}
+                    </h1>
 
                     {{#if salao.endereco}}
+
                         <p class="salon-address">
+
                             {{salao.endereco}}
+
                             {{#if salao.cidade}}
                                 · {{salao.cidade}}{{#if salao.estado}} - {{salao.estado}}{{/if}}
                             {{/if}}
+
                         </p>
+
                     {{else}}
+
                         {{#if salao.cidade}}
+
                             <p class="salon-address">
                                 {{salao.cidade}}{{#if salao.estado}} - {{salao.estado}}{{/if}}
                             </p>
+
                         {{/if}}
+
                     {{/if}}
+
                 </div>
 
             </div>
+
         </section>
+
     {{/if}}
 
 
     <!-- ======================================================
-         BOTÃO CENTRAL: AGENDAR HORÁRIO (aberto, sem login)
+         IMAGEM PRINCIPAL DO SALÃO
          ====================================================== -->
+
+    {{#if imagensSalao.img_salao}}
+
+        <section class="home-section salon-image-section">
+
+            <div class="salon-main-image">
+
+                <img
+                    src="{{imagensSalao.img_salao}}"
+                    alt="Espaço do {{salao.nome}}"
+                    loading="lazy"
+                >
+
+            </div>
+
+        </section>
+
+    {{/if}}
+
+
+    <!-- ======================================================
+         GALERIA DE IMAGENS DO SALÃO
+         ====================================================== -->
+
+    {{#if imagensSalao.imagens.length}}
+
+        <section class="home-section salon-gallery-section">
+
+            <div class="salon-gallery-header">
+
+                <h2 class="section-title">
+                    Conheça nosso espaço
+                </h2>
+
+            </div>
+
+            <div class="salon-gallery-scroll">
+
+                {{#each imagensSalao.imagens}}
+
+                    <div class="salon-gallery-item">
+
+                        <img
+                            src="{{this.url}}"
+                            alt="{{#if this.descricao}}{{this.descricao}}{{else}}Foto do salão{{/if}}"
+                            loading="lazy"
+                        >
+
+                        {{#if this.descricao}}
+
+                            <p class="salon-gallery-description">
+                                {{this.descricao}}
+                            </p>
+
+                        {{/if}}
+
+                    </div>
+
+                {{/each}}
+
+            </div>
+
+        </section>
+
+    {{/if}}
+
+
+    <!-- ======================================================
+         BOTÃO CENTRAL: AGENDAR HORÁRIO
+         ====================================================== -->
+
     <section class="home-section">
-        <a class="cta-agendar" href="/client/schedule">
+
+        <a class="cta-agendar" href="{{urlAgendar}}">
+
             <i class="far fa-calendar-plus"></i>
+
             Agendar horário
+
         </a>
+
     </section>
 
 
     <!-- ======================================================
          STATUS DO CLIENTE / CONVITE PARA ENTRAR
          ====================================================== -->
+
     <section class="home-section">
+
         <div class="status-wrap">
 
             <h2 class="section-title">
-                {{#if logado}}O seu status{{else}}Sua conta{{/if}}
+
+                {{#if logado}}
+                    O seu status
+                {{else}}
+                    Sua conta
+                {{/if}}
+
             </h2>
 
             <div class="status-card">
 
                 <div class="status-header">
+
                     <span class="greeting">
+
                         {{#if logado}}
+
                             Olá, {{cliente.nome}}
+
                         {{else}}
+
                             Bem-vindo!
+
                         {{/if}}
+
                     </span>
 
                     {{#if proximoAgendamento}}
+
                         <span class="status-badge status-{{proximoAgendamento.status}}">
+
                             <i class="fas fa-clock"></i>
+
                             {{proximoAgendamento.status_label}}
+
                         </span>
+
                     {{/if}}
+
                 </div>
+
 
                 {{#if logado}}
 
@@ -91,27 +213,29 @@
 
                             <div class="status-details">
 
-                                {{#if servicos_texto}}
-                                    <p class="status-services">
-                                        {{servicos_texto}}
-                                    </p>
-                                {{/if}}
-
                                 <p class="status-info">
+
                                     Com
+
                                     <span class="highlight">
                                         {{profissional}}
                                     </span>
+
                                 </p>
 
+
                                 <p class="status-info">
+
                                     {{data_fmt}} às {{hora}}
+
                                     {{#if hora_fim}}
                                         até {{hora_fim}}
                                     {{/if}}
+
                                 </p>
 
                             </div>
+
 
                             {{#if inicio_ms}}
 
@@ -123,15 +247,19 @@
                                 >
 
                                     <div class="countdown-row">
+
                                         <span class="countdown-text">
                                             Sincronizando...
                                         </span>
 
                                         <span class="countdown-pct"></span>
+
                                     </div>
 
                                     <div class="progress-bg">
+
                                         <div class="progress-fill"></div>
+
                                     </div>
 
                                 </div>
@@ -140,17 +268,23 @@
 
                         {{/with}}
 
+
                         <a
                             href="/client/my-schedules"
                             class="ghost-btn"
                         >
+
                             Ver Meus Agendamentos
+
                         </a>
+
 
                     {{else}}
 
                         <p class="status-message">
+
                             Você não tem horários agendados neste salão no momento.
+
                         </p>
 
                     {{/if}}
@@ -158,34 +292,150 @@
                 {{else}}
 
                     <p class="status-message">
+
                         Escolha seu profissional e agende à vontade.
+
                         Você só precisa entrar na hora de confirmar.
+
                     </p>
+
 
                     <a
                         href="/login"
                         class="ghost-btn"
                     >
+
                         Entrar
+
                     </a>
+
 
                     <a
                         href="/register"
                         class="text-link"
                     >
+
                         Criar Minha Conta
+
                     </a>
 
                 {{/if}}
 
             </div>
+
         </div>
+
     </section>
+
+
+    <!-- ======================================================
+         NOSSOS SERVIÇOS
+         ====================================================== -->
+
+    {{#if servicos.length}}
+
+        <section class="home-section services-section">
+
+            <div class="services-header">
+
+                <h2 class="services-title">
+                    Nossos Serviços
+                </h2>
+
+                <p class="services-subtitle">
+                    Confira nossos serviços e escolha o seu
+                </p>
+
+            </div>
+
+            <div class="services-scroll">
+
+                {{#each servicos}}
+
+                    <article class="service-card">
+
+                        {{#if this.imagem}}
+
+                            <div class="service-image-wrap">
+
+                                <img
+                                    class="service-image"
+                                    src="{{this.imagem}}"
+                                    alt="{{this.nome}}"
+                                    loading="lazy"
+                                >
+
+                            </div>
+
+                        {{else}}
+
+                            <div class="service-image-wrap service-image-placeholder">
+
+                                <i class="fas fa-cut"></i>
+
+                            </div>
+
+                        {{/if}}
+
+                        <div class="service-info">
+
+                            <h3 class="service-name">
+                                {{this.nome}}
+                            </h3>
+
+                            {{#if this.descricao}}
+
+                                <p class="service-description">
+                                    {{this.descricao}}
+                                </p>
+
+                            {{/if}}
+
+                            <div class="service-details">
+
+                                <span class="service-price">
+                                    {{this.preco_fmt}}
+                                </span>
+
+                                {{#if this.duracao_fmt}}
+
+                                    <span class="service-duration">
+                                        <i class="far fa-clock"></i>
+                                        {{this.duracao_fmt}}
+                                    </span>
+
+                                {{/if}}
+
+                            </div>
+
+                            <a
+                                class="service-btn"
+                                href="{{this.url_agendar}}"
+                            >
+
+                                <i class="far fa-calendar-plus"></i>
+
+                                Agendar serviço
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {{/each}}
+
+            </div>
+
+        </section>
+
+    {{/if}}
 
 
     <!-- ======================================================
          NOSSOS ESPECIALISTAS
          ====================================================== -->
+
     {{#if profissionais.length}}
 
         <section class="home-section">
@@ -202,13 +452,14 @@
 
             </div>
 
+
             <div class="specialists-scroll">
 
                 {{#each profissionais}}
 
                     <a
                         class="specialist-card"
-                        href="/client/schedule?profissional_id={{this.id}}"
+                        href="{{this.url_agendar}}"
                     >
 
                         {{#if this.foto_url}}
@@ -228,6 +479,7 @@
 
                         {{/if}}
 
+
                         {{#if this.especialidade}}
 
                             <span class="specialty-badge">
@@ -236,13 +488,16 @@
 
                         {{/if}}
 
+
                         <div class="specialist-name">
                             {{this.nome}}
                         </div>
 
+
                         <span class="specialist-btn">
                             Agendar horário
                         </span>
+
 
                     </a>
 
@@ -259,6 +514,7 @@
          AÇÕES RÁPIDAS
          mapa | whatsapp | trocar salão | sair
          ====================================================== -->
+
     <section class="home-section">
 
         <div class="actions-row">
@@ -272,13 +528,17 @@
                     target="_blank"
                     rel="noopener"
                 >
+
                     <span class="action-card">
+
                         <i class="fas fa-map-marker-alt"></i>
+
                     </span>
 
                     <span class="action-label">
                         Mapa
                     </span>
+
                 </a>
 
             {{/if}}
@@ -293,13 +553,17 @@
                     target="_blank"
                     rel="noopener"
                 >
+
                     <span class="action-card">
+
                         <i class="fab fa-whatsapp"></i>
+
                     </span>
 
                     <span class="action-label">
                         WhatsApp
                     </span>
+
                 </a>
 
             {{/if}}
@@ -310,13 +574,17 @@
                 style="--tint: #5da9e3"
                 href="/trocar-salao"
             >
+
                 <span class="action-card">
+
                     <i class="fas fa-exchange-alt"></i>
+
                 </span>
 
                 <span class="action-label">
                     Trocar salão
                 </span>
+
             </a>
 
 
@@ -327,13 +595,17 @@
                     style="--tint: #e35d5d"
                     href="/logout"
                 >
+
                     <span class="action-card">
+
                         <i class="fas fa-sign-out-alt"></i>
+
                     </span>
 
                     <span class="action-label">
                         Sair
                     </span>
+
                 </a>
 
             {{/if}}
@@ -345,7 +617,13 @@
 </div>
 
 
+<!-- ==========================================================
+     CONTADOR DO AGENDAMENTO
+     Mantido sem alterações na lógica
+     ========================================================== -->
+
 <script>
+
 (function () {
 
     const el = document.getElementById('countdown');
@@ -381,13 +659,11 @@
 
 
         /*
-         * ======================================================
          * ANTES DO AGENDAMENTO
-         * ======================================================
-         *
          * A barra representa as 24 horas anteriores
          * ao horário marcado.
          */
+
         if (agora < inicio) {
 
             const diff = inicio - agora;
@@ -427,19 +703,10 @@
 
 
         /*
-         * ======================================================
          * DURANTE O ATENDIMENTO
-         * ======================================================
-         *
-         * Aqui usamos a duração REAL:
-         *
-         * inicio -> fim
-         *
-         * Portanto:
-         *
-         * 19:00 -> 19:10 = 10 minutos
-         * 19:00 -> 19:40 = 40 minutos
+         * Duração REAL: inicio -> fim
          */
+
         } else if (agora < fim) {
 
             msg = 'Horário atual';
@@ -454,15 +721,15 @@
 
 
         /*
-         * ======================================================
          * AGENDAMENTO ENCERRADO
-         * ======================================================
          */
+
         } else {
 
             msg = 'Horário encerrado';
 
             progresso = 100;
+
         }
 
 
@@ -474,6 +741,7 @@
                 : '';
 
         fill.style.width = progresso + '%';
+
     }
 
 
@@ -485,4 +753,5 @@
     );
 
 })();
+
 </script>

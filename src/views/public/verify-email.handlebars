@@ -1,12 +1,36 @@
-```handlebars
+
 <div class="login-card">
 
+    <!-- =====================================================
+         CABEÇALHO
+         ===================================================== -->
+
     <div class="header">
+
         <div class="logo-circle">
-            <i data-lucide="mail-check"></i>
+
+            <!-- Ícone de e-mail em SVG, sem depender do Lucide -->
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="30"
+                height="30"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+                <path d="m16 16 2 2 4-4"/>
+            </svg>
+
         </div>
 
-        <h2>Confirme seu e-mail</h2>
+        <h2>
+            Confirme seu e-mail
+        </h2>
 
         <p class="subtitle">
             Enviamos um código de confirmação para:
@@ -15,26 +39,67 @@
         <p>
             <strong>{{email}}</strong>
         </p>
+
     </div>
 
+
+    <!-- =====================================================
+         MENSAGEM DE ERRO
+         ===================================================== -->
+
     {{#if error}}
-        <div class="error-toast" role="alert">
-            <i data-lucide="alert-circle" style="width: 16px;"></i>
-            {{error}}
+
+        <div
+            class="error-toast"
+            role="alert"
+        >
+
+            <i data-lucide="alert-circle"></i>
+
+            <span>
+                {{error}}
+            </span>
+
         </div>
+
     {{/if}}
+
+
+    <!-- =====================================================
+         MENSAGEM DE SUCESSO
+         ===================================================== -->
 
     {{#if success}}
-        <div class="error-toast success" role="status">
-            <i data-lucide="check-circle" style="width: 16px;"></i>
-            {{success}}
+
+        <div
+            class="error-toast success"
+            role="status"
+        >
+
+            <i data-lucide="check-circle"></i>
+
+            <span>
+                {{success}}
+            </span>
+
         </div>
+
     {{/if}}
 
-    <form action="/verify-email" method="POST">
+
+    <!-- =====================================================
+         FORMULÁRIO DE VALIDAÇÃO
+         ===================================================== -->
+
+    <form
+        action="/verify-email"
+        method="POST"
+    >
 
         <div class="form-group">
+
             <div class="input-wrapper">
+
                 <i data-lucide="key-round"></i>
 
                 <input
@@ -46,27 +111,45 @@
                     placeholder="Digite o código recebido"
                     aria-label="Código de confirmação"
                 >
+
             </div>
+
         </div>
 
+
+        <!-- =================================================
+             BOTÃO CONFIRMAR
+             ================================================= -->
+
         <button type="submit">
-            Confirmar e-mail
-            <i data-lucide="arrow-right" style="width: 18px;"></i>
+
+            <span>
+                Confirmar e-mail
+            </span>
+
+            <i data-lucide="arrow-right"></i>
+
         </button>
 
     </form>
 
-    <div class="footer-links" style="justify-content: center;">
+
+    <!-- =====================================================
+         RODAPÉ
+         ===================================================== -->
+
+    <div class="footer-links">
+
         <p>
+
             E-mail incorreto?
-            <a
-                href="/register"
-                style="color:var(--primary-blue); font-weight:600;"
-            >
+
+            <a href="/register">
                 Voltar ao cadastro
             </a>
+
         </p>
+
     </div>
 
 </div>
-```

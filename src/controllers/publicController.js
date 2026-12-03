@@ -1,4 +1,3 @@
-// src/controllers/publicController.js
 
 const salaoApi = require('../services/salaoApi.service');
 const authService = require('../services/authApi.service');
@@ -80,29 +79,14 @@ async function garantirRelacaoCliente(usuario) {
             usuario.telefone
         );
     } catch (erro) {
-        console.error(
-            'Erro ao registrar relação do cliente:',
-            {
-                auth_user_id: usuario.id,
-                status: erro.status,
-                message: erro.message
-            }
-        );
 
         // Telefone fora do padrão (400): cria ao menos a relação com o id,
         // para o cliente não ficar sem vínculo por causa do telefone.
         if (erro.status === 400 && usuario.telefone) {
             try {
                 await salaoApi.adicionarRelacaoCliente(usuario.id);
-            } catch (erroSemTelefone) {
-                console.error(
-                    'Erro ao registrar relação do cliente (sem telefone):',
-                    {
-                        auth_user_id: usuario.id,
-                        status: erroSemTelefone.status,
-                        message: erroSemTelefone.message
-                    }
-                );
+            } catch {
+                // Mantém o login mesmo se não conseguir criar a relação.
             }
         }
     }
@@ -237,7 +221,7 @@ async function loginCliente(req, res) {
         // ----------------------------------------------------
         // 6. Envia id + telefone para a API Go (relação do cliente)
         //
-        // Não bloqueia o login: se o Go falhar, o erro vai só para o log.
+        // Não bloqueia o login caso o Go falhe.
         // ----------------------------------------------------
 
         await garantirRelacaoCliente(usuario);
@@ -252,15 +236,6 @@ async function loginCliente(req, res) {
         );
 
     } catch (error) {
-        console.error(
-            'Erro ao autenticar cliente:',
-            {
-                status: error.status,
-                message: error.message,
-                data: error.data
-            }
-        );
-
         const status =
             error.status === 401
                 ? 401
@@ -280,6 +255,7 @@ async function loginCliente(req, res) {
         );
     }
 }
+
 
 async function registrarCliente(req, res) {
     const { nome, email, telefone, senha } = req.body;
@@ -335,12 +311,6 @@ async function registrarCliente(req, res) {
         return res.redirect('/verify-email');
 
     } catch (error) {
-        console.error('Erro ao registrar cliente:', {
-            status: error.status,
-            message: error.message,
-            data: error.data
-        });
-
         return res.status(
             error.status === 409 ? 409 : 400
         ).render('public/register', {
@@ -369,18 +339,13 @@ async function mostrarVerificacaoEmail(req, res) {
         }
 
         return res.render('public/verify-email', {
-            layout: 'main',
+            styleClient: 'publicRegister.css',
             page: 'login',
             email: cadastro.email,
             navbarPublic: true
         });
 
     } catch (error) {
-        console.error(
-            'Erro ao mostrar confirmação de e-mail:',
-            error
-        );
-
         return res.status(500).send(
             'Erro ao carregar a tela de confirmação.'
         );
@@ -441,15 +406,6 @@ async function validarEmail(req, res) {
         );
 
     } catch (error) {
-        console.error(
-            'Erro ao validar código de e-mail:',
-            {
-                status: error.status,
-                message: error.message,
-                data: error.data
-            }
-        );
-
         const cadastro =
             req.session.cadastroPendente;
 
@@ -588,15 +544,6 @@ async function solicitarRecuperacao(req, res) {
         );
 
     } catch (error) {
-        console.error(
-            'Erro ao solicitar recuperação:',
-            {
-                status: error.status,
-                message: error.message,
-                data: error.data
-            }
-        );
-
         return res.status(
             error.status || 500
         ).render(
@@ -705,15 +652,6 @@ async function validarRecuperacao(
         );
 
     } catch (error) {
-        console.error(
-            'Erro ao validar recuperação:',
-            {
-                status: error.status,
-                message: error.message,
-                data: error.data
-            }
-        );
-
         return res.status(
             error.status || 500
         ).render(
@@ -755,11 +693,6 @@ async function home(req, res) {
         );
 
     } catch (error) {
-        console.error(
-            'Erro ao carregar home:',
-            error
-        );
-
         return res.status(500).send(
             'Erro ao carregar a página inicial'
         );
