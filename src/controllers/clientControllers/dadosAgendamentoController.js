@@ -21,8 +21,6 @@ function dadosView(req, dados = {}) {
 }
 
 // ID interno do cliente em clientes_auth_vinculos.
-// Mantém o ID na sessão para evitar uma nova consulta
-// ao Go a cada acesso à tela.
 async function obterIdClienteSessao(req) {
     const cliente = req.session.cliente;
 
@@ -167,6 +165,16 @@ function montarView(agendamento) {
             salao.telefone
         );
 
+    // Aceita boolean, número ou string.
+    // NULL/ausente é considerado horário fixo
+    // para preservar os agendamentos antigos.
+    const usaHorarios =
+        ag.usa_horarios === false ||
+        ag.usa_horarios === 0 ||
+        ag.usa_horarios === '0'
+            ? false
+            : true;
+
     const local = [
         salao.endereco,
         [
@@ -179,14 +187,6 @@ function montarView(agendamento) {
         .filter(Boolean)
         .join(', ');
 
-    /*
-     * O backend já entrega:
-     *
-     * hora       = hora_marcada
-     * hora_fim   = hora_marcada + duracao_minutos
-     *
-     * O Node apenas formata para a tela.
-     */
     return {
         id: ag.id,
 
@@ -194,6 +194,11 @@ function montarView(agendamento) {
 
         status_label:
             ag.status_label,
+
+        usa_horarios: usaHorarios,
+
+        horario_flexivel:
+            !usaHorarios,
 
         dia_semana:
             diaSemana
@@ -210,11 +215,16 @@ function montarView(agendamento) {
                 ag.data
             ),
 
+        // Nunca exibe a meia-noite técnica.
         hora:
-            ag.hora || '',
+            usaHorarios
+                ? (ag.hora || '')
+                : '',
 
         hora_fim:
-            ag.hora_fim || '',
+            usaHorarios
+                ? (ag.hora_fim || '')
+                : '',
 
         duracao_minutos:
             Number(
@@ -374,17 +384,6 @@ async function mostrarDados(req, res) {
                     agendamentoId
             });
 
-        /*
-         * O Go já validou:
-         *
-         * - salão
-         * - cliente
-         * - agendamento
-         * - status pendente
-         *
-         * Aqui apenas preparamos os dados
-         * para a View.
-         */
         return res.render(
             'client/schedule-details',
             dadosView(req, {

@@ -1,3 +1,4 @@
+
 <div class="details-page">
 
     <div class="details-content">
@@ -33,9 +34,7 @@
 
             {{#with agendamento}}
 
-                <!-- =====================================================
-                     CABEÇALHO
-                ====================================================== -->
+                <!-- CABEÇALHO -->
 
                 <div class="details-header">
 
@@ -54,9 +53,7 @@
                 </div>
 
 
-                <!-- =====================================================
-                     QUANDO
-                ====================================================== -->
+                <!-- QUANDO -->
 
                 <section class="details-card">
 
@@ -81,10 +78,20 @@
 
                     <p class="details-hora">
 
-                        {{hora}}
+                        {{#if usa_horarios}}
 
-                        {{#if hora_fim}}
-                            às {{hora_fim}}
+                            {{hora}}
+
+                            {{#if hora_fim}}
+                                às {{hora_fim}}
+                            {{/if}}
+
+                        {{else}}
+
+                            <span class="details-horario-flexivel">
+                                Compareça em qualquer horário.
+                            </span>
+
                         {{/if}}
 
                         {{#if duracao_fmt}}
@@ -100,9 +107,7 @@
                 </section>
 
 
-                <!-- =====================================================
-                     PROFISSIONAL
-                ====================================================== -->
+                <!-- PROFISSIONAL -->
 
                 <section class="details-card">
 
@@ -150,9 +155,7 @@
                 </section>
 
 
-                <!-- =====================================================
-                     SERVIÇOS
-                ====================================================== -->
+                <!-- SERVIÇOS -->
 
                 <section class="details-card">
 
@@ -188,10 +191,8 @@
                                     <div class="details-servico-info">
 
                                         <p class="details-nome">
-
                                             {{this.qtd_label}}
                                             {{this.nome}}
-
                                         </p>
 
                                         {{#if this.duracao_fmt}}
@@ -222,8 +223,7 @@
 
                     {{/if}}
 
-
-                    <!-- Total -->
+                    <!-- TOTAL -->
 
                     <div class="details-total">
 
@@ -240,9 +240,7 @@
                 </section>
 
 
-                <!-- =====================================================
-                     OBSERVAÇÃO
-                ====================================================== -->
+                <!-- OBSERVAÇÃO -->
 
                 {{#if observacao}}
 
@@ -261,9 +259,7 @@
                 {{/if}}
 
 
-                <!-- =====================================================
-                     LOCAL
-                ====================================================== -->
+                <!-- LOCAL -->
 
                 <section class="details-card">
 
@@ -287,8 +283,7 @@
 
                     {{/if}}
 
-
-                    <!-- Contatos -->
+                    <!-- CONTATOS -->
 
                     {{#if salao.whatsapp_link}}
 
@@ -341,9 +336,7 @@
                 </section>
 
 
-                <!-- =====================================================
-                     SOLICITADO EM
-                ====================================================== -->
+                <!-- SOLICITADO EM -->
 
                 {{#if criado_em_fmt}}
 
@@ -354,9 +347,7 @@
                 {{/if}}
 
 
-                <!-- =====================================================
-                     VOLTAR
-                ====================================================== -->
+                <!-- VOLTAR -->
 
                 <a
                     href="/client/my-schedules"

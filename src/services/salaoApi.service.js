@@ -93,6 +93,7 @@ function statusOpcional(status) {
 async function request(endpoint, body = {}) {
     const salaoId = salaoAtual();
 
+    
     let response;
 
     try {
@@ -308,6 +309,80 @@ async function obterIdCliente(auth_user_id) {
 // AGENDAR HORÁRIO
 // ============================================================
 
+// async function agendarHorario({
+//     salao_id = null,
+//     auth_user_id,
+//     id_cliente = null,
+//     nome_cliente,
+//     telefone_cliente,
+//     servico_ids,
+//     profissional_id,
+//     data,
+//     hora,
+//     observacao = null,
+//     observacoes = null
+// }) {
+//     if (!Array.isArray(servico_ids) || servico_ids.length === 0) {
+//         throw erroValidacao('Selecione pelo menos um serviço.');
+//     }
+
+//     const servicos = servico_ids
+//         .map(Number)
+//         .filter(id => Number.isInteger(id) && id > 0);
+
+//     if (servicos.length !== servico_ids.length) {
+//         throw erroValidacao('Serviços selecionados são inválidos.');
+//     }
+
+//     const profissionalID = idPositivo(
+//         profissional_id,
+//         'Profissional inválido.'
+//     );
+
+//     if (!data) {
+//         throw erroValidacao('Selecione uma data.');
+//     }
+
+//     const horaFinal = String(hora || '').trim();
+
+//     if (!/^\d{2}:\d{2}$/.test(horaFinal)) {
+//         throw erroValidacao('Horário inválido.');
+//     }
+
+//     const nomeCliente = String(nome_cliente || '').trim();
+//     const telefoneCliente = String(telefone_cliente || '').trim();
+
+//     if (!nomeCliente) {
+//         throw erroValidacao('Nome do cliente é obrigatório.');
+//     }
+
+//     if (!telefoneCliente) {
+//         throw erroValidacao('Telefone do cliente é obrigatório.');
+//     }
+
+//     const idCliente = id_cliente
+//         ? idPositivo(id_cliente, 'Cliente inválido. Faça login novamente.')
+//         : await obterIdCliente(auth_user_id);
+
+//     const obs = String(observacao ?? observacoes ?? '').trim();
+
+//     return request('/agendar', {
+//         ...(salao_id
+//             ? { salao_id: idPositivo(salao_id, 'Salão inválido.') }
+//             : {}),
+//         id_cliente: idCliente,
+//         nome_cliente: nomeCliente,
+//         telefone_cliente: telefoneCliente,
+//         servico_ids: servicos,
+//         profissional_id: profissionalID,
+//         data,
+//         hora: horaFinal,
+//         observacao: obs || null
+//     });
+// }
+
+
+
 async function agendarHorario({
     salao_id = null,
     auth_user_id,
@@ -318,9 +393,11 @@ async function agendarHorario({
     profissional_id,
     data,
     hora,
+    usa_horarios = true,
     observacao = null,
     observacoes = null
 }) {
+    // Serviços
     if (!Array.isArray(servico_ids) || servico_ids.length === 0) {
         throw erroValidacao('Selecione pelo menos um serviço.');
     }
@@ -333,19 +410,26 @@ async function agendarHorario({
         throw erroValidacao('Serviços selecionados são inválidos.');
     }
 
+    // Profissional
     const profissionalID = idPositivo(
         profissional_id,
         'Profissional inválido.'
     );
 
-    if (!data) {
-        throw erroValidacao('Selecione uma data.');
+    // Data
+    if (!data || !/^\d{4}-\d{2}-\d{2}$/.test(String(data))) {
+        throw erroValidacao('Selecione uma data válida.');
     }
 
-    if (!hora) {
-        throw erroValidacao('Selecione um horário.');
+    // Horário: obrigatório somente para profissionais que utilizam horários
+    const utilizaHorarios = Boolean(usa_horarios);
+    const horaFinal = String(hora || '').trim();
+
+    if (utilizaHorarios && !/^\d{2}:\d{2}$/.test(horaFinal)) {
+        throw erroValidacao('Selecione um horário válido.');
     }
 
+    // Cliente
     const nomeCliente = String(nome_cliente || '').trim();
     const telefoneCliente = String(telefone_cliente || '').trim();
 
@@ -358,7 +442,10 @@ async function agendarHorario({
     }
 
     const idCliente = id_cliente
-        ? idPositivo(id_cliente, 'Cliente inválido. Faça login novamente.')
+        ? idPositivo(
+            id_cliente,
+            'Cliente inválido. Faça login novamente.'
+        )
         : await obterIdCliente(auth_user_id);
 
     const obs = String(observacao ?? observacoes ?? '').trim();
@@ -373,10 +460,15 @@ async function agendarHorario({
         servico_ids: servicos,
         profissional_id: profissionalID,
         data,
-        hora,
+
+        // Não envia hora para profissional sem controle de horários.
+        ...(utilizaHorarios ? { hora: horaFinal } : {}),
+
         observacao: obs || null
     });
 }
+
+
 
 // ============================================================
 // MEUS AGENDAMENTOS
@@ -459,13 +551,35 @@ async function adicionarRelacaoCliente(auth_user_id, telefone = null) {
 // DADOS DO AGENDAMENTO
 // ============================================================
 
+// async function dadosAgendamento({
+//     auth_user_id,
+//     id_cliente = null,
+//     agendamento_id
+// }) {
+//     const idCliente = id_cliente
+//         ? idPositivo(id_cliente, 'Cliente inválido. Faça login novamente.')
+//         : await obterIdCliente(auth_user_id);
+
+//     return request('/dados-agendamento', {
+//         id_cliente: idCliente,
+//         agendamento_id: idPositivo(
+//             agendamento_id,
+//             'Agendamento inválido.'
+//         )
+//     });
+// }
+
+
 async function dadosAgendamento({
     auth_user_id,
     id_cliente = null,
     agendamento_id
 }) {
     const idCliente = id_cliente
-        ? idPositivo(id_cliente, 'Cliente inválido. Faça login novamente.')
+        ? idPositivo(
+            id_cliente,
+            'Cliente inválido. Faça login novamente.'
+        )
         : await obterIdCliente(auth_user_id);
 
     return request('/dados-agendamento', {
@@ -476,7 +590,6 @@ async function dadosAgendamento({
         )
     });
 }
-
 // ============================================================
 // SERVIÇOS DO PROFISSIONAL
 // ============================================================

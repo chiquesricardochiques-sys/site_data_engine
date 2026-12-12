@@ -256,6 +256,127 @@ async function mostrarAgendamento(req, res) {
 // observação já marcados.
 // ============================================================
 
+// async function agendarHorario(req, res) {
+//     const {
+//         servico_id,
+//         profissional_id,
+//         data,
+//         hora,
+//         observacoes
+//     } = req.body;
+
+//     const servico_ids = normalizarIds(servico_id);
+
+//     // Para onde voltar (erro ou depois do login), com a escolha preservada
+//     const voltar = urlAgendamento({
+//         profissional_id,
+//         data,
+//         hora,
+//         obs: observacoes,
+//         servico_ids
+//     });
+
+//     // ---------------------------------------------------------
+//     // Não logado: só aqui o login passa a ser exigido
+//     // ---------------------------------------------------------
+//     if (!verificarLogin(req)) {
+//         if (!profissional_id || !servico_ids.length || !data || !hora) {
+//             guardarErro(
+//                 req,
+//                 'Selecione profissional, serviço, data e horário.'
+//             );
+
+//             return res.redirect(voltar);
+//         }
+
+//         req.session.aposLogin = voltar;
+
+//         return req.session.save(() => res.redirect('/login'));
+//     }
+
+//     // ---------------------------------------------------------
+//     // Salão escolhido pelo cliente (vem da sessão)
+//     // ---------------------------------------------------------
+//     const salao = req.session.salao;
+
+//     if (!salao?.id) {
+//         guardarErro(req, 'Selecione um salão antes de agendar.');
+
+//         return res.redirect('/');
+//     }
+
+//     const cliente = req.session.cliente;
+
+//     const nome_cliente = String(cliente.nome || '').trim();
+//     const telefone_cliente = String(cliente.telefone || '').trim();
+
+//     if (!nome_cliente || !telefone_cliente) {
+//         console.error(
+//             'Sessão do cliente sem nome ou telefone:',
+//             { nome: cliente.nome, telefone: cliente.telefone }
+//         );
+
+//         guardarErro(
+//             req,
+//             'Seu cadastro está sem nome ou telefone. Entre novamente.'
+//         );
+
+//         return res.redirect(voltar);
+//     }
+
+//     try {
+//         // O Go identifica o cliente pelo id interno (id_cliente)
+//         const id_cliente = await obterIdClienteSessao(req);
+
+//         const payload = {
+//             salao_id: salao.id,
+//             auth_user_id: cliente.auth_user_id,
+//             id_cliente,
+//             nome_cliente,
+//             telefone_cliente,
+//             servico_ids,
+//             profissional_id: Number(profissional_id),
+//             data,
+//             hora,
+//             observacao: observacoes || null
+//         };
+
+//         // Remover depois de confirmar que está tudo indo certo
+//         console.log('Payload agendamento:', payload);
+
+//         const result = await salaoApi.agendarHorario(payload);
+
+//         if (!result || result.success !== true) {
+//             guardarErro(
+//                 req,
+//                 'Não foi possível concluir o agendamento.'
+//             );
+
+//             return res.redirect(voltar);
+//         }
+
+//         return res.redirect('/client/my-schedules');
+
+//     } catch (error) {
+//         console.error('Erro ao criar agendamento:', error);
+
+//         // 400 / 404 / 409:
+//         // mensagem de negócio para o cliente.
+//         if ([400, 404, 409].includes(error.status)) {
+//             guardarErro(req, error.message);
+//         } else {
+//             guardarErro(
+//                 req,
+//                 'Erro ao criar agendamento. Tente novamente.'
+//             );
+//         }
+
+//         return res.redirect(voltar);
+//     }
+// }
+
+
+
 async function agendarHorario(req, res) {
     const {
         servico_id,
@@ -267,7 +388,6 @@ async function agendarHorario(req, res) {
 
     const servico_ids = normalizarIds(servico_id);
 
-    // Para onde voltar (erro ou depois do login), com a escolha preservada
     const voltar = urlAgendamento({
         profissional_id,
         data,
@@ -276,32 +396,95 @@ async function agendarHorario(req, res) {
         servico_ids
     });
 
-    // ---------------------------------------------------------
-    // Não logado: só aqui o login passa a ser exigido
-    // ---------------------------------------------------------
-    if (!verificarLogin(req)) {
-        if (!profissional_id || !servico_ids.length || !data || !hora) {
+    // Validação inicial
+    if (!profissional_id || !Number.isInteger(Number(profissional_id)) ||
+        Number(profissional_id) <= 0) {
+        guardarErro(req, 'Selecione um profissional válido.');
+        return res.redirect(voltar);
+    }
+
+    if (!servico_ids.length) {
+        guardarErro(req, 'Selecione pelo menos um serviço.');
+        return res.redirect(voltar);
+    }
+
+    if (!data || !REGEX_DATA.test(String(data))) {
+        guardarErro(req, 'Selecione uma data válida.');
+        return res.redirect(voltar);
+    }
+
+    let usaHorarios;
+    let horariosDisponiveis = [];
+
+    // Consulta a configuração real do profissional no servidor
+    try {
+        const resposta = await salaoApi.buscarHorarios(
+            profissional_id,
+            data
+        );
+
+        const dados = resposta?.data || {};
+
+        usaHorarios = Number(dados.usa_horarios) !== 0;
+        horariosDisponiveis = dados.horarios || [];
+
+    } catch (error) {
+        console.error('Erro ao validar horários:', error);
+
+        guardarErro(
+            req,
+            'Não foi possível verificar a disponibilidade. Tente novamente.'
+        );
+
+        return res.redirect(voltar);
+    }
+
+    const horaFinal = String(hora || '').trim();
+
+    // Profissional que utiliza horários
+    if (usaHorarios) {
+        if (!REGEX_HORA.test(horaFinal)) {
+            guardarErro(req, 'Selecione um horário.');
+            return res.redirect(voltar);
+        }
+
+        // Confere se a hora realmente está disponível
+        const horarioValido = horariosDisponiveis.some(h =>
+            h.hora === horaFinal && h.disponivel === true
+        );
+
+        if (!horarioValido) {
             guardarErro(
                 req,
-                'Selecione profissional, serviço, data e horário.'
+                'Este horário não está mais disponível. Escolha outro.'
             );
 
             return res.redirect(voltar);
         }
+    }
 
-        req.session.aposLogin = voltar;
+    // Profissional sem controle de horários:
+    // ignora qualquer horário enviado pelo navegador.
+    const horaAgendamento = usaHorarios ? horaFinal : null;
+
+    // Login só é exigido depois das validações
+    if (!verificarLogin(req)) {
+        req.session.aposLogin = urlAgendamento({
+            profissional_id,
+            data,
+            hora: horaAgendamento,
+            obs: observacoes,
+            servico_ids
+        });
 
         return req.session.save(() => res.redirect('/login'));
     }
 
-    // ---------------------------------------------------------
-    // Salão escolhido pelo cliente (vem da sessão)
-    // ---------------------------------------------------------
+    // Salão
     const salao = req.session.salao;
 
     if (!salao?.id) {
         guardarErro(req, 'Selecione um salão antes de agendar.');
-
         return res.redirect('/');
     }
 
@@ -311,11 +494,6 @@ async function agendarHorario(req, res) {
     const telefone_cliente = String(cliente.telefone || '').trim();
 
     if (!nome_cliente || !telefone_cliente) {
-        console.error(
-            'Sessão do cliente sem nome ou telefone:',
-            { nome: cliente.nome, telefone: cliente.telefone }
-        );
-
         guardarErro(
             req,
             'Seu cadastro está sem nome ou telefone. Entre novamente.'
@@ -325,7 +503,6 @@ async function agendarHorario(req, res) {
     }
 
     try {
-        // O Go identifica o cliente pelo id interno (id_cliente)
         const id_cliente = await obterIdClienteSessao(req);
 
         const payload = {
@@ -337,12 +514,10 @@ async function agendarHorario(req, res) {
             servico_ids,
             profissional_id: Number(profissional_id),
             data,
-            hora,
+            hora: horaAgendamento,
+            usa_horarios: usaHorarios,
             observacao: observacoes || null
         };
-
-        // Remover depois de confirmar que está tudo indo certo
-        console.log('Payload agendamento:', payload);
 
         const result = await salaoApi.agendarHorario(payload);
 
@@ -360,8 +535,6 @@ async function agendarHorario(req, res) {
     } catch (error) {
         console.error('Erro ao criar agendamento:', error);
 
-        // 400 / 404 / 409:
-        // mensagem de negócio para o cliente.
         if ([400, 404, 409].includes(error.status)) {
             guardarErro(req, error.message);
         } else {
@@ -374,6 +547,8 @@ async function agendarHorario(req, res) {
         return res.redirect(voltar);
     }
 }
+
+
 
 // ============================================================
 // AJAX - serviços do profissional selecionado (aberto, sem login)

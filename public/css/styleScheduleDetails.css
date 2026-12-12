@@ -31,6 +31,12 @@
    VOLTAR
 ============================================================ */
 
+.details-horario-flexivel {
+    font-weight: 600;
+    color: #2e8b57;
+}
+
+
 .details-back {
     display: inline-flex;
     align-items: center;

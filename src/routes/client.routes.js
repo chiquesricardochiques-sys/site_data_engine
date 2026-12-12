@@ -6,6 +6,11 @@ const clientController = require('../controllers/clientController');
 const salaoSelecionado = require('../middlewares/salaoSelecionado');
 const exigirLogin = require('../middlewares/exigirLogin');
 
+
+const salaoApi = require('../services/salaoApi.service');
+
+
+
 // ------------------------------------------------------------
 // PERFIL: precisa de login (é da conta, não depende do salão)
 // ------------------------------------------------------------
@@ -38,6 +43,20 @@ router.post('/schedule', salaoSelecionado, clientController.agendarHorario);
 router.get('/my-schedules', exigirLogin, clientController.meusAgendamentos);
 router.get('/my-schedules/history', exigirLogin, clientController.historicoAgendamentos);
 router.post('/my-schedules/delete', exigirLogin, clientController.deletarAgendamento);
-router.get('/my-schedules/details/:id', exigirLogin, clientController.mostrarDados);
+
+
+router.get(
+    '/my-schedules/details/:id',
+    exigirLogin,
+    (req, res, next) => {
+        const salaoId = req.session?.salao?.id;
+
+        return salaoApi.executarComSalao(
+            salaoId,
+            () => clientController.mostrarDados(req, res, next)
+        );
+    }
+);
+
 
 module.exports = router;

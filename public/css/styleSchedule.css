@@ -1,9 +1,8 @@
+
 /* ============================================================
    TELA DE AGENDAMENTO
-   Mesmos valores (cores, tamanhos, espaçamentos) dos componentes
-   do app: StatusAlerts, ProfessionalSelector, DateSelector,
-   TimeSlotSelector, ServiceSelector, NotesInput e BookingFooter.
-   Tudo escopado em .schedule-page.
+   Layout escuro com destaque dourado.
+   Cards de serviços maiores e textos mais legíveis.
    ============================================================ */
 
 .schedule-page {
@@ -17,7 +16,7 @@
     --muted: #808080;
     --muted-soft: #6c7278;
     --no-photo: #777777;
-    --pill: rgba(0, 0, 0, 0.7);
+    --pill: rgba(0, 0, 0, 0.82);
     --gold-focus: #c8a85a;
     --danger: #ff8080;
     --success: #80ff9f;
@@ -50,11 +49,11 @@
 
 .schedule-page .alert {
     margin-top: 8px;
-    padding: 10px;
+    padding: 12px;
     border: 1px solid;
     border-radius: 8px;
     background: var(--card);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .schedule-page .alert-error {
@@ -67,56 +66,55 @@
     color: var(--success);
 }
 
-/* ---------------- TÍTULOS DE SEÇÃO ---------------- */
-form {
-    overflow-x: hidden;
-}
+/* ---------------- TÍTULOS ---------------- */
 
 .schedule-page .sel-section {
-    margin-bottom: 10px;
+    margin-bottom: 14px;
 }
 
 .schedule-page .sel-title {
-    margin: 18px 0 12px;
+    margin: 20px 0 14px;
     padding: 0 20px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
     color: var(--text);
 }
 
-/* o título do horário não tem recuo lateral (grade ocupa a largura toda) */
 .schedule-page .sel-title.hours-title {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     padding: 0;
+}
+
+.schedule-page form {
+    overflow-x: hidden;
 }
 
 /* ---------------- ROLAGEM HORIZONTAL ---------------- */
 
 .schedule-page .h-scroll {
     display: flex;
-    padding: 5px 10px 5px 20px;
+    align-items: stretch;
+    gap: 12px;
+    padding: 8px 10px 10px 20px;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    /* overflow-x: hidden; */
 }
 
 .schedule-page .h-scroll::-webkit-scrollbar {
     display: none;
 }
 
-/* ---------------- CARDS 100x100 (profissional e serviço) ---------------- */
+/* ---------------- PROFISSIONAIS ---------------- */
 
-.schedule-page .pro-card,
-.schedule-page .svc-face {
+.schedule-page .pro-card {
     position: relative;
     display: block;
-    flex: 0 0 100px;
-    width: 100px;
-    height: 100px;
-    margin-right: 12px;
+    flex: 0 0 110px;
+    width: 110px;
+    height: 110px;
     padding: 0;
     border: 2px solid var(--border);
     border-radius: 16px;
@@ -128,23 +126,13 @@ form {
     cursor: pointer;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
-.svc-input
-.schedule-page .svc-card {
-    position: relative;
-    display: block;
-    flex: 0 0 auto;
-    cursor: pointer;
-}
 
-.schedule-page .svc-card .svc-face {
-    margin-right: 12px;
-}
-
-.schedule-page .pro-card.selected,
-.schedule-page .svc-input:checked + .svc-face {
+.schedule-page .pro-card.selected {
     border-color: var(--primary);
-    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.2);
 }
+
+/* ---------------- IMAGENS ---------------- */
 
 .schedule-page .pro-img {
     position: absolute;
@@ -156,41 +144,39 @@ form {
 }
 
 .schedule-page .pro-card.selected .pro-img {
-    transform: scale(1.1);
+    transform: scale(1.05);
 }
 
 .schedule-page .no-photo {
     position: absolute;
-    inset: 0 0 34px;
+    inset: 0 0 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     text-align: center;
     color: var(--no-photo);
 }
 
-/* pílula com o nome, embaixo do card */
+/* ---------------- NOME DO PROFISSIONAL ---------------- */
+
 .schedule-page .name-pill {
     position: absolute;
     left: 50%;
-    bottom: 10px;
+    bottom: 8px;
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    width: max-content;
     max-width: 95%;
-    padding: 6px 8px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
+    padding: 7px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
     background: var(--pill);
     transform: translateX(-50%);
-}
-
-.schedule-page .svc-face .name-pill {
-    border-radius: 14px;
 }
 
 .schedule-page .name-text {
@@ -198,48 +184,50 @@ form {
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1.2;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.25;
     text-align: center;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
     color: var(--text);
 }
 
-.schedule-page .dur-text {
-    margin-top: 1px;
-    font-size: 9px;
-    font-weight: 500;
-    opacity: 0.85;
-    color: var(--text);
-}
-
-.schedule-page .pro-card.selected .name-pill,
-.schedule-page .svc-input:checked + .svc-face .name-pill {
+.schedule-page .pro-card.selected .name-pill {
     border-color: var(--primary);
     background: var(--primary);
 }
 
-.schedule-page .pro-card.selected .name-text,
-.schedule-page .svc-input:checked + .svc-face .name-text,
-.schedule-page .svc-input:checked + .svc-face .dur-text {
-    text-shadow: none;
+.schedule-page .pro-card.selected .name-text {
     color: var(--on-primary);
 }
 
-.schedule-page .svc-input:checked + .svc-face .dur-text {
-    opacity: 1;
+/* ============================================================
+   SERVIÇOS
+   CARDS MAIORES E MAIS FÁCEIS DE ENXERGAR
+   ============================================================ */
+
+.schedule-page .svc-card {
+    position: relative;
+    display: block;
+    flex: 0 0 140px;
+    width: 140px;
+    cursor: pointer;
 }
 
-/* checkbox real escondido: o card é o controle
-.schedule-page .svc-input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-} */
-/* checkbox real escondido: o card é o controle */
+.schedule-page .svc-face {
+    position: relative;
+    display: block;
+    width: 140px;
+    height: 140px;
+    padding: 0;
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--card);
+    box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
 .schedule-page .svc-input {
     position: absolute;
     top: 0;
@@ -250,38 +238,116 @@ form {
     pointer-events: none;
 }
 
-.schedule-page .svc-input:focus-visible + .svc-face {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
+.schedule-page .svc-face .pro-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-/* selo de check no canto (só no serviço marcado) */
+.schedule-page .svc-face .no-photo {
+    inset: 0 0 58px;
+    font-size: 14px;
+}
+
+/* Nome e duração com fundo mais forte para leitura */
+
+.schedule-page .svc-face .name-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 9px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 94%;
+    max-width: 94%;
+    min-height: 52px;
+    padding: 8px 7px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.88);
+    transform: translateX(-50%);
+}
+
+.schedule-page .svc-face .name-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.2;
+    text-align: center;
+    color: #FFFFFF;
+    text-shadow: none;
+}
+
+.schedule-page .svc-face .dur-text {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #FFFFFF;
+    opacity: 1;
+}
+
+/* Serviço selecionado */
+
+.schedule-page .svc-input:checked + .svc-face {
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.2);
+}
+
+.schedule-page .svc-input:checked + .svc-face .name-pill {
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+.schedule-page .svc-input:checked + .svc-face .name-text,
+.schedule-page .svc-input:checked + .svc-face .dur-text {
+    color: #000000;
+    text-shadow: none;
+}
+
+/* Foco de acessibilidade */
+
+.schedule-page .svc-input:focus-visible + .svc-face {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Check maior e mais visível */
+
 .schedule-page .check-badge {
     position: absolute;
-    top: 6px;
-    right: 6px;
+    top: 8px;
+    right: 8px;
     z-index: 3;
     display: none;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #000000;
     border-radius: 50%;
     background: var(--primary);
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--on-primary);
+    font-size: 18px;
+    font-weight: 900;
+    color: #000000;
 }
 
 .schedule-page .svc-input:checked + .svc-face .check-badge {
     display: flex;
 }
 
-/* ---------------- DATAS (pílulas) ---------------- */
+/* ---------------- DATAS ---------------- */
 
 .schedule-page .dates-scroll {
-    padding-top: 5px;
-    padding-bottom: 5px;
+    padding-top: 6px;
+    padding-bottom: 6px;
 }
 
 .schedule-page .date-card {
@@ -289,26 +355,26 @@ form {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    height: 40px;
+    gap: 5px;
+    min-width: 58px;
+    height: 46px;
     margin-right: 8px;
-    padding: 0 12px;
+    padding: 0 13px;
     border: 1px solid transparent;
-    border-radius: 20px;
+    border-radius: 22px;
     background: var(--card-date);
     box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
     font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.2px;
+    font-size: 14px;
+    font-weight: 700;
     color: var(--muted);
     cursor: pointer;
     transition: background 0.2s;
 }
 
 .schedule-page .date-day {
-    font-size: 13px;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 900;
 }
 
 .schedule-page .date-card.selected {
@@ -322,28 +388,29 @@ form {
 
 .schedule-page .hours-section {
     width: 100%;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .schedule-page .hours-grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 6px;
+    gap: 8px;
 }
 
 .schedule-page .hour-card {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: calc(25% - 4.5px);
+    width: calc(25% - 6px);
+    min-height: 44px;
     padding: 10px 0;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 9px;
     background: var(--card);
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.3px;
     color: var(--text);
     cursor: pointer;
     user-select: none;
@@ -357,7 +424,6 @@ form {
     color: var(--on-primary);
 }
 
-/* ocupado (já agendado) ou bloqueado: riscado, sem clique */
 .schedule-page .hour-card.disabled {
     border-color: rgba(255, 255, 255, 0.08);
     background: rgba(255, 255, 255, 0.03);
@@ -370,23 +436,60 @@ form {
 
 .schedule-page .empty-text {
     margin: 0;
-    font-size: 12px;
+    font-size: 14px;
     font-style: italic;
     color: var(--muted-soft);
+}
+
+/* ---------------- AVISO SEM HORÁRIOS ---------------- */
+
+.schedule-page .no-hours-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 12px 0 18px;
+    padding: 16px;
+    border: 1px solid #d8e4f0;
+    border-radius: 12px;
+    background: #f3f8fc;
+    color: #243447;
+}
+
+.schedule-page .no-hours-card[hidden] {
+    display: none !important;
+}
+
+.schedule-page .no-hours-icon {
+    flex: 0 0 auto;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.schedule-page .no-hours-content strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 15px;
+}
+
+.schedule-page .no-hours-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #526273;
 }
 
 /* ---------------- OBSERVAÇÕES ---------------- */
 
 .schedule-page .notes-section {
-    margin: 10px 0 20px;
+    margin: 14px 0 20px;
 }
 
 .schedule-page .notes-title {
     margin: 0 0 12px;
     padding: 0 4px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
     color: var(--text);
 }
@@ -394,21 +497,21 @@ form {
 .schedule-page .notes-input {
     display: block;
     width: 100%;
-    min-height: 80px;
+    min-height: 90px;
     padding: 14px 16px;
     border: 1.5px solid var(--border);
     border-radius: 12px;
     outline: none;
     background: #181818;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 15px;
     color: #FFFFFF;
     resize: vertical;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .schedule-page .notes-input::placeholder {
-    color: #555555;
+    color: #777777;
 }
 
 .schedule-page .notes-input:focus {
@@ -427,7 +530,7 @@ form {
 
 .schedule-page .summary-box {
     margin-bottom: 12px;
-    padding: 10px 12px;
+    padding: 13px;
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--card);
@@ -435,9 +538,9 @@ form {
 
 .schedule-page .summary-text {
     margin: 0;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 18px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
     text-align: center;
     color: var(--text);
 }
@@ -447,14 +550,15 @@ form {
     align-items: center;
     justify-content: center;
     width: 100%;
+    min-height: 52px;
     padding: 14px 0;
     border: 0;
     border-radius: 12px;
     background: var(--primary);
     box-shadow: 0 2px 3px rgba(255, 193, 7, 0.3);
     font-family: inherit;
-    font-size: 14px;
-    font-weight: 800;
+    font-size: 16px;
+    font-weight: 900;
     letter-spacing: 0.5px;
     color: var(--on-primary);
     cursor: pointer;
@@ -463,4 +567,22 @@ form {
 .schedule-page .confirm-btn:disabled {
     opacity: 0.6;
     cursor: default;
+}
+
+/* ---------------- TELAS PEQUENAS ---------------- */
+
+@media (max-width: 380px) {
+    .schedule-page .svc-card,
+    .schedule-page .svc-face {
+        flex-basis: 130px;
+        width: 130px;
+    }
+
+    .schedule-page .svc-face {
+        height: 130px;
+    }
+
+    .schedule-page .svc-face .name-text {
+        font-size: 14px;
+    }
 }

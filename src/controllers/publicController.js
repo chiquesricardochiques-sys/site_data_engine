@@ -275,6 +275,7 @@ async function registrarCliente(req, res) {
             senha.length < 8
         ) {
             return res.status(400).render('public/register', {
+                layout: 'client',
                 page: 'login',
                 error: 'Informe um nome com pelo menos 3 caracteres, um e-mail e uma senha com pelo menos 8 caracteres.',
                 ...dadosCadastro,
@@ -294,6 +295,7 @@ async function registrarCliente(req, res) {
 
         if (!result || result.success === false) {
             return res.status(400).render('public/register', {
+                layout: 'client',
                 page: 'login',
                 error: result?.message || 'Não foi possível realizar o cadastro.',
                 ...dadosCadastro,
@@ -314,6 +316,7 @@ async function registrarCliente(req, res) {
         return res.status(
             error.status === 409 ? 409 : 400
         ).render('public/register', {
+            layout: 'client',
             page: 'login',
             error: error.message ||
                 'Erro ao realizar cadastro. Tente novamente.',
@@ -370,7 +373,7 @@ async function validarEmail(req, res) {
             return res.status(400).render(
                 'public/verify-email',
                 {
-                    layout: 'main',
+                    layout: 'client',
                     page: 'login',
                     email: cadastro.email,
                     error: 'Informe o código recebido por e-mail.',
@@ -388,7 +391,7 @@ async function validarEmail(req, res) {
             return res.status(400).render(
                 'public/verify-email',
                 {
-                    layout: 'main',
+                    layout: 'client',
                     page: 'login',
                     email: cadastro.email,
                     error:
@@ -418,7 +421,7 @@ async function validarEmail(req, res) {
                 ? 400
                 : (error.status || 500)
         ).render('public/verify-email', {
-            layout: 'main',
+            layout: 'client',
             page: 'login',
             email: cadastro.email,
             error:
@@ -439,7 +442,7 @@ async function mostrarEsqueciSenha(req, res) {
     return res.render(
         'public/forgot-password',
         {
-            layout: 'main',
+            layout: 'client',
             page: 'login',
             navbarPublic: true
         }
@@ -473,7 +476,7 @@ async function solicitarRecuperacao(req, res) {
         return res.status(400).render(
             'public/forgot-password',
             {
-                layout: 'main',
+                layout: 'client',
                 page: 'login',
                 error: 'Preencha todos os campos.',
                 ...dados,
@@ -486,7 +489,7 @@ async function solicitarRecuperacao(req, res) {
         return res.status(400).render(
             'public/forgot-password',
             {
-                layout: 'main',
+                layout: 'client',
                 page: 'login',
                 error:
                     'A nova senha deve ter pelo menos 8 caracteres.',
@@ -500,7 +503,7 @@ async function solicitarRecuperacao(req, res) {
         return res.status(400).render(
             'public/forgot-password',
             {
-                layout: 'main',
+                layout: 'client',
                 page: 'login',
                 error: 'As senhas não coincidem.',
                 ...dados,
@@ -524,7 +527,7 @@ async function solicitarRecuperacao(req, res) {
             return res.status(400).render(
                 'public/forgot-password',
                 {
-                    layout: 'main',
+                    layout: 'client',
                     page: 'login',
                     error:
                         result?.message ||
@@ -549,7 +552,7 @@ async function solicitarRecuperacao(req, res) {
         ).render(
             'public/forgot-password',
             {
-                layout: 'main',
+                layout: 'client',
                 page: 'login',
                 error:
                     error.message ||
@@ -579,7 +582,7 @@ async function mostrarValidacaoRecuperacao(
     return res.render(
         'public/verify-recovery',
         {
-            layout: 'main',
+            layout: 'client',
             page: 'login',
             email: recuperacao.email,
             navbarPublic: true
@@ -610,7 +613,7 @@ async function validarRecuperacao(
         return res.status(400).render(
             'public/verify-recovery',
             {
-                layout: 'main',
+                layout: 'client',
                 page: 'login',
                 email: recuperacao.email,
                 error:
@@ -634,7 +637,7 @@ async function validarRecuperacao(
             return res.status(400).render(
                 'public/verify-recovery',
                 {
-                    layout: 'main',
+                    layout: 'client',
                     page: 'login',
                     email: recuperacao.email,
                     error:
@@ -657,7 +660,7 @@ async function validarRecuperacao(
         ).render(
             'public/verify-recovery',
             {
-                layout: 'main',
+                layout: 'client',
                 page: 'login',
                 email: recuperacao.email,
                 error:

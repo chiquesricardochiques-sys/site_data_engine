@@ -1,3 +1,34 @@
+<style>
+    .no-hours-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin: 12px 0 18px;
+        padding: 16px;
+        border: 1px solid #d8e4f0;
+        border-radius: 12px;
+        background: #f3f8fc;
+        color: #243447;
+    }
+    .no-hours-card[hidden] {
+        display: none !important;
+    }
+    .no-hours-icon {
+        flex: 0 0 auto;
+        font-size: 22px;
+        line-height: 1.2;
+    }
+    .no-hours-content strong {
+        display: block;
+        margin-bottom: 4px;
+    }
+    .no-hours-content p {
+        margin: 0;
+        line-height: 1.45;
+        color: #526273;
+    }
+</style>
+
 <div class="app-content schedule-page">
 
     <!-- Avisos (erro/sucesso vindos do servidor) -->
@@ -62,6 +93,19 @@
                 {{/each}}
             </div>
         </section>
+
+        <!-- AVISO: PROFISSIONAL SEM GRADE DE HORÁRIOS -->
+        <div class="no-hours-card"
+             id="semHorariosAviso"
+             role="status"
+             aria-live="polite"
+             {{#unless semHorarios}}hidden{{/unless}}>
+            <span class="no-hours-icon" aria-hidden="true">ℹ️</span>
+            <div class="no-hours-content">
+                <strong>Atendimento sem horário marcado</strong>
+                <p>Este profissional não utiliza grade de horários. Selecione o dia e os serviços desejados.</p>
+            </div>
+        </div>
 
         <!-- ================= SERVIÇOS ================= -->
         <section class="sel-section">
@@ -134,6 +178,7 @@
     const datesScroll = document.getElementById('datesScroll');
     const horariosSection = document.getElementById('horariosSection');
     const horariosGrid = document.getElementById('horariosGrid');
+    const semHorariosAviso = document.getElementById('semHorariosAviso');
     const servicosScroll = document.getElementById('servicosScroll');
     const summaryText = document.getElementById('summaryText');
     const erroCliente = document.getElementById('erroCliente');
@@ -292,9 +337,20 @@
 
     function desenharHorarios(horarios) {
         horariosSection.hidden = !usaHorarios;
+        semHorariosAviso.hidden = usaHorarios;
         horariosGrid.innerHTML = '';
 
-        if (!usaHorarios) return;
+        // Sem grade de horários, usamos meia-noite como marcador interno.
+        // O cliente continua escolhendo a data e os serviços normalmente.
+        if (!usaHorarios) {
+            horaInput.value = '00:00:00';
+            return;
+        }
+
+        // Para quem usa grade, a hora só é preenchida após escolher um card.
+        if (horaInput.value === '00:00:00') {
+            horaInput.value = '';
+        }
 
         if (!horarios.length) {
             mensagemNaGrade('Nenhum horário disponível.');
@@ -315,6 +371,8 @@
     async function carregarHorarios() {
         const busca = ++ultimaBusca; // ignora respostas antigas (cliques rápidos)
 
+        // Evita enviar um horário antigo enquanto a configuração do profissional
+        // selecionado ainda está sendo consultada.
         horaInput.value = '';
         limparErro();
         atualizarResumo();
@@ -342,7 +400,10 @@
         } catch (err) {
             if (busca !== ultimaBusca) return;
             horariosSection.hidden = false;
+            semHorariosAviso.hidden = true;
             mensagemNaGrade('Erro ao carregar horários.');
+            horaInput.value = '';
+            console.error('Erro ao carregar horários:', err);
         }
     }
 
@@ -426,6 +487,13 @@
             confirmBtn.textContent = LOGADO ? 'Agendando...' : 'Indo para o login...';
         }
     });
+
+    // Se a página já abriu com profissional sem grade, prepara o marcador.
+    if (!usaHorarios) {
+        horaInput.value = '00:00:00';
+        semHorariosAviso.hidden = false;
+        horariosSection.hidden = true;
+    }
 
     gerarDatas();
     atualizarResumo();

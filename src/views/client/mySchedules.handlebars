@@ -4,22 +4,16 @@
 
         {{#if logado}}
 
-            <!-- =====================================================
-                 TÍTULO
-            ====================================================== -->
+            <!-- TÍTULO -->
 
             <div class="title-row">
-
                 <h1 class="title">
                     {{titulo}}
                 </h1>
-
             </div>
 
 
-            <!-- =====================================================
-                 CENÁRIOS
-            ====================================================== -->
+            <!-- CENÁRIOS -->
 
             <div class="cenario-container">
 
@@ -27,7 +21,6 @@
                     href="/client/my-schedules"
                     class="cenario-button {{#unless ehHistorico}}cenario-button-ativo{{/unless}}"
                 >
-
                     <i class="far fa-calendar-alt"></i>
 
                     <span
@@ -35,7 +28,6 @@
                     >
                         Meus Agendamentos
                     </span>
-
                 </a>
 
 
@@ -43,7 +35,6 @@
                     href="/client/my-schedules/history"
                     class="cenario-button {{#if ehHistorico}}cenario-button-ativo{{/if}}"
                 >
-
                     <i class="fas fa-history"></i>
 
                     <span
@@ -51,15 +42,12 @@
                     >
                         Histórico
                     </span>
-
                 </a>
 
             </div>
 
 
-            <!-- =====================================================
-                 FILTROS
-            ====================================================== -->
+            <!-- FILTROS -->
 
             {{#if filtros}}
 
@@ -71,13 +59,11 @@
                             href="/client/my-schedules{{#if ../ehHistorico}}/history{{/if}}{{#if this.valor}}?status={{this.valor}}{{/if}}"
                             class="filtro-tab-button {{#if this.ativo}}filtro-tab-button-ativo{{/if}}"
                         >
-
                             <span
                                 class="filtro-tab-button-text {{#if this.ativo}}filtro-tab-button-text-ativo{{/if}}"
                             >
                                 {{this.rotulo}}
                             </span>
-
                         </a>
 
                     {{/each}}
@@ -87,9 +73,7 @@
             {{/if}}
 
 
-            <!-- =====================================================
-                 MENSAGEM DE SUCESSO
-            ====================================================== -->
+            <!-- MENSAGEM DE SUCESSO -->
 
             {{#if success}}
 
@@ -100,9 +84,7 @@
             {{/if}}
 
 
-            <!-- =====================================================
-                 MENSAGEM DE ERRO
-            ====================================================== -->
+            <!-- MENSAGEM DE ERRO -->
 
             {{#if error}}
 
@@ -113,9 +95,7 @@
             {{/if}}
 
 
-            <!-- =====================================================
-                 LISTA DE AGENDAMENTOS
-            ====================================================== -->
+            <!-- LISTA DE AGENDAMENTOS -->
 
             <ul class="lista">
 
@@ -125,9 +105,7 @@
                         class="card {{#ifEquals status 'cancelado'}}card-cancelado{{/ifEquals}}"
                     >
 
-                        <!-- =================================================
-                             CABEÇALHO
-                        ================================================== -->
+                        <!-- CABEÇALHO -->
 
                         <div class="card-header">
 
@@ -135,12 +113,22 @@
 
                                 {{data}}
 
-                                {{#if hora}}
-                                    às {{hora}}
-                                {{/if}}
+                                {{#if usa_horarios}}
 
-                                {{#if hora_fim}}
-                                    até {{hora_fim}}
+                                    {{#if hora}}
+                                        às {{hora}}
+                                    {{/if}}
+
+                                    {{#if hora_fim}}
+                                        até {{hora_fim}}
+                                    {{/if}}
+
+                                {{else}}
+
+                                    <span class="horario-flexivel">
+                                        · Compareça em qualquer horário
+                                    </span>
+
                                 {{/if}}
 
                             </span>
@@ -157,9 +145,7 @@
                         </div>
 
 
-                        <!-- =================================================
-                             SERVIÇOS
-                        ================================================== -->
+                        <!-- SERVIÇOS -->
 
                         {{#if servicos.length}}
 
@@ -189,9 +175,7 @@
                         <div class="divider"></div>
 
 
-                        <!-- =================================================
-                             PROFISSIONAL / VALOR
-                        ================================================== -->
+                        <!-- PROFISSIONAL / VALOR -->
 
                         <div class="sub-info-row">
 
@@ -223,9 +207,7 @@
                         </div>
 
 
-                        <!-- =================================================
-                             DURAÇÃO
-                        ================================================== -->
+                        <!-- DURAÇÃO -->
 
                         {{#if duracao_total}}
 
@@ -248,58 +230,57 @@
                         {{/if}}
 
 
-                        <!-- =================================================
-                             CONTADOR
-                             
-                             Somente para a tela de agendamentos atuais.
-                             Histórico não possui contador.
-                        ================================================== -->
+                        <!-- CONTADOR: SOMENTE AGENDAMENTOS ATUAIS -->
 
-                        {{#unless ehHistorico}}
+                        {{#unless ../ehHistorico}}
 
-                            {{#if hora}}
+                            {{#if usa_horarios}}
 
-                                {{#if hora_fim}}
+                                {{#if hora}}
 
-                                    <div
-                                        class="countdown-container"
-                                        data-id="{{id}}"
-                                        data-data="{{dataTime}}"
-                                        data-hora="{{hora}}"
-                                        data-hora-fim="{{hora_fim}}"
-                                    >
-
-                                        <div class="countdown-status">
-
-                                            <span
-                                                class="countdown-text"
-                                                id="timer-{{id}}"
-                                            >
-                                                <i class="fas fa-hourglass-half"></i>
-                                                Sincronizando...
-                                            </span>
-
-                                        </div>
-
+                                    {{#if hora_fim}}
 
                                         <div
-                                            class="progress-bg"
-                                            role="progressbar"
-                                            aria-valuemin="0"
-                                            aria-valuemax="100"
-                                            aria-valuenow="0"
-                                            aria-label="Progresso do atendimento"
+                                            class="countdown-container"
+                                            data-id="{{id}}"
+                                            data-data="{{dataTime}}"
+                                            data-hora="{{hora}}"
+                                            data-hora-fim="{{hora_fim}}"
                                         >
 
+                                            <div class="countdown-status">
+
+                                                <span
+                                                    class="countdown-text"
+                                                    id="timer-{{id}}"
+                                                >
+                                                    <i class="fas fa-hourglass-half"></i>
+                                                    Sincronizando...
+                                                </span>
+
+                                            </div>
+
+
                                             <div
-                                                class="progress-fill"
-                                                id="bar-{{id}}"
-                                                style="width: 0%;"
-                                            ></div>
+                                                class="progress-bg"
+                                                role="progressbar"
+                                                aria-valuemin="0"
+                                                aria-valuemax="100"
+                                                aria-valuenow="0"
+                                                aria-label="Progresso do atendimento"
+                                            >
+
+                                                <div
+                                                    class="progress-fill"
+                                                    id="bar-{{id}}"
+                                                    style="width: 0%;"
+                                                ></div>
+
+                                            </div>
 
                                         </div>
 
-                                    </div>
+                                    {{/if}}
 
                                 {{/if}}
 
@@ -308,9 +289,7 @@
                         {{/unless}}
 
 
-                        <!-- =================================================
-                             OBSERVAÇÃO
-                        ================================================== -->
+                        <!-- OBSERVAÇÃO -->
 
                         {{#if observacoes}}
 
@@ -322,9 +301,7 @@
                         {{/if}}
 
 
-                        <!-- =================================================
-                             CANCELAR
-                        ================================================== -->
+                        <!-- CANCELAR -->
 
                         {{#if pode_cancelar}}
 
@@ -352,37 +329,37 @@
                         {{/if}}
 
 
-                        <!-- =================================================
-                             DETALHES
-                        ================================================== -->
+                        <!-- DETALHES: SOMENTE FORA DO HISTÓRICO -->
 
-                        {{#if pendente}}
+                        {{#unless ../ehHistorico}}
 
-                            <a
-                                href="{{url_detalhes}}"
-                                class="btn-details"
-                            >
+                            {{#if pendente}}
 
-                                <i class="fas fa-info-circle"></i>
+                                <a
+                                    href="{{url_detalhes}}"
+                                    class="btn-details"
+                                >
 
-                                Ver detalhes
+                                    <i class="fas fa-info-circle"></i>
 
-                            </a>
+                                    Ver detalhes
 
-                        {{/if}}
+                                </a>
+
+                            {{/if}}
+
+                        {{/unless}}
 
                     </li>
 
                 {{else}}
 
-                    <!-- =================================================
-                         LISTA VAZIA
-                    ================================================== -->
+                    <!-- LISTA VAZIA -->
 
                     <li class="empty-message">
 
                         <i
-                            class="{{#if ehHistorico}}fas fa-history{{else}}far fa-calendar-day{{/if}}"
+                            class="{{#if ../ehHistorico}}fas fa-history{{else}}far fa-calendar-day{{/if}}"
                         ></i>
 
 
@@ -390,7 +367,7 @@
 
                             Nenhum
 
-                            {{#if ehHistorico}}
+                            {{#if ../ehHistorico}}
                                 registro
                             {{else}}
                                 agendamento
@@ -401,7 +378,7 @@
 
                         <span class="empty-texto">
 
-                            {{#if ehHistorico}}
+                            {{#if ../ehHistorico}}
 
                                 Você ainda não possui registros no histórico.
 
@@ -421,26 +398,19 @@
 
         {{else}}
 
-            <!-- =====================================================
-                 USUÁRIO NÃO LOGADO
-            ====================================================== -->
+            <!-- USUÁRIO NÃO LOGADO -->
 
             <div class="login-card">
 
-                <i
-                    class="far fa-user-circle"
-                ></i>
-
+                <i class="far fa-user-circle"></i>
 
                 <span class="login-titulo">
                     Faça seu login
                 </span>
 
-
                 <span class="login-texto">
                     Entre na sua conta para conferir seus agendamentos.
                 </span>
-
 
                 <a
                     href="/login"
@@ -463,20 +433,8 @@
 
     'use strict';
 
-
-    /*
-     * ============================================================
-     * CONFIGURAÇÃO
-     * ============================================================
-     */
-
     const INTERVALO_ATUALIZACAO = 1000;
 
-
-    /*
-     * Evita que a mesma página inicialize
-     * o contador mais de uma vez.
-     */
     if (window.mySchedulesCountdownInicializado) {
         return;
     }
@@ -484,67 +442,29 @@
     window.mySchedulesCountdownInicializado = true;
 
 
-    /*
-     * ============================================================
-     * DATA + HORA
-     * ============================================================
-     *
-     * Recebe:
-     *
-     * data = 2026-10-26
-     * hora = 09:30
-     *
-     * Retorna um Date no horário local
-     * do navegador.
-     */
     function obterDataHora(data, hora) {
 
         if (!data || !hora) {
             return null;
         }
 
+        const partesData = String(data).split('-');
+        const partesHora = String(hora).split(':');
 
-        const partesData =
-            String(data).split('-');
-
-
-        const partesHora =
-            String(hora).split(':');
-
-
-        if (partesData.length !== 3) {
+        if (
+            partesData.length !== 3 ||
+            partesHora.length < 2
+        ) {
             return null;
         }
 
+        const ano = Number(partesData[0]);
+        const mes = Number(partesData[1]);
+        const dia = Number(partesData[2]);
 
-        if (partesHora.length < 2) {
-            return null;
-        }
-
-
-        const ano =
-            Number(partesData[0]);
-
-
-        const mes =
-            Number(partesData[1]);
-
-
-        const dia =
-            Number(partesData[2]);
-
-
-        const horaNumero =
-            Number(partesHora[0]);
-
-
-        const minuto =
-            Number(partesHora[1]);
-
-
-        const segundo =
-            Number(partesHora[2] || 0);
-
+        const horaNumero = Number(partesHora[0]);
+        const minuto = Number(partesHora[1]);
+        const segundo = Number(partesHora[2] || 0);
 
         if (
             !Number.isInteger(ano) ||
@@ -557,36 +477,20 @@
             return null;
         }
 
+        const dataHora = new Date(
+            ano,
+            mes - 1,
+            dia,
+            horaNumero,
+            minuto,
+            segundo,
+            0
+        );
 
-        const dataHora =
-            new Date(
-                ano,
-                mes - 1,
-                dia,
-                horaNumero,
-                minuto,
-                segundo,
-                0
-            );
-
-
-        if (
-            Number.isNaN(
-                dataHora.getTime()
-            )
-        ) {
+        if (Number.isNaN(dataHora.getTime())) {
             return null;
         }
 
-
-        /*
-         * Proteção contra datas inválidas
-         * que o JavaScript normaliza sozinho.
-         *
-         * Exemplo:
-         *
-         * 32/10 → pode virar outro dia.
-         */
         if (
             dataHora.getFullYear() !== ano ||
             dataHora.getMonth() !== mes - 1 ||
@@ -597,86 +501,53 @@
             return null;
         }
 
-
         return dataHora;
     }
 
 
-    /*
-     * ============================================================
-     * FORMATA TEMPO
-     * ============================================================
-     */
-
     function formatarTempo(totalSegundos) {
 
-        const segundos =
-            Math.max(
-                0,
-                Math.floor(totalSegundos)
-            );
+        const segundos = Math.max(
+            0,
+            Math.floor(totalSegundos)
+        );
 
+        const dias = Math.floor(segundos / 86400);
 
-        const dias =
-            Math.floor(
-                segundos / 86400
-            );
+        const horas = Math.floor(
+            (segundos % 86400) / 3600
+        );
 
+        const minutos = Math.floor(
+            (segundos % 3600) / 60
+        );
 
-        const horas =
-            Math.floor(
-                (segundos % 86400) / 3600
-            );
-
-
-        const minutos =
-            Math.floor(
-                (segundos % 3600) / 60
-            );
-
-
-        const segundosRestantes =
-            segundos % 60;
-
+        const segundosRestantes = segundos % 60;
 
         if (dias > 0) {
-
             return (
                 `${dias}d ` +
                 `${String(horas).padStart(2, '0')}h`
             );
         }
 
-
         if (horas > 0) {
-
             return (
                 `${horas}h ` +
                 `${String(minutos).padStart(2, '0')}min`
             );
         }
 
-
         if (minutos > 0) {
-
             return (
                 `${minutos}min ` +
                 `${String(segundosRestantes).padStart(2, '0')}s`
             );
         }
 
-
-        return (
-            `${segundosRestantes}s`
-        );
+        return `${segundosRestantes}s`;
     }
 
-
-    /*
-     * ============================================================
-     * ATUALIZA ARIA DA BARRA
-     * ============================================================
-     */
 
     function atualizarAcessibilidade(
         progressBg,
@@ -687,21 +558,12 @@
             return;
         }
 
-
         progressBg.setAttribute(
             'aria-valuenow',
-            String(
-                Math.round(progresso)
-            )
+            String(Math.round(progresso))
         );
     }
 
-
-    /*
-     * ============================================================
-     * ATUALIZA UM CONTADOR
-     * ============================================================
-     */
 
     function atualizarContador(container) {
 
@@ -709,413 +571,179 @@
             return;
         }
 
+        const id = container.dataset.id;
+        const data = container.dataset.data;
+        const hora = container.dataset.hora;
+        const horaFim = container.dataset.horaFim;
 
-        const id =
-            container.dataset.id;
+        const timer = document.getElementById(`timer-${id}`);
 
+        const barra = document.getElementById(`bar-${id}`);
 
-        const data =
-            container.dataset.data;
+        const progressBg = container.querySelector('.progress-bg');
 
-
-        const hora =
-            container.dataset.hora;
-
-
-        const horaFim =
-            container.dataset.horaFim;
-
-
-        const timer =
-            document.getElementById(
-                `timer-${id}`
-            );
-
-
-        const barra =
-            document.getElementById(
-                `bar-${id}`
-            );
-
-
-        const progressBg =
-            container.querySelector(
-                '.progress-bg'
-            );
-
-
-        if (
-            !timer ||
-            !barra
-        ) {
+        if (!timer || !barra) {
             return;
         }
 
 
-        /*
-         * --------------------------------------------------------
-         * CONVERTE INÍCIO E FIM
-         * --------------------------------------------------------
-         */
+        const inicio = obterDataHora(data, hora);
+        const fim = obterDataHora(data, horaFim);
 
-        const inicio =
-            obterDataHora(
-                data,
-                hora
-            );
-
-
-        const fim =
-            obterDataHora(
-                data,
-                horaFim
-            );
-
-
-        /*
-         * Dados inválidos.
-         */
-
-        if (
-            !inicio ||
-            !fim
-        ) {
+        if (!inicio || !fim) {
 
             timer.innerHTML =
                 '<i class="fas fa-exclamation-triangle"></i> ' +
                 'Horário indisponível';
 
+            barra.style.width = '0%';
 
-            barra.style.width =
-                '0%';
-
-
-            atualizarAcessibilidade(
-                progressBg,
-                0
-            );
-
+            atualizarAcessibilidade(progressBg, 0);
 
             return;
         }
 
 
-        /*
-         * --------------------------------------------------------
-         * MILISSEGUNDOS
-         * --------------------------------------------------------
-         */
-
-        const inicioMs =
-            inicio.getTime();
+        const inicioMs = inicio.getTime();
+        const fimMs = fim.getTime();
+        const agoraMs = Date.now();
 
 
-        const fimMs =
-            fim.getTime();
-
-
-        const agoraMs =
-            Date.now();
-
-
-        /*
-         * --------------------------------------------------------
-         * VALIDA INTERVALO
-         * --------------------------------------------------------
-         */
-
-        if (
-            fimMs <= inicioMs
-        ) {
+        if (fimMs <= inicioMs) {
 
             timer.innerHTML =
                 '<i class="fas fa-exclamation-triangle"></i> ' +
                 'Horário inválido';
 
+            barra.style.width = '0%';
 
-            barra.style.width =
-                '0%';
-
-
-            atualizarAcessibilidade(
-                progressBg,
-                0
-            );
-
+            atualizarAcessibilidade(progressBg, 0);
 
             return;
         }
 
 
-        /*
-         * ========================================================
-         * ESTADO 1
-         * AINDA NÃO COMEÇOU
-         * ========================================================
-         */
+        // AINDA NÃO COMEÇOU
 
-        if (
-            agoraMs < inicioMs
-        ) {
+        if (agoraMs < inicioMs) {
 
-            const restanteMs =
-                inicioMs - agoraMs;
-
-
-            const restanteSegundos =
-                restanteMs / 1000;
-
+            const restanteMs = inicioMs - agoraMs;
+            const restanteSegundos = restanteMs / 1000;
 
             timer.innerHTML =
                 '<i class="fas fa-hourglass-half"></i> ' +
                 'Falta ' +
-                formatarTempo(
-                    restanteSegundos
-                ) +
+                formatarTempo(restanteSegundos) +
                 ' para seu horário';
 
+            const janelaMs = 24 * 60 * 60 * 1000;
 
-            /*
-             * ----------------------------------------------------
-             * PROGRESSO ANTES DO ATENDIMENTO
-             * ----------------------------------------------------
-             *
-             * Usamos uma janela visual de 24 horas.
-             *
-             * IMPORTANTE:
-             * isso NÃO altera a duração do agendamento.
-             *
-             * É somente uma indicação visual
-             * de aproximação do horário.
-             */
+            const inicioContagemMs = inicioMs - janelaMs;
 
-            const janelaMs =
-                24 * 60 * 60 * 1000;
+            const progresso = (
+                (agoraMs - inicioContagemMs) /
+                janelaMs
+            ) * 100;
 
+            const progressoLimitado = Math.max(
+                0,
+                Math.min(100, progresso)
+            );
 
-            const inicioContagemMs =
-                inicioMs - janelaMs;
-
-
-            const progresso =
-                (
-                    (
-                        agoraMs -
-                        inicioContagemMs
-                    ) /
-                    janelaMs
-                ) * 100;
-
-
-            const progressoLimitado =
-                Math.max(
-                    0,
-                    Math.min(
-                        100,
-                        progresso
-                    )
-                );
-
-
-            barra.style.width =
-                `${progressoLimitado}%`;
-
+            barra.style.width = `${progressoLimitado}%`;
 
             atualizarAcessibilidade(
                 progressBg,
                 progressoLimitado
             );
 
-
             return;
         }
 
 
-        /*
-         * ========================================================
-         * ESTADO 2
-         * ATENDIMENTO EM ANDAMENTO
-         * ========================================================
-         */
+        // ATENDIMENTO EM ANDAMENTO
 
         if (
             agoraMs >= inicioMs &&
             agoraMs < fimMs
         ) {
 
-            const restanteMs =
-                fimMs - agoraMs;
-
-
-            const restanteSegundos =
-                restanteMs / 1000;
-
+            const restanteMs = fimMs - agoraMs;
+            const restanteSegundos = restanteMs / 1000;
 
             timer.innerHTML =
                 '<i class="fas fa-clock"></i> ' +
                 'Atendimento em andamento · ' +
                 'termina em ' +
-                formatarTempo(
-                    restanteSegundos
-                );
+                formatarTempo(restanteSegundos);
 
+            const duracaoMs = fimMs - inicioMs;
+            const decorridoMs = agoraMs - inicioMs;
 
-            /*
-             * ----------------------------------------------------
-             * PROGRESSO REAL DO ATENDIMENTO
-             * ----------------------------------------------------
-             *
-             * Aqui usamos:
-             *
-             * hora_marcada → hora_fim
-             *
-             * Portanto:
-             *
-             * 08:00 → 08:40 = 40 minutos
-             *
-             * 08:00 → 08:10 = 10 minutos
-             *
-             * 09:30 → 10:10 = 40 minutos
-             */
+            const progresso = (
+                decorridoMs / duracaoMs
+            ) * 100;
 
-            const duracaoMs =
-                fimMs - inicioMs;
+            const progressoLimitado = Math.max(
+                0,
+                Math.min(100, progresso)
+            );
 
-
-            const decorridoMs =
-                agoraMs - inicioMs;
-
-
-            const progresso =
-                (
-                    decorridoMs /
-                    duracaoMs
-                ) * 100;
-
-
-            const progressoLimitado =
-                Math.max(
-                    0,
-                    Math.min(
-                        100,
-                        progresso
-                    )
-                );
-
-
-            barra.style.width =
-                `${progressoLimitado}%`;
-
+            barra.style.width = `${progressoLimitado}%`;
 
             atualizarAcessibilidade(
                 progressBg,
                 progressoLimitado
             );
 
-
             return;
         }
 
 
-        /*
-         * ========================================================
-         * ESTADO 3
-         * ATENDIMENTO ENCERRADO
-         * ========================================================
-         *
-         * Aqui não existe mais contagem regressiva.
-         *
-         * A barra fica em 100% porque o atendimento
-         * consumiu toda a duração prevista.
-         */
+        // ATENDIMENTO ENCERRADO
 
         timer.innerHTML =
             '<i class="fas fa-check"></i> ' +
             'Atendimento encerrado';
 
+        barra.style.width = '100%';
 
-        barra.style.width =
-            '100%';
-
-
-        atualizarAcessibilidade(
-            progressBg,
-            100
-        );
+        atualizarAcessibilidade(progressBg, 100);
     }
 
 
-    /*
-     * ============================================================
-     * INICIA TODOS OS CONTADORES
-     * ============================================================
-     */
-
     function iniciarContadores() {
 
-        const containers =
-            Array.from(
-                document.querySelectorAll(
-                    '.countdown-container[data-id]'
-                )
-            );
-
-
-        /*
-         * Não existe contador nessa página.
-         */
+        const containers = Array.from(
+            document.querySelectorAll(
+                '.countdown-container[data-id]'
+            )
+        );
 
         if (!containers.length) {
             return;
         }
 
-
-        /*
-         * Atualiza imediatamente.
-         */
-
         function atualizarTodos() {
 
-            containers.forEach(
-                function (container) {
+            containers.forEach(function (container) {
+                atualizarContador(container);
+            });
 
-                    atualizarContador(
-                        container
-                    );
-
-                }
-            );
         }
-
 
         atualizarTodos();
 
+        const intervalo = window.setInterval(
+            atualizarTodos,
+            INTERVALO_ATUALIZACAO
+        );
 
-        /*
-         * Atualiza a cada segundo.
-         */
-
-        const intervalo =
-            window.setInterval(
-                atualizarTodos,
-                INTERVALO_ATUALIZACAO
-            );
-
-
-        window.mySchedulesCountdownInterval =
-            intervalo;
+        window.mySchedulesCountdownInterval = intervalo;
     }
 
 
-    /*
-     * ============================================================
-     * INICIALIZAÇÃO
-     * ============================================================
-     */
-
-    if (
-        document.readyState === 'loading'
-    ) {
+    if (document.readyState === 'loading') {
 
         document.addEventListener(
             'DOMContentLoaded',

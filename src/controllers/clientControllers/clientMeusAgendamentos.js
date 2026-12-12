@@ -66,14 +66,14 @@ function formatarPreco(valor) {
         .replace('.', ',');
 }
 
+
 function prepararAgendamento(item) {
+    const usaHorarios = item.usa_horarios === true;
+
     return {
         ...item,
 
-        // O Go manda data "YYYY-MM-DD"
         data: formatarData(item.data),
-
-        // Usado pelo contador (data-date)
         dataTime: item.data,
 
         preco_total_fmt: formatarPreco(item.preco_total),
@@ -81,11 +81,23 @@ function prepararAgendamento(item) {
         status_label:
             ROTULOS_STATUS[item.status] || item.status,
 
-        // Link de detalhes: só aparece para agendamentos pendentes
+        usa_horarios: usaHorarios,
+
+        // Só mostra horários quando o agendamento utiliza horários fixos.
+        hora: usaHorarios ? item.hora : '',
+        hora_fim: usaHorarios ? item.hora_fim : '',
+
+        // Informação para a tela.
+        horario_flexivel: !usaHorarios,
+        mensagem_horario: !usaHorarios
+            ? 'Compareça em qualquer horário.'
+            : '',
+
         pendente: item.status === 'pendente',
         url_detalhes: `${'my-schedules'}/details/${item.id}`
     };
 }
+
 
 function renderDeslogado(res, dados) {
     return res.render('client/mySchedules', {
