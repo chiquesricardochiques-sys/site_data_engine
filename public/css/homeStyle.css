@@ -1412,7 +1412,7 @@
 
     .client-home .fab-stack {
         right: 22px;
-        bottom: 100px;
+        bottom: 100px !important;
     }
 }
 
