@@ -1,8 +1,8 @@
-
 /* ============================================================
    TELA DE AGENDAMENTO
    Layout escuro com destaque dourado.
    Cards de serviços maiores e textos mais legíveis.
+   Animações minimalistas (toque final).
    ============================================================ */
 
 .schedule-page {
@@ -54,6 +54,7 @@
     border-radius: 8px;
     background: var(--card);
     font-size: 13px;
+    animation: fadeUp .35s ease-out;
 }
 
 .schedule-page .alert-error {
@@ -124,7 +125,7 @@
     font-family: inherit;
     color: var(--text);
     cursor: pointer;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
 }
 
 .schedule-page .pro-card.selected {
@@ -177,6 +178,7 @@
     border-radius: 14px;
     background: var(--pill);
     transform: translateX(-50%);
+    transition: background 0.2s, border-color 0.2s;
 }
 
 .schedule-page .name-text {
@@ -225,7 +227,7 @@
     background: var(--card);
     box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3);
     color: var(--text);
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
 }
 
 .schedule-page .svc-input {
@@ -369,7 +371,7 @@
     font-weight: 700;
     color: var(--muted);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
 }
 
 .schedule-page .date-day {
@@ -414,6 +416,7 @@
     color: var(--text);
     cursor: pointer;
     user-select: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
 }
 
 .schedule-page .hour-card.selected {
@@ -453,6 +456,7 @@
     border-radius: 12px;
     background: #f3f8fc;
     color: #243447;
+    animation: fadeUp .4s ease-out;
 }
 
 .schedule-page .no-hours-card[hidden] {
@@ -534,6 +538,7 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--card);
+    transition: border-color 0.4s;
 }
 
 .schedule-page .summary-text {
@@ -546,6 +551,8 @@
 }
 
 .schedule-page .confirm-btn {
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -562,6 +569,7 @@
     letter-spacing: 0.5px;
     color: var(--on-primary);
     cursor: pointer;
+    transition: box-shadow 0.4s, transform 0.15s;
 }
 
 .schedule-page .confirm-btn:disabled {
@@ -584,5 +592,222 @@
 
     .schedule-page .svc-face .name-text {
         font-size: 14px;
+    }
+}
+
+/* ============================================================
+   ANIMAÇÕES — TOQUE FINAL
+   Tudo discreto: curto, suave e sem exagero.
+   ============================================================ */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes selPop {
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.045);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes badgePop {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-35deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.18) rotate(0deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes sheen {
+    0% {
+        transform: translateX(-130%) skewX(-20deg);
+    }
+
+    30%,
+    100% {
+        transform: translateX(330%) skewX(-20deg);
+    }
+}
+
+@keyframes flashText {
+    from {
+        opacity: 0.35;
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- ENTRADA DOS BLOCOS (um depois do outro) ---------- */
+
+.schedule-page form > section,
+.schedule-page .footer-summary {
+    animation: fadeUp .5s ease-out backwards;
+}
+
+.schedule-page form > section:nth-of-type(1) { animation-delay: .05s; }
+.schedule-page form > section:nth-of-type(2) { animation-delay: .12s; }
+.schedule-page form > section:nth-of-type(3) { animation-delay: .19s; }
+.schedule-page form > section:nth-of-type(4) { animation-delay: .26s; }
+.schedule-page form > section:nth-of-type(5) { animation-delay: .33s; }
+.schedule-page .footer-summary               { animation-delay: .40s; }
+
+/* ---------- DATAS (cascata curta) ---------- */
+
+.schedule-page .date-card {
+    animation: fadeUp .35s ease-out backwards;
+}
+
+.schedule-page .date-card:nth-child(1) { animation-delay: .20s; }
+.schedule-page .date-card:nth-child(2) { animation-delay: .24s; }
+.schedule-page .date-card:nth-child(3) { animation-delay: .28s; }
+.schedule-page .date-card:nth-child(4) { animation-delay: .32s; }
+.schedule-page .date-card:nth-child(5) { animation-delay: .36s; }
+.schedule-page .date-card:nth-child(6) { animation-delay: .40s; }
+.schedule-page .date-card:nth-child(n+7) { animation-delay: .44s; }
+
+/* ---------- HORÁRIOS (reaparecem ao trocar o dia) ---------- */
+
+.schedule-page .hour-card {
+    animation: fadeUp .3s ease-out backwards;
+}
+
+.schedule-page .hour-card:nth-child(1)  { animation-delay: .02s; }
+.schedule-page .hour-card:nth-child(2)  { animation-delay: .04s; }
+.schedule-page .hour-card:nth-child(3)  { animation-delay: .06s; }
+.schedule-page .hour-card:nth-child(4)  { animation-delay: .08s; }
+.schedule-page .hour-card:nth-child(5)  { animation-delay: .10s; }
+.schedule-page .hour-card:nth-child(6)  { animation-delay: .12s; }
+.schedule-page .hour-card:nth-child(7)  { animation-delay: .14s; }
+.schedule-page .hour-card:nth-child(8)  { animation-delay: .16s; }
+.schedule-page .hour-card:nth-child(9)  { animation-delay: .18s; }
+.schedule-page .hour-card:nth-child(10) { animation-delay: .20s; }
+.schedule-page .hour-card:nth-child(11) { animation-delay: .22s; }
+.schedule-page .hour-card:nth-child(12) { animation-delay: .24s; }
+.schedule-page .hour-card:nth-child(n+13) { animation-delay: .26s; }
+
+/* ---------- SERVIÇOS (entram ao trocar de profissional) ---------- */
+
+.schedule-page .svc-card {
+    animation: fadeUp .4s ease-out backwards;
+}
+
+.schedule-page .svc-card:nth-child(1) { animation-delay: .04s; }
+.schedule-page .svc-card:nth-child(2) { animation-delay: .09s; }
+.schedule-page .svc-card:nth-child(3) { animation-delay: .14s; }
+.schedule-page .svc-card:nth-child(4) { animation-delay: .19s; }
+.schedule-page .svc-card:nth-child(n+5) { animation-delay: .24s; }
+
+/* ---------- SELEÇÃO: pop leve ---------- */
+
+.schedule-page .pro-card.selected {
+    animation: selPop .35s ease-out;
+}
+
+.schedule-page .svc-input:checked + .svc-face {
+    animation: selPop .35s ease-out;
+}
+
+.schedule-page .date-card.selected {
+    animation: selPop .3s ease-out;
+}
+
+.schedule-page .hour-card.selected {
+    animation: selPop .3s ease-out;
+}
+
+.schedule-page .svc-input:checked + .svc-face .check-badge {
+    animation: badgePop .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ---------- TOQUE: afunda de leve ---------- */
+
+.schedule-page .pro-card:active,
+.schedule-page .svc-card:active .svc-face,
+.schedule-page .date-card:active,
+.schedule-page .hour-card:not(.disabled):active,
+.schedule-page .confirm-btn:not(:disabled):active {
+    transform: scale(0.96);
+}
+
+/* ---------- RESUMO: borda dourada quando há serviço marcado ---------- */
+
+.schedule-page:has(.svc-input:checked) .summary-box {
+    border-color: rgba(255, 193, 7, 0.45);
+}
+
+/* texto do resumo pisca suave ao mudar (classe aplicada pelo JS) */
+
+.schedule-page .summary-text.flash {
+    animation: flashText .35s ease-out;
+}
+
+/* ---------- BOTÃO CONFIRMAR: brilho suave quando está pronto ---------- */
+
+.schedule-page .confirm-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 30%;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0.45),
+        rgba(255, 255, 255, 0)
+    );
+    transform: translateX(-130%) skewX(-20deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.schedule-page:has(.svc-input:checked) .confirm-btn:not(:disabled) {
+    box-shadow: 0 4px 16px rgba(255, 193, 7, 0.3);
+}
+
+.schedule-page:has(.svc-input:checked) .confirm-btn:not(:disabled)::after {
+    opacity: 1;
+    animation: sheen 4.5s ease-in-out 1s infinite;
+}
+
+/* ============================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .schedule-page *,
+    .schedule-page *::before,
+    .schedule-page *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }
