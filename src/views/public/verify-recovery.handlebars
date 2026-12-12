@@ -8,10 +8,15 @@
         <h2>Confirme a nova senha</h2>
 
         <p class="subtitle">
-            Digite o código enviado para:
+            Código de verificação enviado para o seu e-mail:
         </p>
 
         <p><strong>{{email}}</strong></p>
+
+        <p class="subtitle" style="margin-top: 16px;">
+            Verifique sua caixa de entrada e também a pasta de spam.
+            Se o código não chegou, tente novamente.
+        </p>
     </div>
 
     {{#if error}}
@@ -50,7 +55,7 @@
         <p>
             <a href="/forgot-password"
                style="color:var(--primary-blue);font-weight:600;">
-                Voltar
+                Não recebeu o código? Tentar novamente
             </a>
         </p>
     </div>
