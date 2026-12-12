@@ -422,12 +422,22 @@
 
     // ---------- resumo ----------
 
+    // Atualiza o texto do resumo e faz uma piscada suave quando ele muda
+    function definirResumo(texto) {
+        if (summaryText.textContent === texto) return;
+
+        summaryText.textContent = texto;
+        summaryText.classList.remove('flash');
+        void summaryText.offsetWidth; // reinicia a animação
+        summaryText.classList.add('flash');
+    }
+
     function atualizarResumo() {
         const marcados = [...document.querySelectorAll('.svc-input:checked')]
             .map(cb => cb.closest('.svc-card'));
 
         if (!marcados.length) {
-            summaryText.textContent = 'Toque nos serviços desejados para começar.';
+            definirResumo('Toque nos serviços desejados para começar.');
             return;
         }
 
@@ -444,11 +454,12 @@
             ? (hora ? ' às ' + hora : '')
             : ' (Horário flexível)';
 
-        summaryText.textContent =
+        definirResumo(
             (nomePro ? 'Com ' + nomePro : '') +
             ' • ' + dataTexto + infoHorario +
             ' • ' + duracaoTotal + 'min' +
-            ' • R$ ' + precoTotal.toFixed(2).replace('.', ',');
+            ' • R$ ' + precoTotal.toFixed(2).replace('.', ',')
+        );
     }
 
     // Delegação de eventos no formulário para tratar os checkboxes gerados dinamicamente
