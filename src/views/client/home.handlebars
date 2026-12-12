@@ -1,4 +1,3 @@
-
 <div class="app-content client-home">
 
     <!-- ======================================================
@@ -511,84 +510,14 @@
 
 
     <!-- ======================================================
-         AÇÕES RÁPIDAS
-         mapa | whatsapp | trocar salão | sair
+         AÇÃO RÁPIDA: SAIR (somente logado)
          ====================================================== -->
 
-    <section class="home-section">
+    {{#if logado}}
 
-        <div class="actions-row">
+        <section class="home-section">
 
-            {{#if urlMapa}}
-
-                <a
-                    class="action-item"
-                    style="--tint: #FFC107"
-                    href="{{urlMapa}}"
-                    target="_blank"
-                    rel="noopener"
-                >
-
-                    <span class="action-card">
-
-                        <i class="fas fa-map-marker-alt"></i>
-
-                    </span>
-
-                    <span class="action-label">
-                        Mapa
-                    </span>
-
-                </a>
-
-            {{/if}}
-
-
-            {{#if urlWhatsapp}}
-
-                <a
-                    class="action-item"
-                    style="--tint: #25D366"
-                    href="{{urlWhatsapp}}"
-                    target="_blank"
-                    rel="noopener"
-                >
-
-                    <span class="action-card">
-
-                        <i class="fab fa-whatsapp"></i>
-
-                    </span>
-
-                    <span class="action-label">
-                        WhatsApp
-                    </span>
-
-                </a>
-
-            {{/if}}
-
-
-            <a
-                class="action-item"
-                style="--tint: #5da9e3"
-                href="/trocar-salao"
-            >
-
-                <span class="action-card">
-
-                    <i class="fas fa-exchange-alt"></i>
-
-                </span>
-
-                <span class="action-label">
-                    Trocar salão
-                </span>
-
-            </a>
-
-
-            {{#if logado}}
+            <div class="actions-row">
 
                 <a
                     class="action-item"
@@ -608,11 +537,57 @@
 
                 </a>
 
-            {{/if}}
+            </div>
 
-        </div>
+        </section>
 
-    </section>
+    {{/if}}
+
+
+    <!-- ======================================================
+         BOTÕES FLUTUANTES
+         trocar salão | mapa | whatsapp
+         ====================================================== -->
+
+    <div class="fab-stack">
+
+        <a
+            class="fab fab-trocar"
+            href="/trocar-salao"
+            aria-label="Trocar salão"
+        >
+            <i class="fas fa-exchange-alt"></i>
+        </a>
+
+        {{#if urlMapa}}
+
+            <a
+                class="fab fab-mapa"
+                href="{{urlMapa}}"
+                target="_blank"
+                rel="noopener"
+                aria-label="Ver no mapa"
+            >
+                <i class="fas fa-map-marker-alt"></i>
+            </a>
+
+        {{/if}}
+
+        {{#if urlWhatsapp}}
+
+            <a
+                class="fab fab-whatsapp"
+                href="{{urlWhatsapp}}"
+                target="_blank"
+                rel="noopener"
+                aria-label="Chamar no WhatsApp"
+            >
+                <i class="fab fa-whatsapp"></i>
+            </a>
+
+        {{/if}}
+
+    </div>
 
 </div>
 
