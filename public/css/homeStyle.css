@@ -1147,7 +1147,7 @@
 .client-home .fab-stack {
     position: fixed;
     right: 14px;
-    bottom: 50px;
+    bottom: 100px;
     z-index: 900;
 
     display: flex;
