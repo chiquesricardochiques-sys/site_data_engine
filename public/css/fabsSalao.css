@@ -1,0 +1,37 @@
+/* Botões flutuantes da roleta e do provador (telas de agendar e meus agendamentos) */
+.fabs-salao {
+    position: fixed; right: 14px; bottom: 70px; z-index: 900;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.fabs-salao .fab-s {
+    position: relative; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; text-decoration: none; font-size: 22px; color: var(--t-sobre-acento, #1a1a1a);
+    background: linear-gradient(135deg, var(--t-acento-claro, #ffd54f), var(--t-acento-escuro, #ffb300));
+    box-shadow: 0 0 0 2px rgba(var(--t-acento-rgb, 255, 213, 79), 0.55), 0 0 22px rgba(var(--t-acento-rgb, 255, 193, 7), 0.75);
+    animation: fs-pulsa 2.2s ease-in-out infinite;
+}
+.fabs-salao .fab-s-roleta i { animation: fs-gira 8s linear infinite; }
+.fabs-salao .fab-s b {
+    position: absolute; right: -4px; top: -6px; min-width: 20px; padding: 1px 5px; border-radius: 10px;
+    background: #ef4444; color: #fff; font-size: 11px; line-height: 1.5; font-weight: 800; text-align: center;
+}
+.fabs-salao .fab-s-icone { position: relative; display: flex; align-items: center; justify-content: center; }
+.fabs-salao .fab-s-icone em {
+    position: absolute; right: -15px; top: -11px; padding: 1px 4px; border-radius: 8px; font-style: normal;
+    font-size: 10px; line-height: 1.2; font-weight: 800; background: var(--t-card, #1a1a1a); color: var(--t-acento-texto, #ffd54f);
+}
+.fabs-salao .fab-s-brilho {
+    position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+    border: 2px solid rgba(var(--t-acento-rgb, 255, 213, 79), 0.8); animation: fs-onda 2.2s ease-out infinite;
+}
+.fabs-salao .fab-s-off {
+    background: var(--t-card2, #1e2125); color: var(--t-texto, #fff); box-shadow: none; animation: none;
+    opacity: .45; filter: grayscale(.6); border: 1px dashed rgba(var(--t-overlay-rgb, 255, 255, 255), 0.35);
+}
+.fabs-salao .fab-s-off .fab-s-icone em { background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a); }
+@keyframes fs-pulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes fs-onda { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.45); opacity: 0; } }
+@keyframes fs-gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    .fabs-salao .fab-s, .fabs-salao .fab-s-roleta i, .fabs-salao .fab-s-brilho { animation: none; }
+}

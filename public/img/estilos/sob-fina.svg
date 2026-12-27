@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice"><style>.a{transform-box:fill-box;transform-origin:50% 100%;animation:a 3.4s ease-in-out infinite}@keyframes a{0%,8%{opacity:0;transform:scale(.92)}28%,78%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.92)}}@media (prefers-reduced-motion:reduce){.a{animation:none}}</style>
+  <rect width="200" height="150" fill="#262a31"/>
+  <ellipse cx="100" cy="86" rx="82" ry="70" fill="#e2b48f"/>
+  <ellipse cx="62" cy="86" rx="17" ry="8" fill="#fff"/><ellipse cx="138" cy="86" rx="17" ry="8" fill="#fff"/>
+  <circle cx="62" cy="86" r="6.5" fill="#4a3222"/><circle cx="138" cy="86" r="6.5" fill="#4a3222"/>
+  <circle cx="62" cy="86" r="2.6" fill="#000"/><circle cx="138" cy="86" r="2.6" fill="#000"/>
+  <path d="M96 84 L92 118 Q100 124 108 118 L104 84Z" fill="#c99a76" opacity=".55"/>
+  <g class="a"><g stroke="#2a1f17" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M40 66 Q62 54 84 62"/><path d="M116 62 Q138 54 160 66"/></g></g></svg>

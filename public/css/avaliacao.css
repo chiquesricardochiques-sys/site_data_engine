@@ -1,0 +1,31 @@
+/* Caixa de avaliação: aparece de baixo, discreta, sem bloquear a tela */
+.av-caixa {
+    position: fixed; left: 12px; right: 12px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 9000;
+    max-width: 420px; margin: 0 auto; padding: 18px 18px 16px; border-radius: 18px;
+    background: var(--t-card, #1b1d22); color: var(--t-texto, #fff); border: 1px solid rgba(var(--t-acento-rgb, 255, 193, 7), 0.4);
+    box-shadow: 0 14px 44px rgba(0, 0, 0, .6);
+    transform: translateY(130%); opacity: 0; transition: transform .35s ease, opacity .35s ease;
+}
+.av-caixa.av-aberta { transform: translateY(0); opacity: 1; }
+.av-fechar { position: absolute; right: 10px; top: 6px; border: 0; background: none; color: var(--t-texto-suave, #9aa4af); font-size: 26px; line-height: 1; cursor: pointer; padding: 6px 10px; }
+.av-titulo { margin: 0 24px 4px 0; font-size: 1.05rem; }
+.av-sub { margin: 0 0 12px; color: var(--t-texto-suave, #9aa4af); font-size: .85rem; }
+.av-linha { margin: 10px 0; }
+.av-rotulo { font-size: .85rem; color: var(--t-texto-suave, #cfd5dc); margin-bottom: 4px; }
+.av-estrelas { display: flex; gap: 4px; }
+.av-estrela { border: 0; background: none; color: #4b5563; font-size: 32px; line-height: 1; cursor: pointer; padding: 2px 3px; transition: color .12s, transform .1s; }
+.av-estrela.on { color: var(--t-acento-texto, #ffc107); }
+.av-estrela:active { transform: scale(.9); }
+.av-comentario { width: 100%; margin-top: 6px; padding: 10px; border-radius: 10px; border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), 0.18); background: var(--t-card, #121418); color: var(--t-texto, #fff); font: inherit; font-size: .9rem; resize: none; box-sizing: border-box; }
+.av-erro { min-height: 18px; margin: 6px 0 0; color: #fca5a5; font-size: .82rem; }
+.av-acoes { display: flex; gap: 10px; margin-top: 8px; }
+.av-btn { flex: 1; padding: 12px; border-radius: 999px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.av-btn-pri { background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a); }
+.av-btn-pri:disabled { opacity: .6; }
+.av-btn-sec { background: var(--t-card2, #2a2e35); color: var(--t-texto-suave, #cfd5dc); }
+@media (prefers-reduced-motion: reduce) { .av-caixa { transition: none; } }
+
+/* Estrelas exibidas (média) no salão e no profissional */
+.est { display: inline-flex; align-items: center; gap: 4px; color: var(--t-acento-texto, #ffd54f); font-weight: 700; font-size: .85rem; }
+.est small { color: var(--t-texto-suave, #9aa4af); font-weight: 400; }
+.est-vazio { color: var(--t-texto-suave, #9aa4af); font-weight: 400; }

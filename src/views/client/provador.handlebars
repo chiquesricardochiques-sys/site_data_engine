@@ -1,0 +1,252 @@
+<main class="pv" id="pv" data-estado="vazio">
+
+    {{!-- imagem em tela cheia --}}
+    <img id="pv-img" class="pv-img" alt="Sua foto" hidden>
+
+    <div class="pv-vazio v-vazio" id="pv-vazio">
+        <i class="fas fa-wand-magic-sparkles"></i>
+        <h1>Provador de corte</h1>
+        <p>Veja como você fica no <strong>{{salao.nome}}</strong> antes de cortar.</p>
+        <label class="pv-btn pv-btn-grande" for="foto"><i class="fas fa-camera"></i> Tirar ou escolher foto</label>
+        <small>Foto de frente, com rosto e cabelo bem visíveis e boa luz.</small>
+    </div>
+
+    <input type="file" id="foto" accept="image/jpeg,image/png,image/webp" capture="user" hidden>
+
+    {{!-- botões flutuantes --}}
+    <a class="pv-fab pv-voltar" href="/client/home" aria-label="Voltar"><i class="fas fa-chevron-left"></i></a>
+    <span class="pv-selo v-res" id="pv-selo" hidden>Com o corte</span>
+
+    <div class="pv-fabs v-com">
+        <button type="button" class="pv-fab ouro" id="btn-abrir" aria-label="Estilos">
+            <i class="fas fa-sliders"></i><span>Estilos</span><b id="pv-conta" hidden>0</b>
+        </button>
+        <label class="pv-fab" for="foto" aria-label="Trocar foto"><i class="fas fa-camera"></i><span>Foto</span></label>
+        <button type="button" class="pv-fab v-res" id="btn-antes" aria-label="Ver antes"><i class="fas fa-eye"></i><span>Antes</span></button>
+    </div>
+
+    <p id="pv-aviso" class="pv-aviso" role="alert" hidden></p>
+
+    {{!-- botões de baixo --}}
+    <div class="pv-baixo">
+        <button type="button" class="pv-btn ouro pv-enviar v-foto" id="btn-enviar" disabled><i class="fas fa-paper-plane"></i> Enviar</button>
+        <div class="pv-baixo-res v-res">
+            <a class="pv-btn" id="btn-baixar" download="meu-corte.png"><i class="fas fa-download"></i> Salvar</a>
+            <button type="button" class="pv-btn" id="btn-novo"><i class="fas fa-rotate"></i> Outro estilo</button>
+            <a class="pv-btn ouro" href="/client/schedule"><i class="fas fa-calendar-check"></i> Agendar</a>
+        </div>
+        <p class="pv-legal v-res">Imagem criada por IA: simulação com o cabelo que você tem hoje. O resultado real pode ser diferente. Sua foto não fica guardada.</p>
+    </div>
+
+    {{!-- carregando, no meio da tela --}}
+    <div class="pv-carregando" id="pv-carregando" hidden>
+        <div class="pv-spinner"></div>
+        <strong>Criando a imagem…</strong>
+        <span>Pode levar até 1 minuto</span>
+    </div>
+
+    {{!-- painel de estilos: aparece por cima da foto e some ao escolher --}}
+    <div class="pv-folha-fundo" id="folha-fundo" hidden></div>
+    <section class="pv-folha" id="folha" role="dialog" aria-label="Escolha o estilo" hidden>
+        <header class="pv-folha-topo">
+            <h2>O que você quer mudar?</h2>
+            <button type="button" id="btn-fechar" class="pv-fechar" aria-label="Fechar"><i class="fas fa-xmark"></i></button>
+        </header>
+
+        <div class="pv-abas" id="abas">
+            {{#each categorias}}
+                <button type="button" class="pv-aba" data-cat="{{this.id}}"><i class="fas {{this.icone}}"></i> {{this.titulo}}</button>
+            {{/each}}
+            <button type="button" class="pv-aba" data-cat="_extra"><i class="fas fa-pen"></i> Outros</button>
+        </div>
+
+        <div class="pv-folha-corpo">
+            {{#each categorias}}
+            <div class="pv-grupo" data-grupo="{{this.id}}" hidden>
+                {{#if this.soComBarba}}
+                    <label class="pv-chave">
+                        <input type="checkbox" id="tem-barba">
+                        <span>Eu tenho barba</span>
+                    </label>
+                    <p class="pv-nota" id="nota-barba">Sem barba, o provador não adiciona barba na sua foto. Marque acima se você tem barba e quer mudar o estilo dela.</p>
+                {{/if}}
+                <div class="pv-cartoes" {{#if this.soComBarba}}id="cartoes-barba" hidden{{/if}}>
+                    {{#each this.estilos}}
+                    <button type="button" class="pv-cartao" data-cat="{{../id}}" data-id="{{this.id}}">
+                        <span class="pv-cartao-img">
+                            <i class="fas {{../icone}}"></i>
+                            <img src="/img/estilos/{{this.id}}.jpg" alt="{{this.nome}}" loading="lazy" onerror="this.onerror=function(){this.remove()};this.src='/img/estilos/{{this.id}}.svg'">
+                        </span>
+                        <strong>{{this.nome}}</strong>
+                        <small>{{this.descricao}}</small>
+                    </button>
+                    {{/each}}
+                </div>
+            </div>
+            {{/each}}
+
+            <div class="pv-grupo" data-grupo="_extra" hidden>
+                {{#if servicos.length}}
+                    <label class="pv-label" for="servico_id">Serviço do salão</label>
+                    <select id="servico_id">
+                        <option value="">Nenhum</option>
+                        {{#each servicos}}<option value="{{this.id}}">{{this.nome}}</option>{{/each}}
+                    </select>
+                {{/if}}
+                <label class="pv-label" for="detalhe">Quer descrever? <small>(opcional)</small></label>
+                <input type="text" id="detalhe" maxlength="120" placeholder="Ex.: topete mais alto, franja lateral">
+            </div>
+        </div>
+
+        <footer class="pv-folha-pe">
+            <span id="pv-resumo" class="pv-resumo">Nada escolhido ainda</span>
+            <button type="button" class="pv-btn ouro" id="btn-pronto">Pronto</button>
+        </footer>
+    </section>
+</main>
+
+<script>
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const foto = $('foto'), img = $('pv-img'), vazio = $('pv-vazio'), selo = $('pv-selo');
+    const carregando = $('pv-carregando'), aviso = $('pv-aviso');
+    const folha = $('folha'), fundo = $('folha-fundo');
+    const btnEnviar = $('btn-enviar'), conta = $('pv-conta'), resumo = $('pv-resumo');
+    const MAX = 8 * 1024 * 1024;
+
+    let arquivo = null, urlFoto = null, urlResultado = null, mostrandoAntes = false;
+    const sel = { corte: '', cor: '', sobrancelha: '', barba: '' };
+
+    const raiz = $('pv');
+    function etapa(nome) { raiz.dataset.estado = nome || 'vazio'; }
+    function mostrarAviso(t) { aviso.textContent = t || ''; aviso.hidden = !t; }
+
+    function temEscolha() {
+        const servico = $('servico_id') ? $('servico_id').value : '';
+        const livre = $('detalhe').value.trim();
+        return !!(sel.corte || sel.cor || sel.sobrancelha || (sel.barba && $('tem-barba').checked) || servico || livre);
+    }
+    function atualizar() {
+        const nomes = [];
+        document.querySelectorAll('.pv-cartao.on').forEach(c => {
+            if (c.dataset.cat === 'barba' && !$('tem-barba').checked) return;
+            nomes.push(c.querySelector('strong').textContent);
+        });
+        const n = nomes.length + (($('servico_id') && $('servico_id').value) ? 1 : 0) + ($('detalhe').value.trim() ? 1 : 0);
+        resumo.textContent = nomes.length ? nomes.join(' · ') : (n ? 'Pedido personalizado' : 'Nada escolhido ainda');
+        conta.textContent = n; conta.hidden = n === 0;
+        btnEnviar.disabled = !arquivo || !temEscolha();
+    }
+
+    // ---- foto ----
+    foto.addEventListener('change', function () {
+        mostrarAviso('');
+        const f = foto.files && foto.files[0];
+        if (!f) return;
+        if (f.size > MAX) { foto.value = ''; return mostrarAviso('Foto grande demais (máximo 8 MB).'); }
+        arquivo = f;
+        if (urlFoto) URL.revokeObjectURL(urlFoto);
+        urlFoto = URL.createObjectURL(f);
+        img.src = urlFoto; img.hidden = false; selo.hidden = true;
+        mostrandoAntes = false;
+        etapa('foto'); atualizar();
+        foto.value = '';
+    });
+
+    // ---- questionário ----
+    function abrir() { folha.hidden = false; fundo.hidden = false; document.body.classList.add('pv-trava'); }
+    function fechar() { folha.hidden = true; fundo.hidden = true; document.body.classList.remove('pv-trava'); atualizar(); }
+    function aba(cat) {
+        document.querySelectorAll('.pv-aba').forEach(a => a.classList.toggle('on', a.dataset.cat === cat));
+        document.querySelectorAll('.pv-grupo').forEach(g => { g.hidden = g.dataset.grupo !== cat; });
+    }
+    $('btn-abrir').addEventListener('click', function () { abrir(); aba(document.querySelector('.pv-aba.on') ? document.querySelector('.pv-aba.on').dataset.cat : 'corte'); });
+    $('btn-fechar').addEventListener('click', fechar);
+    $('btn-pronto').addEventListener('click', fechar);
+    fundo.addEventListener('click', fechar);
+    document.querySelectorAll('.pv-aba').forEach(a => a.addEventListener('click', () => aba(a.dataset.cat)));
+
+    document.querySelectorAll('.pv-cartao').forEach(function (c) {
+        c.addEventListener('click', function () {
+            const cat = c.dataset.cat, id = c.dataset.id;
+            const ja = c.classList.contains('on');
+            document.querySelectorAll('.pv-cartao[data-cat="' + cat + '"]').forEach(x => x.classList.remove('on'));
+            sel[cat] = ja ? '' : id;
+            if (!ja) c.classList.add('on');
+            atualizar();
+        });
+    });
+
+    $('tem-barba').addEventListener('change', function () {
+        $('cartoes-barba').hidden = !this.checked;
+        $('nota-barba').hidden = this.checked;
+        atualizar();
+    });
+    $('detalhe').addEventListener('input', atualizar);
+    if ($('servico_id')) $('servico_id').addEventListener('change', atualizar);
+
+    // ---- enviar ----
+    btnEnviar.addEventListener('click', async function () {
+        mostrarAviso('');
+        if (!arquivo) return mostrarAviso('Escolha uma foto primeiro.');
+        if (!temEscolha()) return mostrarAviso('Escolha um estilo primeiro.');
+
+        const dados = new FormData();
+        dados.append('foto', arquivo);
+        if (sel.corte) dados.append('corte', sel.corte);
+        if (sel.cor) dados.append('cor', sel.cor);
+        if (sel.sobrancelha) dados.append('sobrancelha', sel.sobrancelha);
+        const barba = $('tem-barba').checked;
+        dados.append('tem_barba', barba ? '1' : '0');
+        if (barba && sel.barba) dados.append('barba', sel.barba);
+        if ($('servico_id') && $('servico_id').value) dados.append('servico_id', $('servico_id').value);
+        if ($('detalhe').value.trim()) dados.append('detalhe', $('detalhe').value.trim());
+
+        carregando.hidden = false;
+        btnEnviar.disabled = true;
+
+        try {
+            const r = await fetch('/client/provador/gerar', { method: 'POST', body: dados, credentials: 'same-origin' });
+
+            if (!r.ok) {
+                let msg = 'Não foi possível gerar a imagem agora. Tente de novo.';
+                try { const j = await r.json(); if (j && j.message) msg = j.message; } catch (_) {}
+                if (r.status === 401) { window.location.href = '/login'; return; }
+                return mostrarAviso(msg);
+            }
+            const tipo = r.headers.get('content-type') || '';
+            if (r.redirected || tipo.indexOf('image/') !== 0) {
+                return mostrarAviso('Sua sessão expirou. Entre de novo e tente outra vez.');
+            }
+
+            const blob = await r.blob();
+            if (urlResultado) URL.revokeObjectURL(urlResultado);
+            urlResultado = URL.createObjectURL(blob);
+            img.src = urlResultado; selo.textContent = 'Com o corte'; selo.hidden = false;
+            $('btn-baixar').href = urlResultado;
+            mostrandoAntes = false;
+            etapa('resultado');
+        } catch (_) {
+            mostrarAviso('Sem conexão. Verifique a internet e tente de novo.');
+        } finally {
+            carregando.hidden = true;
+            atualizar();
+        }
+    });
+
+    // ---- resultado ----
+    $('btn-antes').addEventListener('click', function () {
+        mostrandoAntes = !mostrandoAntes;
+        img.src = mostrandoAntes ? urlFoto : urlResultado;
+        selo.textContent = mostrandoAntes ? 'Antes' : 'Com o corte';
+        this.innerHTML = mostrandoAntes ? '<i class="fas fa-eye-slash"></i> Ver depois' : '<i class="fas fa-eye"></i> Ver antes';
+    });
+    $('btn-novo').addEventListener('click', function () {
+        img.src = urlFoto; selo.hidden = true; mostrandoAntes = false;
+        etapa('foto'); abrir(); aba('corte');
+    });
+
+    etapa('vazio');
+    atualizar();
+})();
+</script>

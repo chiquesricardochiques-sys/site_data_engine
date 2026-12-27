@@ -1,0 +1,37 @@
+/* ============================================================
+   REDES SOCIAIS E CONTATO (página do salão)
+   ============================================================ */
+
+.detalhes-redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rede-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .2s, transform .15s;
+}
+
+.rede-link:hover {
+    border-color: rgba(var(--t-acento-rgb, 255, 193, 7), 0.6);
+    transform: translateY(-2px);
+}
+
+.rede-instagram i { color: #e1306c; }
+.rede-facebook i  { color: #1877f2; }
+.rede-youtube i   { color: #ff0000; }
+.rede-whatsapp i  { color: #25d366; }
+.rede-tiktok i    { color: #25f4ee; }

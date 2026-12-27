@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice"><style>.a{transform-box:fill-box;transform-origin:50% 100%;animation:a 3.4s ease-in-out infinite}@keyframes a{0%,8%{opacity:0;transform:scale(.92)}28%,78%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.92)}}@media (prefers-reduced-motion:reduce){.a{animation:none}}</style>
+  <rect width="200" height="150" fill="#262a31"/>
+  <path d="M30 150 C32 122 60 114 100 114 C140 114 168 122 170 150Z" fill="#3b4049"/>
+  <rect x="86" y="100" width="28" height="22" rx="8" fill="#c99a76"/>
+  <ellipse cx="66" cy="84" rx="6" ry="10" fill="#c99a76"/><ellipse cx="134" cy="84" rx="6" ry="10" fill="#c99a76"/>
+  <ellipse cx="100" cy="80" rx="34" ry="44" fill="#e2b48f"/>
+  <g class="a"><path d="M62 78 C56 36 74 22 100 22 C126 22 144 36 138 78 C134 60 126 52 100 52 C74 52 66 60 62 78Z" fill="#efe6c8"/></g>
+  
+  <ellipse cx="86" cy="80" rx="4" ry="2.6" fill="#241a14"/><ellipse cx="114" cy="80" rx="4" ry="2.6" fill="#241a14"/>
+  <path d="M78 71 Q86 67 94 71" stroke="#2a1f17" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M106 71 Q114 67 122 71" stroke="#2a1f17" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M100 82 L96 96 Q100 98 104 96Z" fill="#c99a76" opacity=".7"/>
+  <path d="M90 106 Q100 110 110 106" stroke="#8a4b3c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <g class="a"></g></svg>

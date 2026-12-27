@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br"{{#if tema}} data-tema="1" data-formato="{{tema.formato}}" data-paleta="{{tema.paleta}}" data-anim="{{tema.animacao}}" data-efeito="{{tema.efeito}}" data-elemento="{{tema.elemento}}"{{/if}}>
+<head>
+    <meta charset="UTF-8">
+    <title>{{header_title}} | Serviços e Informações</title>
+    <!-- 🔥 CRITICAL: Meta viewport para mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+    <meta name="description" content="Meu site oferece informações claras, rápidas e seguras sobre nossos serviços e novidades.">
+    <link rel="stylesheet" href="/css/clientHome.css">
+    <link rel="stylesheet" href="/css/loginStyle.css">
+    <link rel="stylesheet" href="/css/{{styleClient}}">
+    <link rel="stylesheet" href="/css/fabsSalao.css">
+    <link rel="stylesheet" href="/css/curtidas.css">
+    <link rel="stylesheet" href="/css/infoSalao.css">
+    <link rel="stylesheet" href="/css/statusSalao.css">
+    <script src="/js/salaoUi.js" defer></script>
+    <script src="/js/curtidas.js" defer></script>
+    <link rel="stylesheet" href="/css/avaliacao.css">
+    <link rel="stylesheet" href="/css/tema-paleta.css">
+    {{#if tema}}
+    <link rel="stylesheet" href="/css/tema.css">
+    {{#if (eq tema.formato "masculino")}}<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">{{/if}}
+    {{#if (eq tema.formato "feminino")}}<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">{{/if}}
+    <script src="/js/tema.js" defer></script>
+    {{/if}}
+    <script src="/js/tema-efeito.js" defer></script>
+    {{#if clienteLogado}}<script src="/js/avaliacao.js" defer></script>{{/if}}
+    <link rel="stylesheet" href="/css/cssConponentes/footerHeader.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    {{> client/header}}
+    <main>
+        {{{body}}}
+    </main>
+    {{> client/footer}}
+</body>
+</html>

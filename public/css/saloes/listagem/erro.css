@@ -1,0 +1,15 @@
+/* ============================================================
+   LISTAGEM — MENSAGEM DE ERRO
+   Usado em: .saloes-erro
+============================================================ */
+
+.saloes-erro {
+    padding: 14px 17px;
+    margin-bottom: 20px;
+
+    border: 1px solid rgba(255, 128, 128, .25);
+    border-radius: 12px;
+
+    background: rgba(255, 128, 128, .08);
+    color: var(--danger);
+}

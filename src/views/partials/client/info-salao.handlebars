@@ -1,0 +1,69 @@
+{{#if info.tem}}
+<script>document.documentElement.classList.add('js');</script>
+<section class="{{classeSecao}} info-salao" id="sobre-salao">
+
+    {{#if info.temSobre}}
+        <div class="info-bloco" data-rev>
+            <h2 class="info-titulo"><i class="fa-solid fa-circle-info"></i> Sobre o salão</h2>
+            {{#if info.descricao}}<p class="info-lead">{{info.descricao}}</p>{{/if}}
+            {{#if info.sobre}}<p class="info-texto">{{info.sobre}}</p>{{/if}}
+        </div>
+    {{/if}}
+
+    {{#if info.horario}}
+        <div class="info-bloco" data-rev>
+            <h2 class="info-titulo"><i class="fa-regular fa-clock"></i> Horário de atendimento</h2>
+            <p class="info-texto">{{info.horario}}</p>
+        </div>
+    {{/if}}
+
+    {{#if info.redes.length}}
+        <div class="info-bloco" data-rev>
+            <h2 class="info-titulo"><i class="fa-solid fa-share-nodes"></i> Redes e contato</h2>
+            <ul class="info-redes">
+                {{#each info.redes}}
+                    <li style="--i:{{@index}}">
+                        <a class="info-rede rede-{{this.chave}}" href="{{this.url}}" target="_blank" rel="noopener noreferrer nofollow" aria-label="{{this.rotulo}}">
+                            <span class="info-rede-ico"><i class="{{this.icone}}"></i></span>
+                            <span class="info-rede-nome">{{this.rotulo}}</span>
+                        </a>
+                    </li>
+                {{/each}}
+            </ul>
+        </div>
+    {{/if}}
+
+    {{#if info.temPoliticas}}
+        <div class="info-bloco" data-rev>
+            <h2 class="info-titulo"><i class="fa-solid fa-scale-balanced"></i> Políticas do salão</h2>
+
+            {{#if info.politicaAgendamento}}
+                <div class="pol">
+                    <button type="button" class="pol-cab" aria-expanded="false" aria-controls="pol-agendamento">
+                        <span class="pol-ico"><i class="fa-regular fa-calendar-check"></i></span>
+                        <span class="pol-tit">Política de agendamento</span>
+                        <span class="pol-seta" aria-hidden="true"></span>
+                    </button>
+                    <div class="pol-painel" id="pol-agendamento" role="region">
+                        <div class="pol-int"><p>{{info.politicaAgendamento}}</p></div>
+                    </div>
+                </div>
+            {{/if}}
+
+            {{#if info.politicaCancelamento}}
+                <div class="pol">
+                    <button type="button" class="pol-cab" aria-expanded="false" aria-controls="pol-cancelamento">
+                        <span class="pol-ico"><i class="fa-regular fa-calendar-xmark"></i></span>
+                        <span class="pol-tit">Política de cancelamento</span>
+                        <span class="pol-seta" aria-hidden="true"></span>
+                    </button>
+                    <div class="pol-painel" id="pol-cancelamento" role="region">
+                        <div class="pol-int"><p>{{info.politicaCancelamento}}</p></div>
+                    </div>
+                </div>
+            {{/if}}
+        </div>
+    {{/if}}
+
+</section>
+{{/if}}

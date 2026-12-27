@@ -1,0 +1,27 @@
+/* ============================================================
+   DETALHES — SALÃO FAVORITO
+   ============================================================ */
+
+.favorito-form { margin: 10px 0 4px; }
+
+.favorito-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--t-acento-rgb, 255, 193, 7), 0.55);
+    background: transparent;
+    color: var(--t-acento-texto, #ffc107);
+    font-weight: 700;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+.favorito-btn.favorito-ativo {
+    background: var(--t-acento, #ffc107);
+    color: var(--t-sobre-acento, #111);
+}
+
+.favorito-aviso {
+    margin: 6px 0 0;
+    font-size: .85rem;
+    opacity: .85;
+}

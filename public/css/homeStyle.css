@@ -1,0 +1,1677 @@
+/* ============================================================
+   HOME DO CLIENTE — HAIRLINK
+   Dark Premium / Gold
+   Layout priorizado para celular
+   ============================================================ */
+
+.client-home {
+    --brand: var(--t-acento, #FFC107);
+    --brand-light: var(--t-acento-claro, #ffdb4d);
+    --text-main: var(--t-texto, #ffffff);
+    --text-secondary: var(--t-texto-suave, #8c929a);
+    --text-dark: var(--t-sobre-acento, #111317);
+    --bg-app: var(--t-fundo, #0b0c0e);
+    --bg-card: var(--t-card2, #1e2125);
+    --bg-actions: var(--t-card, #111317);
+    --red: #e35d5d;
+    --green: #25D366;
+    --success: #8fd19e;
+    --danger: #dc7777;
+
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+
+    /* padding-bottom maior para os botões flutuantes não cobrirem o final da página */
+    padding: 12px 0 90px;
+
+    background: var(--bg-app);
+    color: var(--text-main);
+
+    box-sizing: border-box;
+}
+
+.client-home *,
+.client-home *::before,
+.client-home *::after {
+    box-sizing: border-box;
+}
+
+.client-home a {
+    text-decoration: none;
+}
+
+.client-home a:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+}
+
+.client-home .home-section {
+    width: 100%;
+    margin-top: 20px;
+    padding: 0 14px;
+}
+
+/* ============================================================
+   CARDS DE SALÕES
+   ============================================================ */
+
+:root {
+    --sl-destaque: var(--t-acento-escuro, #c9a24b);
+    --sl-borda: rgba(128, 128, 128, .25);
+    --sl-suave: rgba(128, 128, 128, .12);
+}
+
+.salao-card {
+    display: block;
+}
+
+.salao-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.salao-nota {
+    font-style: normal;
+    font-size: .85rem;
+    white-space: nowrap;
+    color: var(--sl-destaque);
+}
+
+.salao-nota-nova {
+    color: inherit;
+    opacity: .6;
+}
+
+.salao-status {
+    font-style: normal;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.salao-status.aberto {
+    color: #2e9b5a;
+}
+
+.salao-status.fechado {
+    color: #c0453b;
+}
+
+.salao-preco,
+.salao-equipe {
+    font-style: normal;
+    font-size: .8rem;
+    opacity: .85;
+}
+
+.salao-especialidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-top: .5rem;
+}
+
+.salao-chip {
+    font-size: .75rem;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    background: var(--sl-suave);
+    color: inherit;
+}
+
+.salao-acoes {
+    display: flex;
+    gap: .5rem;
+    margin-top: .9rem;
+}
+
+.salao-btn {
+    flex: 1;
+    text-align: center;
+    padding: .6rem .8rem;
+    border-radius: 10px;
+    font-size: .9rem;
+    font-weight: 600;
+    border: 1px solid var(--sl-borda);
+    color: inherit;
+}
+
+.salao-btn-agendar {
+    background: var(--sl-destaque);
+    border-color: var(--sl-destaque);
+    color: var(--t-sobre-acento, #111);
+}
+
+/* ============================================================
+   TÍTULOS DE SEÇÃO
+   ============================================================ */
+
+.client-home .section-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    margin: 0 0 10px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    color: var(--text-secondary);
+}
+
+.client-home .section-title::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--brand);
+}
+
+/* ============================================================
+   IDENTIDADE DO SALÃO
+   ============================================================ */
+
+.client-home .salon-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 85px;
+    padding: 13px;
+
+    background: linear-gradient(145deg, var(--t-card2, #22262b), var(--t-card, #15171a));
+    border: 1px solid rgba(var(--t-acento-rgb, 255, 193, 7), 0.18);
+    border-radius: 13px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+}
+
+.client-home .salon-logo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 62px;
+    height: 62px;
+
+    object-fit: cover;
+
+    color: var(--brand);
+    background: var(--t-card, #111317);
+
+    border: 2px solid rgba(var(--t-acento-rgb, 255, 193, 7), 0.7);
+    border-radius: 12px;
+
+    font-size: 24px;
+}
+
+.client-home .salon-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.client-home .salon-name {
+    margin: 0 0 5px;
+
+    color: var(--text-main);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+.client-home .salon-address {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.client-home .salon-address::before {
+    content: "\f3c5";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: var(--brand);
+    margin-right: 5px;
+}
+
+/* ============================================================
+   IMAGEM PRINCIPAL DO SALÃO (CAPA)
+   ============================================================ */
+
+.client-home .salon-image-section {
+    margin-top: 16px;
+}
+
+.client-home .salon-main-image {
+    width: 100%;
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background: var(--bg-card);
+    border: 1px solid rgba(var(--t-acento-rgb, 255, 193, 7), 0.12);
+
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.3);
+}
+
+.client-home .salon-main-image img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 420px;
+    min-height: 220px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 14px;
+}
+
+/* ============================================================
+   GALERIA DO SALÃO
+   ============================================================ */
+
+.client-home .salon-gallery-section {
+    margin-top: 20px;
+}
+
+.client-home .salon-gallery-header {
+    margin-bottom: 10px;
+}
+
+.client-home .salon-gallery-scroll {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    width: 100%;
+    padding: 2px 0 8px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.client-home .salon-gallery-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.client-home .salon-gallery-item {
+    position: relative;
+
+    flex: 0 0 190px;
+    width: 190px;
+    max-width: 75%;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    background: var(--bg-card);
+    border: 1px solid rgba(var(--t-acento-rgb, 255, 193, 7), 0.12);
+
+    scroll-snap-align: start;
+}
+
+.client-home .salon-gallery-item img {
+    display: block;
+
+    width: 100%;
+    height: 135px;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.client-home .salon-gallery-description {
+    margin: 0;
+    padding: 8px 10px;
+
+    color: var(--text-secondary);
+    font-size: 10px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   BOTÃO PRINCIPAL — AGENDAR
+   ============================================================ */
+
+.client-home .cta-agendar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 15px;
+
+    color: var(--text-dark);
+    background: linear-gradient(135deg, var(--t-acento-claro, #ffdb4d), var(--t-acento, #FFC107));
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+
+    box-shadow: 0 4px 14px rgba(var(--t-acento-rgb, 255, 193, 7), 0.15);
+
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.client-home .cta-agendar i {
+    font-size: 17px;
+}
+
+.client-home .cta-agendar:hover {
+    color: var(--text-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(var(--t-acento-rgb, 255, 193, 7), 0.25);
+}
+
+/* ============================================================
+   STATUS DO CLIENTE
+   ============================================================ */
+
+.client-home .status-wrap {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 0 5px;
+}
+
+.client-home .status-card {
+    position: relative;
+    width: 100%;
+    padding: 13px;
+
+    border-radius: 12px;
+    background: transparent;
+
+    overflow: visible;
+    z-index: 1;
+}
+
+.client-home .status-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(var(--t-acento-rgb, 255, 193, 7), 0.55),
+        rgba(var(--t-acento-rgb, 255, 193, 7), 0.08)
+    );
+
+    filter: blur(7px);
+    animation: borderGlowPulse 4s ease-in-out infinite alternate;
+
+    z-index: -2;
+    pointer-events: none;
+}
+
+.client-home .status-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        145deg,
+        var(--t-card2, #282c34) 0%,
+        var(--t-card, #121418) 100%
+    );
+
+    border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), 0.08);
+
+    box-shadow:
+        inset 1px 1px 1px rgba(var(--t-overlay-rgb, 255, 255, 255), 0.15),
+        inset -2px -2px 4px rgba(0, 0, 0, 0.7),
+        0 8px 20px rgba(0, 0, 0, 0.5);
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes borderGlowPulse {
+    0% {
+        opacity: .1;
+        filter: blur(5px);
+    }
+
+    100% {
+        opacity: .4;
+        filter: blur(9px);
+    }
+}
+
+.client-home .status-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 10px;
+}
+
+.client-home .greeting {
+    min-width: 0;
+
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+
+    overflow-wrap: anywhere;
+}
+
+.client-home .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    flex-shrink: 0;
+    padding: 4px 8px;
+
+    border-radius: 20px;
+
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), 0.08);
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+
+    color: var(--brand-light);
+}
+
+.client-home .status-badge i {
+    font-size: 9px;
+    color: var(--brand);
+}
+
+.client-home .status-badge.status-confirmado,
+.client-home .status-badge.status-concluido {
+    color: var(--success);
+    border-color: rgba(143, 209, 158, 0.25);
+    background: rgba(143, 209, 158, 0.08);
+}
+
+.client-home .status-badge.status-cancelado {
+    color: var(--danger);
+    border-color: rgba(220, 119, 119, 0.25);
+    background: rgba(220, 119, 119, 0.08);
+}
+
+.client-home .status-details {
+    margin-bottom: 11px;
+}
+
+.client-home .status-services {
+    margin: 0 0 3px;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.client-home .status-info {
+    margin: 0;
+
+    font-size: 11px;
+    line-height: 17px;
+    color: var(--text-secondary);
+}
+
+.client-home .status-info .highlight {
+    font-weight: 600;
+    color: var(--brand-light);
+}
+
+.client-home .status-message {
+    margin: 0 0 13px;
+
+    font-size: 11px;
+    line-height: 17px;
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   CONTADOR REGRESSIVO
+   ============================================================ */
+
+.client-home .countdown {
+    margin-bottom: 11px;
+    padding: 9px;
+
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.client-home .countdown-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+
+    margin-bottom: 5px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+
+    color: var(--brand-light);
+}
+
+.client-home .progress-bg {
+    width: 100%;
+    height: 4px;
+
+    border-radius: 2px;
+    overflow: hidden;
+
+    background: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1);
+}
+
+.client-home .progress-fill {
+    width: 0;
+    height: 100%;
+
+    border-radius: 2px;
+    background: var(--brand);
+
+    transition: width .4s linear;
+}
+
+/* ============================================================
+   BOTÕES DE CONTA
+   ============================================================ */
+
+.client-home .ghost-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 36px;
+    padding: 8px;
+
+    border: 1px solid var(--brand);
+    border-radius: 8px;
+
+    background: transparent;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+
+    color: var(--brand);
+    transition: background .2s;
+}
+
+.client-home .ghost-btn:hover {
+    background: rgba(var(--t-acento-rgb, 255, 193, 7), 0.1);
+}
+
+.client-home .text-link {
+    display: block;
+    margin-top: 10px;
+
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+
+    color: var(--text-secondary);
+}
+
+.client-home .text-link:hover {
+    color: var(--brand-light);
+}
+
+/* ============================================================
+   NOSSOS SERVIÇOS
+   ============================================================ */
+
+.client-home .services-section {
+    margin-top: 24px;
+}
+
+.client-home .services-header {
+    margin-bottom: 12px;
+    padding: 0 3px;
+}
+
+.client-home .services-title {
+    margin: 0 0 4px;
+
+    color: var(--text-main);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.client-home .services-subtitle {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* CARROSSEL */
+
+.client-home .services-scroll {
+    display: flex;
+    align-items: stretch;
+    gap: 11px;
+
+    width: 100%;
+    padding: 3px 2px 10px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.client-home .services-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* CARD */
+
+.client-home .service-card {
+    display: flex;
+    flex: 0 0 210px;
+    flex-direction: column;
+
+    width: 210px;
+    min-width: 210px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(var(--t-acento-rgb, 255, 193, 7), 0.15);
+    border-radius: 12px;
+
+    background: linear-gradient(145deg, var(--t-card2, #22262b), var(--t-card, #121418));
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+    scroll-snap-align: start;
+    color: var(--text-main);
+}
+
+/* FOTO */
+
+.client-home .service-image-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 120px;
+    min-height: 120px;
+
+    overflow: hidden;
+    background: var(--t-card, #111317);
+}
+
+.client-home .service-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.client-home .service-image-placeholder {
+    color: rgba(var(--t-acento-rgb, 255, 193, 7), 0.65);
+
+    background: linear-gradient(145deg, var(--t-card2, #282c34), var(--t-card, #111317));
+
+    font-size: 36px;
+}
+
+/* INFORMAÇÕES */
+
+.client-home .service-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    padding: 11px;
+}
+
+.client-home .service-name {
+    margin: 0 0 5px;
+
+    color: var(--text-main);
+
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+.client-home .service-description {
+    display: -webkit-box;
+
+    margin: 0 0 9px;
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    line-height: 1.4;
+
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+/* PREÇO E TEMPO */
+
+.client-home .service-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    margin-top: auto;
+    margin-bottom: 10px;
+}
+
+.client-home .service-price {
+    color: var(--brand-light);
+
+    font-size: 16px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.client-home .service-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    color: var(--text-secondary);
+
+    font-size: 9px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.client-home .service-duration i {
+    color: var(--brand);
+    font-size: 10px;
+}
+
+/* BOTÃO */
+
+.client-home .service-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: 100%;
+    min-height: 34px;
+    padding: 7px;
+
+    border: 1px solid var(--brand);
+    border-radius: 7px;
+
+    background: var(--brand);
+
+    color: var(--text-dark);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+}
+
+.client-home .service-btn i {
+    font-size: 11px;
+}
+
+.client-home .service-btn:hover {
+    color: var(--text-dark);
+    background: var(--brand-light);
+}
+
+/* ============================================================
+   NOSSOS ESPECIALISTAS
+   ============================================================ */
+
+.client-home .specialists-header {
+    margin-bottom: 10px;
+    padding: 0 3px;
+}
+
+.client-home .specialists-title {
+    margin: 0 0 4px;
+
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+
+    color: var(--text-main);
+}
+
+.client-home .specialists-subtitle {
+    margin: 0;
+
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.client-home .specialists-scroll {
+    display: flex;
+    gap: 11px;
+
+    padding: 27px 2px 8px;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.client-home .specialists-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.client-home .specialist-card {
+    position: relative;
+
+    display: flex;
+    flex: 0 0 125px;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 125px;
+    height: 175px;
+
+    border-radius: 12px;
+    overflow: visible;
+
+    background: var(--t-fundo, #000);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+
+    color: var(--text-main);
+}
+
+.client-home .specialist-photo {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.client-home .specialist-initial {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    font-size: 52px;
+    font-weight: 800;
+
+    color: rgba(var(--t-acento-rgb, 255, 193, 7), 0.3);
+    background: linear-gradient(160deg, var(--t-card2, #1e2125), var(--t-fundo, #000));
+}
+
+.client-home .specialty-badge {
+    position: absolute;
+    top: -15px;
+    right: 7px;
+    z-index: 10;
+
+    max-width: 110px;
+    padding: 5px 7px;
+
+    border-radius: 7px;
+    background: var(--brand);
+
+    font-size: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+
+    color: var(--text-dark);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.client-home .specialist-name {
+    position: relative;
+    z-index: 2;
+
+    padding: 8px;
+
+    border-radius: 12px 12px 0 0;
+    background: rgba(0, 0, 0, 0.55);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.client-home .specialist-btn {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 29px;
+    margin: 7px;
+
+    border-radius: 8px;
+    background: var(--brand);
+
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+
+    color: var(--text-dark);
+}
+
+/* ============================================================
+   AÇÕES RÁPIDAS (SAIR)
+   ============================================================ */
+
+.client-home .actions-row {
+    display: flex;
+    width: 100%;
+
+    padding: 10px 0;
+    border-radius: 13px;
+
+    background: var(--bg-actions);
+    box-shadow: 0 4px 3px rgba(0, 0, 0, 0.3);
+
+    margin-bottom: 35px;
+}
+
+.client-home .action-item {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 0 2px;
+}
+
+.client-home .action-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    margin-bottom: 4px;
+
+    border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), 0.08);
+    border-radius: 10px;
+
+    background: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.02);
+
+    font-size: 19px;
+    color: var(--t-texto-suave, #a19f99);
+
+    transition: all .2s;
+}
+
+.client-home .action-item:hover .action-card,
+.client-home .action-item:active .action-card,
+.client-home .action-item:focus-visible .action-card {
+    border-color: var(--tint);
+    background: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1);
+    box-shadow: 0 0 12px var(--tint);
+    color: var(--tint);
+    text-shadow: 0 0 8px var(--tint);
+}
+
+.client-home .action-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   BRILHO QUE DESCE PELA PÁGINA
+   A cada 20s um contorno amarelo suave acende em cada bloco,
+   de cima para baixo (~0,9s de diferença entre eles).
+   ============================================================ */
+
+@keyframes glowSweep {
+    0%,
+    10%,
+    100% {
+        outline-color: transparent;
+        filter: drop-shadow(0 0 0 rgba(var(--t-acento-rgb, 255, 193, 7), 0));
+    }
+
+    4% {
+        outline-color: rgba(var(--t-acento-rgb, 255, 193, 7), 0.7);
+        filter: drop-shadow(0 0 7px rgba(var(--t-acento-rgb, 255, 193, 7), 0.4));
+    }
+}
+
+.client-home .salon-header,
+.client-home .salon-main-image,
+.client-home .cta-agendar,
+.client-home .status-card,
+.client-home .service-card,
+.client-home .specialist-card,
+.client-home .actions-row {
+    outline: 1px solid transparent;
+    outline-offset: 0;
+
+    animation: glowSweep 20s ease-in-out infinite;
+}
+
+.client-home .salon-header     { animation-delay: 3s; }
+.client-home .salon-main-image { animation-delay: 3.9s; }
+.client-home .cta-agendar      { animation-delay: 4.8s; }
+.client-home .status-card      { animation-delay: 5.7s; }
+.client-home .service-card     { animation-delay: 6.6s; }
+.client-home .specialist-card  { animation-delay: 7.5s; }
+.client-home .actions-row      { animation-delay: 8.4s; }
+
+/* ============================================================
+   BOTÕES FLUTUANTES (WhatsApp, Mapa, Trocar salão)
+   ============================================================ */
+
+.client-home .fab-stack {
+    position: fixed;
+    right: 14px;
+    bottom: 50px;
+    z-index: 900;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    pointer-events: none;
+}
+
+.client-home .fab {
+    pointer-events: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    color: var(--t-texto, #fff);
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(var(--t-overlay-rgb, 255, 255, 255), 0.08);
+
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.client-home .fab:hover {
+    transform: translateY(-3px) scale(1.06);
+}
+
+.client-home .fab:active {
+    transform: scale(0.92);
+}
+
+/* WHATSAPP — maior, é o principal */
+
+.client-home .fab-whatsapp {
+    width: 54px;
+    height: 54px;
+    font-size: 28px;
+
+    background: var(--green);
+    box-shadow:
+        0 4px 14px rgba(37, 211, 102, 0.4),
+        0 0 0 1px rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1);
+}
+
+/* MAPA — médio */
+
+.client-home .fab-mapa {
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+
+    color: var(--text-dark);
+    background: var(--brand);
+    box-shadow:
+        0 4px 14px rgba(var(--t-acento-rgb, 255, 193, 7), 0.35),
+        0 0 0 1px rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1);
+}
+
+/* FAVORITO — pequeno, botão dentro de form */
+
+.client-home .fab-form { margin: 0; pointer-events: auto; }
+
+.client-home .fab-favorito {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+    cursor: pointer;
+
+    color: var(--t-acento-texto, #ffc107);
+    background: var(--t-card2, #1e2125);
+    border: 1px solid rgba(var(--t-acento-rgb, 255, 193, 7), 0.45);
+}
+
+.client-home .fab-favorito-ativo {
+    color: var(--t-sobre-acento, #111);
+    background: var(--t-acento, #ffc107);
+}
+
+/* TROCAR SALÃO — pequeno e discreto */
+
+.client-home .fab-trocar {
+    width: 34px;
+    height: 34px;
+    font-size: 13px;
+
+    color: #5da9e3;
+    background: var(--t-card2, #1e2125);
+    border: 1px solid rgba(93, 169, 227, 0.45);
+}
+
+/* ============================================================
+   ANIMAÇÕES DOS BOTÕES FLUTUANTES
+   ============================================================ */
+
+/* ENTRADA — sobem um por vez */
+
+@keyframes fabEntrada {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.6);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* CHACOALHADA — trocar salão (rápida, a cada 7s) */
+
+@keyframes fabShake {
+    0%,
+    70%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    74% {
+        transform: rotate(-16deg);
+    }
+
+    78% {
+        transform: rotate(14deg);
+    }
+
+    82% {
+        transform: rotate(-11deg);
+    }
+
+    86% {
+        transform: rotate(8deg);
+    }
+
+    90% {
+        transform: rotate(-4deg);
+    }
+
+    94% {
+        transform: rotate(0deg);
+    }
+}
+
+/* PULSO — anel que se expande (WhatsApp) */
+
+@keyframes fabPulsoWhatsapp {
+    0% {
+        box-shadow:
+            0 4px 14px rgba(37, 211, 102, 0.4),
+            0 0 0 1px rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1),
+            0 0 0 0 rgba(37, 211, 102, 0.55);
+    }
+
+    70%,
+    100% {
+        box-shadow:
+            0 4px 14px rgba(37, 211, 102, 0.4),
+            0 0 0 1px rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1),
+            0 0 0 16px rgba(37, 211, 102, 0);
+    }
+}
+
+/* PULSO — anel que se expande (Mapa) */
+
+@keyframes fabPulsoMapa {
+    0% {
+        box-shadow:
+            0 4px 14px rgba(var(--t-acento-rgb, 255, 193, 7), 0.35),
+            0 0 0 1px rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1),
+            0 0 0 0 rgba(var(--t-acento-rgb, 255, 193, 7), 0.5);
+    }
+
+    70%,
+    100% {
+        box-shadow:
+            0 4px 14px rgba(var(--t-acento-rgb, 255, 193, 7), 0.35),
+            0 0 0 1px rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1),
+            0 0 0 14px rgba(var(--t-acento-rgb, 255, 193, 7), 0);
+    }
+}
+
+.client-home .fab-trocar {
+    animation:
+        fabEntrada .5s ease-out .2s backwards,
+        fabShake 7s ease-in-out 3s infinite;
+}
+
+.client-home .fab-mapa {
+    animation:
+        fabEntrada .5s ease-out .35s backwards,
+        fabPulsoMapa 2.6s ease-out 1.6s infinite;
+}
+
+.client-home .fab-whatsapp {
+    animation:
+        fabEntrada .5s ease-out .5s backwards,
+        fabPulsoWhatsapp 2.2s ease-out 1.2s infinite;
+}
+
+/* ============================================================
+   AJUSTES PARA TELAS MAIORES
+   ============================================================ */
+
+@media (min-width: 481px) {
+    .client-home {
+        padding-top: 20px;
+    }
+
+    .client-home .home-section {
+        margin-top: 25px;
+        padding: 0 20px;
+    }
+
+    .client-home .salon-header {
+        min-height: 105px;
+        padding: 17px;
+    }
+
+    .client-home .salon-logo {
+        width: 72px;
+        height: 72px;
+    }
+
+    .client-home .salon-name {
+        font-size: 19px;
+    }
+
+    .client-home .salon-main-image img {
+        max-height: 520px;
+    }
+
+    .client-home .salon-gallery-item {
+        flex-basis: 230px;
+        width: 230px;
+    }
+
+    .client-home .salon-gallery-item img {
+        height: 170px;
+    }
+
+    .client-home .services-title,
+    .client-home .specialists-title {
+        font-size: 21px;
+    }
+
+    .client-home .service-card {
+        flex-basis: 235px;
+        width: 235px;
+        min-width: 235px;
+    }
+
+    .client-home .service-image-wrap {
+        height: 145px;
+        min-height: 145px;
+    }
+
+    .client-home .service-info {
+        padding: 14px;
+    }
+
+    .client-home .service-name {
+        font-size: 16px;
+    }
+
+    .client-home .service-price {
+        font-size: 18px;
+    }
+
+    .client-home .specialist-card {
+        flex-basis: 145px;
+        width: 145px;
+        height: 200px;
+    }
+
+    .client-home .fab-stack {
+        right: 22px;
+        bottom: 70px;
+    }
+}
+
+/* ============================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .client-home .status-card::before {
+        animation: none;
+        opacity: .3;
+    }
+
+    .client-home .salon-header,
+    .client-home .salon-main-image,
+    .client-home .cta-agendar,
+    .client-home .status-card,
+    .client-home .service-card,
+    .client-home .specialist-card,
+    .client-home .actions-row,
+    .client-home .fab {
+        animation: none !important;
+    }
+
+    .client-home *,
+    .client-home *::before,
+    .client-home *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Serviço em promoção */
+.client-home .service-price-de {
+    margin-right: 6px;
+    font-size: 0.8em;
+    font-weight: 400;
+    opacity: 0.6;
+}
+
+.client-home .service-promo-tag {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75em;
+    font-weight: 800;
+    vertical-align: middle;
+    background: var(--t-acento, #FFC107);
+    color: var(--t-sobre-acento, #1a1a1a);
+}
+
+
+/* ============================================================
+   PROVADOR DE CORTE (banner da home)
+   ============================================================ */
+
+.provador-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid rgba(var(--t-acento-rgb, 255, 193, 7), 0.45);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(var(--t-acento-rgb, 255, 193, 7), 0.14), rgba(var(--t-acento-rgb, 255, 193, 7), 0.04));
+    color: inherit;
+    text-decoration: none;
+}
+
+.provador-banner-icone {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--t-acento, #FFC107);
+    color: var(--t-sobre-acento, #111317);
+    font-size: 1.2rem;
+}
+
+.provador-banner-texto {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.provador-banner-texto small {
+    opacity: .75;
+    line-height: 1.35;
+}
+
+/* ============================================================
+   PROVADOR COM IA — botão flutuante (só vale no salão favorito)
+   ============================================================ */
+
+.client-home .fab-provador {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    cursor: pointer;
+    background: var(--t-card2, #1e2125);
+    color: var(--t-texto, #fff);
+}
+.client-home .provador-icone { position: relative; display: flex; align-items: center; justify-content: center; font-size: 21px; }
+.client-home .provador-icone b {
+    position: absolute; right: -15px; top: -11px; padding: 1px 4px; border-radius: 8px;
+    font-size: 10px; line-height: 1.2; font-weight: 800; letter-spacing: .2px;
+    background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a);
+}
+
+/* salão que NÃO é o favorito: apagado */
+.client-home .fab-provador-off { opacity: .45; filter: grayscale(.6); border: 1px dashed rgba(var(--t-overlay-rgb, 255, 255, 255), 0.35); }
+.client-home .fab-provador-off:hover { opacity: .7; }
+
+/* salão favorito: aceso, com brilho e pulso */
+.client-home .fab-provador-on {
+    background: linear-gradient(135deg, var(--t-acento-claro, #ffd54f), var(--t-acento-escuro, #ffb300));
+    color: var(--t-sobre-acento, #1a1a1a);
+    box-shadow: 0 0 0 2px rgba(var(--t-acento-rgb, 255, 213, 79), 0.55), 0 0 22px rgba(var(--t-acento-rgb, 255, 193, 7), 0.75);
+    animation: provador-pulsa 2.2s ease-in-out infinite;
+}
+.client-home .fab-provador-on .provador-icone b { background: var(--t-card, #1a1a1a); color: var(--t-acento-texto, #ffd54f); }
+.client-home .provador-brilho {
+    position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+    border: 2px solid rgba(var(--t-acento-rgb, 255, 213, 79), 0.8);
+    animation: provador-onda 2.2s ease-out infinite;
+}
+.client-home .provador-dica {
+    position: absolute; right: 62px; top: 50%; transform: translateY(-50%); white-space: nowrap;
+    padding: 6px 10px; border-radius: 10px; background: rgba(var(--t-fundo-rgb, 20, 22, 26), 0.92); color: var(--t-acento-texto, #ffd54f);
+    font-size: 12px; font-weight: 700; pointer-events: none; opacity: 0;
+    animation: provador-dica 6s ease-in-out 1.2s 1;
+}
+@keyframes provador-pulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes provador-onda { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.45); opacity: 0; } }
+@keyframes provador-dica { 0%, 100% { opacity: 0; } 12%, 80% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+    .client-home .fab-provador-on, .client-home .provador-brilho, .client-home .provador-dica { animation: none; }
+    .client-home .provador-dica { opacity: 0; }
+}
+
+/* aviso quando o salão não é o favorito */
+.pv-aviso-fundo {
+    position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: rgba(0, 0, 0, .7);
+}
+.pv-aviso-fundo[hidden] { display: none; }
+.pv-aviso-caixa {
+    width: 100%; max-width: 380px; padding: 22px; border-radius: 20px; text-align: center;
+    background: var(--t-card, #1b1d22); color: var(--t-texto, #fff); border: 1px solid rgba(var(--t-acento-rgb, 255, 193, 7), 0.35);
+    box-shadow: 0 16px 50px rgba(0, 0, 0, .6);
+}
+.pv-aviso-caixa h3 { margin: 10px 0 8px; font-size: 1.15rem; }
+.pv-aviso-caixa p { margin: 0 0 16px; color: var(--t-texto-suave, #b9bec6); line-height: 1.5; font-size: .95rem; }
+.pv-aviso-icone {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    width: 58px; height: 58px; border-radius: 50%; background: var(--t-card2, #262a31); color: var(--t-acento-texto, #ffc107); font-size: 24px;
+}
+.pv-aviso-icone b { position: absolute; right: -8px; top: -4px; padding: 1px 5px; border-radius: 8px; font-size: 11px; background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a); }
+.pv-aviso-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    padding: 13px 16px; border: 0; border-radius: 999px; background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a);
+    font: inherit; font-weight: 700; cursor: pointer; text-decoration: none;
+}
+.pv-aviso-fechar { margin-top: 10px; background: none; border: 0; color: var(--t-texto-suave, #8c929a); font: inherit; cursor: pointer; padding: 8px; }
+
+/* ============================================================
+   ROLETA DE PRÊMIOS — cartão, aviso do primeiro agendamento e botão flutuante
+   ============================================================ */
+
+.client-home .rl-home-card,
+.client-home .rl-home-primeiro,
+.client-home .rl-home-aviso {
+    display: flex; align-items: center; gap: 12px;
+    border-radius: 16px; padding: 14px 16px; text-decoration: none; color: inherit;
+}
+
+.client-home .rl-home-card { background: var(--t-card2, #1e2125); color: var(--t-texto, #fff); border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1); }
+.client-home .rl-home-card a { color: var(--t-acento-texto, #ffd54f); font-weight: 700; }
+.client-home .rl-home-texto { flex: 1; min-width: 0; }
+.client-home .rl-home-texto strong { display: block; font-size: 15px; }
+.client-home .rl-home-texto span { display: block; font-size: 12px; opacity: .8; margin-top: 2px; line-height: 1.4; }
+.client-home .rl-home-seta { opacity: .6; }
+
+.client-home .rl-home-roda {
+    width: 44px; height: 44px; flex: none; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    background: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1); color: var(--t-acento-texto, #ffd54f);
+}
+
+.client-home .rl-home-on {
+    background: linear-gradient(135deg, var(--t-card2, #2a2418), var(--t-card2, #1e2125));
+    border: 1px solid rgba(var(--t-acento-rgb, 255, 213, 79), 0.6);
+    box-shadow: 0 0 22px rgba(var(--t-acento-rgb, 255, 193, 7), 0.25);
+}
+.client-home .rl-home-on .rl-home-roda {
+    background: linear-gradient(135deg, var(--t-acento-claro, #ffd54f), var(--t-acento-escuro, #ffb300)); color: var(--t-sobre-acento, #1a1a1a);
+    animation: rl-home-gira 6s linear infinite;
+    box-shadow: 0 0 16px rgba(var(--t-acento-rgb, 255, 193, 7), 0.7);
+}
+.client-home .rl-home-barra { display: block; height: 6px; border-radius: 4px; background: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.15); margin-top: 8px; overflow: hidden; }
+.client-home .rl-home-barra b { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--t-acento, #ffc107), var(--t-acento-claro, #ffd54f)); }
+
+.client-home .rl-home-primeiro { background: linear-gradient(135deg, var(--t-acento-suave, #fff8e1), var(--t-acento-claro, #ffecb3)); color: var(--t-sobre-acento, #5d4037); border: 1px solid var(--t-acento-claro, #ffd54f); }
+.client-home .rl-home-primeiro .rl-home-icone {
+    width: 40px; height: 40px; flex: none; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a); font-size: 18px;
+}
+.client-home .rl-home-primeiro strong { display: block; font-size: 15px; }
+.client-home .rl-home-primeiro span { display: block; font-size: 12px; opacity: .85; margin-top: 2px; }
+
+.client-home .rl-home-aviso { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+.client-home .rl-home-aviso i { font-size: 22px; }
+.client-home .rl-home-aviso strong { display: block; font-size: 14px; }
+.client-home .rl-home-aviso span { display: block; font-size: 12px; margin-top: 2px; line-height: 1.4; }
+
+/* botão flutuante da roleta (só no salão favorito, com a roleta ligada) */
+.client-home .fab-roleta {
+    position: relative; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; text-decoration: none; font-size: 24px;
+    background: linear-gradient(135deg, var(--t-acento-claro, #ffd54f), var(--t-acento-escuro, #ffb300)); color: var(--t-sobre-acento, #1a1a1a);
+    box-shadow: 0 0 0 2px rgba(var(--t-acento-rgb, 255, 213, 79), 0.55), 0 0 22px rgba(var(--t-acento-rgb, 255, 193, 7), 0.75);
+    animation: provador-pulsa 2.2s ease-in-out infinite;
+}
+.client-home .fab-roleta i { animation: rl-home-gira 8s linear infinite; }
+.client-home .fab-roleta b {
+    position: absolute; right: -4px; top: -6px; min-width: 20px; padding: 1px 5px; border-radius: 10px;
+    background: #ef4444; color: #fff; font-size: 11px; line-height: 1.5; font-weight: 800; text-align: center;
+}
+.client-home .roleta-brilho {
+    position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+    border: 2px solid rgba(var(--t-acento-rgb, 255, 213, 79), 0.8); animation: provador-onda 2.2s ease-out infinite;
+}
+
+@keyframes rl-home-gira { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .client-home .rl-home-on .rl-home-roda, .client-home .fab-roleta i, .client-home .fab-roleta, .client-home .roleta-brilho { animation: none; }
+}

@@ -1,0 +1,245 @@
+/* ============================================================
+   APARÊNCIA DO SALÃO — FORMATO e ANIMAÇÃO
+   (as cores estão em tema-paleta.css e nas variáveis --t-* das folhas)
+   Só vale nas telas do cliente que têm <html data-tema="1">.
+   Formatos:  padrao | masculino | feminino | moderno
+   Animação:  estatica | suave | animada | intensa
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Lista de "cards" e "botões" do site (um lugar só para manter)
+------------------------------------------------------------ */
+html[data-tema] {
+    --tf-card: ".";
+}
+
+/* ============================================================
+   FORMATO — MASCULINO  (barbearia: reto, pesado, listrado)
+   cantos vivos · barra lateral grossa · sombra "dura" · fotos quadradas cortadas
+============================================================ */
+html[data-formato="masculino"] :is(h1, h2, h3, .section-title, .services-title, .specialists-title, .info-titulo, .pol-tit, .notes-title, .detalhes-secao h2) {
+    font-family: 'Oswald', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+}
+html[data-formato="masculino"] .detalhes-secao h2::before { display: none; }
+html[data-formato="masculino"] .detalhes-secao h2 {
+    display: inline-flex;
+    padding-bottom: 6px;
+    border-bottom: 4px solid var(--t-acento, #ffc107);
+}
+html[data-formato="masculino"] :is(
+    [class$="-card"], [class*="-card "], .ag, .pol, .info-bloco, .detalhes-item, .detalhes-prof,
+    .summary-box, .st, .rl-card, .rl-home-card, .pv-aviso-caixa, .login-card
+) {
+    border-radius: 2px;
+    border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), .14);
+    border-left: 6px solid var(--t-acento, #ffc107);
+    box-shadow: 6px 6px 0 rgba(var(--t-overlay-rgb, 0, 0, 0), .2);
+}
+html[data-formato="masculino"] :is([class*="btn"], .plano-btn, .specialist-btn) {
+    border-radius: 0;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-weight: 700;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+html[data-formato="masculino"] :is(.detalhes-prof-foto, .specialist-photo, .pro-img) {
+    border-radius: 0;
+    border: 3px solid var(--t-acento, #ffc107);
+    box-shadow: 5px 5px 0 rgba(var(--t-overlay-rgb, 0, 0, 0), .25);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+html[data-formato="masculino"] :is(.service-image-wrap, .salon-logo, .pro-img) { border-radius: 0; }
+html[data-formato="masculino"] :is(.info-rede-ico, .rede-link, .promo-tag, .salao-chip, [class*="chip"], [class*="badge"], [class*="selo"]) { border-radius: 2px; }
+html[data-formato="masculino"] main {
+    background-image: repeating-linear-gradient(135deg, transparent 0 16px, rgba(var(--t-overlay-rgb, 255, 255, 255), .035) 16px 17px);
+}
+/* barra de barbeiro no topo */
+html[data-formato="masculino"] .header-client { border-bottom: 0; position: relative; }
+html[data-formato="masculino"] .header-client::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+    background: repeating-linear-gradient(-45deg, var(--t-acento, #ffc107) 0 10px, var(--t-card, #222) 10px 20px, #e5e7eb 20px 30px, var(--t-card, #222) 30px 40px);
+    background-size: 56px 100%;
+}
+@keyframes tm-poste { to { background-position: 56px 0; } }
+html[data-formato="masculino"][data-anim="animada"] .header-client::before,
+html[data-formato="masculino"][data-anim="intensa"] .header-client::before { animation: tm-poste 1.4s linear infinite; }
+
+/* ============================================================
+   FORMATO — FEMININO  (salão: macio, curvo, delicado)
+   cantos bem redondos · degradê suave · fotos em arco · enfeites
+============================================================ */
+html[data-formato="feminino"] :is(h1, h2, h3, .section-title, .services-title, .specialists-title, .info-titulo, .pol-tit, .notes-title, .detalhes-secao h2) {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: .01em;
+}
+html[data-formato="feminino"] .detalhes-secao h2 { justify-content: center; gap: 10px; }
+html[data-formato="feminino"] .detalhes-secao h2::before,
+html[data-formato="feminino"] .detalhes-secao h2::after {
+    content: "❀"; width: auto; height: auto; background: none; border-radius: 0;
+    color: var(--t-acento, #ffc107); font-style: normal; font-size: .9em;
+}
+html[data-formato="feminino"] :is(
+    [class$="-card"], [class*="-card "], .ag, .pol, .info-bloco, .detalhes-item, .detalhes-prof,
+    .summary-box, .st, .rl-card, .rl-home-card, .pv-aviso-caixa, .login-card
+) {
+    border-radius: 30px;
+    border: 1px solid rgba(var(--t-acento-rgb, 255, 193, 7), .22);
+    background-image: linear-gradient(160deg, rgba(var(--t-acento-rgb, 255, 193, 7), .09), transparent 60%);
+    box-shadow: 0 14px 36px rgba(var(--t-acento-rgb, 255, 193, 7), .15);
+}
+html[data-formato="feminino"] :is([class*="btn"], .plano-btn, .specialist-btn) {
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+html[data-formato="feminino"] :is(.salao-btn-agendar, .specialist-btn, .plano-btn, .ag-btn:not(.ag-btn-perigo), .cta-agendar) {
+    background-image: linear-gradient(120deg, var(--t-acento-claro, #ffdb4d), var(--t-acento, #ffc107) 55%, var(--t-acento-claro, #ffdb4d));
+    color: var(--t-sobre-acento, #1a1a1a);
+}
+/* foto do profissional: arco suave, sem o anel duplo que virava "bolinha" */
+html[data-formato="feminino"] .detalhes-prof-foto {
+    width: 76px;
+    height: 92px;
+    border: 0;
+    border-radius: 999px 999px 26px 26px;
+    box-shadow: 0 0 0 4px rgba(var(--t-acento-rgb, 255, 193, 7), .22), 0 10px 22px rgba(var(--t-acento-rgb, 255, 193, 7), .25);
+}
+html[data-formato="feminino"] :is(.specialist-photo, .pro-img, .salon-logo) {
+    border-radius: 999px 999px 24px 24px;
+    box-shadow: 0 0 0 4px rgba(var(--t-acento-rgb, 255, 193, 7), .22);
+}
+html[data-formato="feminino"] .service-image-wrap { border-radius: 26px; }
+html[data-formato="feminino"] :is(.salao-chip, [class*="chip"], .promo-tag) { border-radius: 999px; }
+html[data-formato="feminino"] main {
+    background-image:
+        radial-gradient(520px 320px at 100% 0, rgba(var(--t-acento-rgb, 255, 193, 7), .10), transparent 70%),
+        radial-gradient(460px 300px at 0 70%, rgba(var(--t-acento-rgb, 255, 193, 7), .08), transparent 70%);
+}
+
+/* ============================================================
+   FORMATO — MODERNO  (vidro, gradiente, espaçamento generoso)
+============================================================ */
+html[data-formato="moderno"] body,
+html[data-formato="moderno"] :is(h1, h2, h3, button, input, select) {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+html[data-formato="moderno"] :is(
+    [class$="-card"], [class*="-card "], .ag, .pol, .info-bloco, .detalhes-item, .detalhes-prof,
+    .summary-box, .st, .rl-card, .rl-home-card, .pv-aviso-caixa, .login-card
+) {
+    border-radius: 20px;
+    background: rgba(var(--t-overlay-rgb, 255, 255, 255), .06);
+    border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), .14);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+}
+html[data-formato="moderno"] :is([class*="btn"], .plano-btn, .specialist-btn) {
+    border-radius: 14px;
+    font-weight: 700;
+}
+html[data-formato="moderno"] .detalhes-prof-foto { border-radius: 24px; border-width: 2px; width: 82px; height: 82px; }
+html[data-formato="moderno"] :is(.salao-btn-agendar, .specialist-btn, .plano-btn, .ag-btn:not(.ag-btn-perigo)) {
+    background-image: linear-gradient(135deg, var(--t-acento-claro, #ffdb4d), var(--t-acento, #ffc107));
+    box-shadow: 0 8px 22px rgba(var(--t-acento-rgb, 255, 193, 7), .35);
+    color: var(--t-sobre-acento, #1a1a1a);
+}
+html[data-formato="moderno"] :is(.section-title, .services-title, .specialists-title, .detalhes-secao h2)::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--t-acento, #ffc107), transparent);
+}
+
+/* ============================================================
+   ANIMAÇÃO — ESTÁTICA (nada se mexe; a roleta e os carregamentos continuam)
+============================================================ */
+html[data-anim="estatica"] *:not([class*="rl-"]):not([class*="roda"]):not([class*="spin"]):not([class*="load"]),
+html[data-anim="estatica"] *::before,
+html[data-anim="estatica"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+
+/* ============================================================
+   ANIMAÇÃO — ANIMADA e INTENSA (entrada, brilho, flutuar)
+============================================================ */
+@keyframes tm-pulso {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(var(--t-acento-rgb, 255, 193, 7), .45); }
+    50%      { box-shadow: 0 0 0 11px rgba(var(--t-acento-rgb, 255, 193, 7), 0); }
+}
+@keyframes tm-flutua {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -6px; }
+}
+@keyframes tm-linha {
+    0%   { background-position: 0 0; }
+    100% { background-position: 200% 0; }
+}
+
+html[data-anim="animada"] .tm-rev,
+html[data-anim="intensa"] .tm-rev {
+    opacity: 0;
+    transform: translateY(24px) scale(.985);
+    transition: opacity .65s ease, transform .65s cubic-bezier(.2, .8, .2, 1);
+    transition-delay: var(--tm-d, 0ms);
+}
+html[data-anim="animada"] .tm-rev.tm-in,
+html[data-anim="intensa"] .tm-rev.tm-in {
+    opacity: 1;
+    transform: none;
+}
+
+html[data-anim="animada"] :is([class$="-card"], [class*="-card "], .ag, .pol, .detalhes-item):hover,
+html[data-anim="intensa"] :is([class$="-card"], [class*="-card "], .ag, .pol, .detalhes-item):hover {
+    transform: translateY(-4px);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+html[data-anim="animada"] :is(.salao-btn-agendar, .specialist-btn, .plano-btn, .fab-favorito),
+html[data-anim="intensa"] :is(.salao-btn-agendar, .specialist-btn, .plano-btn, .fab-favorito) {
+    animation: tm-pulso 2.8s ease-in-out infinite;
+}
+html[data-anim="animada"] :is(.fab-s, .fab-provador),
+html[data-anim="intensa"] :is(.fab-s, .fab-provador) {
+    animation: tm-flutua 4s ease-in-out infinite;
+}
+
+/* INTENSA: linha de luz correndo no cabeçalho + camada de efeito (fogo/água/ar) */
+html[data-anim="intensa"] .header-client::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--t-acento, #ffc107), transparent);
+    background-size: 200% 100%;
+    animation: tm-linha 3s linear infinite;
+    pointer-events: none;
+}
+html[data-anim="intensa"] :is([class$="-card"], [class*="-card "]).tm-tilt {
+    transition: transform .12s ease-out;
+    will-change: transform;
+}
+.tm-camada {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Quem pede "menos movimento" no aparelho nunca recebe animação */
+@media (prefers-reduced-motion: reduce) {
+    html[data-anim] .tm-rev { opacity: 1 !important; transform: none !important; transition: none !important; }
+    html[data-anim="animada"] *, html[data-anim="intensa"] *,
+    html[data-anim="intensa"] .header-client::after { animation: none !important; }
+    .tm-camada { display: none; }
+}

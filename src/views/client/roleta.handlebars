@@ -1,0 +1,417 @@
+<main class="rl" id="rl">
+
+    <a class="rl-voltar" href="/client/home"><i class="fas fa-chevron-left"></i> Voltar</a>
+
+    <header class="rl-topo">
+        <h1>Roleta de prêmios</h1>
+        <p>{{salao.nome}}</p>
+    </header>
+
+    {{#each roleta.avisos}}
+        <div class="rl-banner rl-banner-ok" role="status">
+            <i class="fas fa-circle-check"></i>
+            <div>
+                <strong>Você está com a assinatura ganha pela roleta!</strong>
+                <span>{{this.descricao}}. Ela já está ativa por 1 mês. Depois você escolhe se quer renovar, pagando direto ao salão.</span>
+            </div>
+        </div>
+    {{/each}}
+
+    {{#unless roleta.favorito}}
+        <section class="rl-card rl-bloqueado">
+            <i class="fas fa-star"></i>
+            <h2>Favorite este salão para participar</h2>
+            <p>A roleta e os prêmios valem só no seu salão favorito.</p>
+            <form method="post" action="/salao/{{salao.slug}}/favorito">
+                <input type="hidden" name="voltar" value="home">
+                <input type="hidden" name="acao" value="definir">
+                <button type="submit" class="rl-btn rl-btn-ouro">☆ Definir como favorito</button>
+            </form>
+        </section>
+    {{else}}
+
+        <section class="rl-card rl-progresso" id="rl-progresso">
+            <div class="rl-prog-texto" id="rl-prog-texto">
+                {{#if roleta.pode_girar}}
+                    <strong>Você tem {{roleta.giros}} {{#if (eq roleta.giros 1)}}giro{{else}}giros{{/if}}!</strong>
+                    <span>Gire a roleta e concorra a um prêmio.</span>
+                {{else}}
+                    <strong>{{roleta.progresso}} de {{roleta.meta}} agendamentos concluídos</strong>
+                    <span>Faltam {{roleta.faltam}} para o seu próximo giro.</span>
+                {{/if}}
+            </div>
+            <div class="rl-barra" aria-hidden="true"><i id="rl-barra-i" style="width: {{#if roleta.pode_girar}}100{{else}}{{roleta.progresso_pct}}{{/if}}%"></i></div>
+            <small>Só contam agendamentos concluídos neste salão. Ao girar, a contagem recomeça.</small>
+        </section>
+
+        <section class="rl-palco">
+            <div class="rl-ponteiro" aria-hidden="true"></div>
+            <div class="rl-roda-caixa">
+                <svg class="rl-roda" id="rl-roda" viewBox="0 0 200 200" role="img" aria-label="Roleta de prêmios"></svg>
+                <div class="rl-miolo" aria-hidden="true"><i class="fas fa-gift"></i></div>
+            </div>
+        </section>
+
+        <button type="button" class="rl-btn rl-btn-ouro rl-girar" id="rl-girar" {{#unless roleta.pode_girar}}disabled{{/unless}}>
+            <i class="fas fa-rotate"></i> <span id="rl-girar-txt">{{#if roleta.pode_girar}}Girar a roleta{{else}}Ainda faltam agendamentos{{/if}}</span>
+        </button>
+        <p class="rl-erro" id="rl-erro" role="alert" hidden></p>
+
+        <section class="rl-card">
+            <h2>O que você pode ganhar</h2>
+            <ul class="rl-legenda" id="rl-legenda"></ul>
+        </section>
+
+        <section class="rl-card" id="rl-meus-card" {{#unless roleta.premios.length}}hidden{{/unless}}>
+            <h2>Meus prêmios</h2>
+            <ul class="rl-meus" id="rl-meus">
+                {{#each roleta.premios}}
+                    <li data-id="{{this.id}}">
+                        <div>
+                            <strong>{{this.nome}}</strong>
+                            <span>{{this.descricao}}{{#if this.validade_fmt}} · vale até {{this.validade_fmt}}{{/if}}</span>
+                        </div>
+                        {{#if this.usavel}}
+                            <a class="rl-btn rl-btn-mini" href="/client/schedule">Usar</a>
+                        {{/if}}
+                        {{#if this.pode_assinar}}
+                            <button type="button" class="rl-btn rl-btn-mini rl-assinar" data-id="{{this.id}}">Assinar</button>
+                        {{/if}}
+                        {{#if this.aguardando}}
+                            <em class="rl-espera">Aguardando o salão</em>
+                        {{/if}}
+                    </li>
+                {{/each}}
+            </ul>
+            <small>Prêmios de desconto aparecem na tela de agendar. Cada prêmio é usado uma vez{{#if roleta.validade_dias}} e vale por {{roleta.validade_dias}} dias{{/if}}.</small>
+        </section>
+
+    {{/unless}}
+
+    <section class="rl-card rl-regras">
+        <h2>Como funciona</h2>
+        <ul>
+            <li>A cada <strong>{{roleta.meta}}</strong> agendamentos concluídos você ganha 1 giro.</li>
+            <li>Os prêmios valem só neste salão, que precisa ser o seu favorito.</li>
+            <li>Se um agendamento com prêmio for cancelado, o prêmio volta para você.</li>
+        </ul>
+    </section>
+
+    {{!-- resultado do giro --}}
+    <div class="rl-modal-fundo" id="rl-modal" hidden>
+        <div class="rl-modal" role="dialog" aria-modal="true" aria-labelledby="rl-modal-titulo">
+            <div class="rl-modal-icone" id="rl-modal-icone"><i class="fas fa-gift"></i></div>
+            <h2 id="rl-modal-titulo"></h2>
+            <p id="rl-modal-texto"></p>
+            <div class="rl-modal-botoes">
+                <a class="rl-btn rl-btn-ouro" id="rl-modal-usar" href="/client/schedule" hidden>Agendar com o prêmio</a>
+                <button type="button" class="rl-btn rl-btn-ouro" id="rl-modal-assinar" hidden>Assinar agora</button>
+                <button type="button" class="rl-btn" id="rl-modal-fechar">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="application/json" id="rl-dados">{{{dadosJson}}}</script>
+</main>
+
+<script>
+(function () {
+    'use strict';
+
+    var dados = JSON.parse(document.getElementById('rl-dados').textContent);
+    var fatias = dados.fatias || [];
+    var podeGirar = dados.podeGirar === true;
+    var girando = false;
+
+    var roda = document.getElementById('rl-roda');
+    var btnGirar = document.getElementById('rl-girar');
+    var btnTxt = document.getElementById('rl-girar-txt');
+    var erro = document.getElementById('rl-erro');
+    var legenda = document.getElementById('rl-legenda');
+    var modal = document.getElementById('rl-modal');
+    var reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var CORES = ['#ffd54f', '#26323f', '#ffb300', '#3a4a5c', '#ffe082', '#1e2a36', '#ffca28', '#4a5d73'];
+    var NS = 'http://www.w3.org/2000/svg';
+
+    function el(nome, attrs, texto) {
+        var n = document.createElementNS(NS, nome);
+        Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+        if (texto != null) n.textContent = texto;
+        return n;
+    }
+
+    function ponto(cx, cy, r, graus) {
+        var rad = graus * Math.PI / 180;           // 0° = topo, sentido horário
+        return [cx + r * Math.sin(rad), cy - r * Math.cos(rad)];
+    }
+
+    function curto(t, max) {
+        t = String(t || '');
+        return t.length > max ? t.slice(0, max - 1) + '…' : t;
+    }
+
+    function esc(t) {
+        var d = document.createElement('div');
+        d.textContent = t == null ? '' : String(t);
+        return d.innerHTML;
+    }
+
+    function descreve(f) {
+        if (f.tipo === 'nenhum') return 'Sem prêmio desta vez';
+        if (f.tipo === 'gratis') return 'Serviço grátis';
+        if (f.tipo === 'assinatura') return '1 mês de assinatura';
+        return (f.percentual ? String(Number(f.percentual)).replace('.', ',') + '% de desconto' : 'Desconto');
+    }
+
+    // Cabe o nome inteiro na própria fatia: do miolo (raio ~40) até a borda (raio ~90).
+    // Quebra em até 3 linhas e reduz a fonte até caber no comprimento e na altura da fatia.
+    var LARGURA = 50;   // comprimento útil do texto (unidades do SVG)
+    function quebrar(nome, maxLinhas) {
+        var palavras = String(nome || '').trim().split(/\s+/);
+        var linhas = [palavras[0] || ''];
+        for (var i = 1; i < palavras.length; i++) {
+            var atual = linhas[linhas.length - 1];
+            // junta se a linha ficar curta; senão abre outra
+            if ((atual + ' ' + palavras[i]).length <= 11 || linhas.length >= maxLinhas) {
+                linhas[linhas.length - 1] = atual + ' ' + palavras[i];
+            } else {
+                linhas.push(palavras[i]);
+            }
+        }
+        return linhas;
+    }
+    function ajustarTexto(nome, n, passo) {
+        // altura da fatia a ~ raio 65
+        var altura = 2 * 65 * Math.tan((passo * Math.PI / 180) / 2);
+        if (n === 1) altura = 90;
+        var melhor = null;
+        for (var maxL = 1; maxL <= 3; maxL++) {
+            var linhas = quebrar(nome, maxL);
+            var maior = Math.max.apply(null, linhas.map(function (l) { return l.length; }));
+            var fonte = Math.min(10.5, LARGURA / (maior * 0.6), (altura * 0.85) / (linhas.length * 1.15));
+            if (!melhor || fonte > melhor.fonte) melhor = { linhas: linhas, fonte: fonte };
+        }
+        if (melhor.fonte < 5.2) {            // fatia muito estreita: corta com reticências
+            melhor.fonte = Math.max(5.2, melhor.fonte);
+            var max = Math.floor(LARGURA / (melhor.fonte * 0.6));
+            melhor.linhas = melhor.linhas.map(function (l) { return curto(l, max); });
+        }
+        return melhor;
+    }
+
+    function desenhar() {
+        roda.innerHTML = '';
+        var n = fatias.length;
+        var passo = 360 / (n || 1);
+
+        if (n === 1) {
+            roda.appendChild(el('circle', { cx: 100, cy: 100, r: 96, fill: CORES[0] }));
+        }
+
+        fatias.forEach(function (f, i) {
+            var a0 = i * passo, a1 = (i + 1) * passo;
+            if (n > 1) {
+                var p0 = ponto(100, 100, 96, a0), p1 = ponto(100, 100, 96, a1);
+                var grande = passo > 180 ? 1 : 0;
+                roda.appendChild(el('path', {
+                    d: 'M100,100 L' + p0[0].toFixed(2) + ',' + p0[1].toFixed(2) +
+                       ' A96,96 0 ' + grande + ' 1 ' + p1[0].toFixed(2) + ',' + p1[1].toFixed(2) + ' Z',
+                    fill: CORES[i % CORES.length],
+                    stroke: '#14181d', 'stroke-width': 1
+                }));
+            }
+            var claro = (i % 2 === 0);
+            var meio = a0 + passo / 2;
+            var g = el('g', { transform: 'translate(100 100) rotate(' + (meio - 90) + ')' });
+            var ajuste = ajustarTexto(f.nome, n, passo);
+            var txt = el('text', {
+                x: 88, y: 0, 'text-anchor': 'end', 'dominant-baseline': 'central',
+                'font-size': ajuste.fonte, 'font-weight': 800,
+                fill: claro ? '#1a1a1a' : '#ffffff', 'font-family': 'Inter, sans-serif'
+            });
+            ajuste.linhas.forEach(function (linha, k) {
+                var dy = (k - (ajuste.linhas.length - 1) / 2) * ajuste.fonte * 1.15;
+                txt.appendChild(el('tspan', { x: 88, y: dy.toFixed(2) }, linha));
+            });
+            g.appendChild(txt);
+            roda.appendChild(g);
+        });
+
+        roda.appendChild(el('circle', { cx: 100, cy: 100, r: 97, fill: 'none', stroke: '#ffd54f', 'stroke-width': 3 }));
+
+        legenda.innerHTML = fatias.map(function (f, i) {
+            return '<li><i style="background:' + CORES[i % CORES.length] + '"></i><div><strong>' + esc(f.nome) +
+                '</strong><span>' + esc(descreve(f)) + '</span></div></li>';
+        }).join('');
+    }
+
+    var rotacao = 0;
+
+    function animar(indice, aoTerminar) {
+        var passo = 360 / fatias.length;
+        // para em algum ponto dentro da fatia sorteada (não exatamente no centro)
+        var folga = (Math.random() - 0.5) * passo * 0.6;
+        var centro = indice * passo + passo / 2 + folga;   // ângulo da fatia, a partir do topo
+        // gira ao menos 5 voltas e termina com essa fatia sob o ponteiro (topo)
+        var resto = (((-centro - rotacao) % 360) + 360) % 360;
+        rotacao = rotacao + 5 * 360 + resto;
+
+        if (reduzir) {
+            roda.style.transition = 'none';
+            roda.style.transform = 'rotate(' + rotacao + 'deg)';
+            aoTerminar();
+            return;
+        }
+
+        roda.style.transition = 'transform 5.2s cubic-bezier(0.12, 0.62, 0.08, 1)';
+        roda.style.transform = 'rotate(' + rotacao + 'deg)';
+
+        var feito = false;
+        function fim() { if (feito) return; feito = true; roda.removeEventListener('transitionend', fim); aoTerminar(); }
+        roda.addEventListener('transitionend', fim);
+        setTimeout(fim, 5600);
+    }
+
+    function mostrarErro(msg, ok) {
+        erro.textContent = msg;
+        erro.hidden = !msg;
+        erro.classList.toggle('rl-ok', ok === true);
+    }
+
+    function atualizarProgresso(s) {
+        if (!s) return;
+        podeGirar = s.pode_girar === true;
+        var txt = document.getElementById('rl-prog-texto');
+        if (txt) {
+            txt.innerHTML = podeGirar
+                ? '<strong>Você tem ' + s.giros + (s.giros === 1 ? ' giro' : ' giros') + '!</strong><span>Gire a roleta e concorra a um prêmio.</span>'
+                : '<strong>' + s.progresso + ' de ' + s.meta + ' agendamentos concluídos</strong><span>Faltam ' + s.faltam + ' para o seu próximo giro.</span>';
+        }
+        var barra = document.getElementById('rl-barra-i');
+        if (barra) barra.style.width = (podeGirar ? 100 : s.progresso_pct) + '%';
+        btnGirar.disabled = !podeGirar;
+        btnTxt.textContent = podeGirar ? 'Girar a roleta' : 'Ainda faltam agendamentos';
+        desenharMeus(s.premios || []);
+    }
+
+    function desenharMeus(lista) {
+        var card = document.getElementById('rl-meus-card');
+        var ul = document.getElementById('rl-meus');
+        if (!card || !ul) return;
+        card.hidden = lista.length === 0;
+        ul.innerHTML = lista.map(function (p) {
+            var acao = '';
+            if (p.usavel) acao = '<a class="rl-btn rl-btn-mini" href="/client/schedule">Usar</a>';
+            if (p.pode_assinar) acao = '<button type="button" class="rl-btn rl-btn-mini rl-assinar" data-id="' + p.id + '">Assinar</button>';
+            if (p.aguardando) acao = '<em class="rl-espera">Aguardando o salão</em>';
+            return '<li data-id="' + p.id + '"><div><strong>' + esc(p.nome) + '</strong><span>' + esc(p.descricao) +
+                (p.validade_fmt ? ' · vale até ' + esc(p.validade_fmt) : '') + '</span></div>' + acao + '</li>';
+        }).join('');
+    }
+
+    async function post(url, corpo) {
+        var r = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'roleta' },
+            body: JSON.stringify(corpo || {}),
+            credentials: 'same-origin'
+        });
+        var j = null;
+        try { j = await r.json(); } catch (_) {}
+        if (!r.ok || !j || j.success !== true) {
+            throw new Error((j && j.message) || 'Não foi possível concluir agora. Tente de novo.');
+        }
+        return j;
+    }
+
+    var ultimoPremio = null;
+
+    function abrirModal(res) {
+        var titulo = document.getElementById('rl-modal-titulo');
+        var texto = document.getElementById('rl-modal-texto');
+        var icone = document.getElementById('rl-modal-icone');
+        var usar = document.getElementById('rl-modal-usar');
+        var assinar = document.getElementById('rl-modal-assinar');
+        usar.hidden = true; assinar.hidden = true;
+        ultimoPremio = res.premio || null;
+
+        if (res.ganhou && res.premio) {
+            icone.className = 'rl-modal-icone ganhou';
+            icone.innerHTML = '<i class="fas fa-trophy"></i>';
+            titulo.textContent = 'Você ganhou!';
+            texto.textContent = res.premio.nome + ' — ' + res.premio.descricao + '.';
+            if (res.premio.tipo === 'assinatura') {
+                assinar.hidden = false;
+                texto.textContent += ' Toque em "Assinar agora" para o salão ativar o seu mês grátis.';
+            } else {
+                usar.hidden = false;
+                texto.textContent += ' O prêmio já está na sua conta e aparece na tela de agendar.';
+            }
+        } else {
+            icone.className = 'rl-modal-icone';
+            icone.innerHTML = '<i class="fas fa-face-smile"></i>';
+            titulo.textContent = 'Não foi dessa vez';
+            texto.textContent = 'Continue agendando para ganhar novos giros.';
+        }
+        modal.hidden = false;
+    }
+
+    document.getElementById('rl-modal-fechar').addEventListener('click', function () { modal.hidden = true; });
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+
+    async function pedirAssinatura(id, botao) {
+        mostrarErro('');
+        if (botao) botao.disabled = true;
+        try {
+            var j = await post('/client/roleta/assinar', { ganho_id: id });
+            modal.hidden = true;
+            // atualiza a lista como "aguardando"
+            document.querySelectorAll('#rl-meus li[data-id="' + id + '"]').forEach(function (li) {
+                var b = li.querySelector('.rl-assinar');
+                if (b) b.outerHTML = '<em class="rl-espera">Aguardando o salão</em>';
+            });
+            mostrarErro(j.message || 'Pedido enviado!', true);
+        } catch (e) {
+            if (botao) botao.disabled = false;
+            mostrarErro(e.message);
+            modal.hidden = true;
+        }
+    }
+
+    document.getElementById('rl-modal-assinar').addEventListener('click', function () {
+        if (ultimoPremio) pedirAssinatura(ultimoPremio.id, this);
+    });
+
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.rl-assinar');
+        if (b) pedirAssinatura(Number(b.dataset.id), b);
+    });
+
+    btnGirar.addEventListener('click', async function () {
+        if (girando || !podeGirar) return;
+        girando = true;
+        mostrarErro('');
+        btnGirar.disabled = true;
+        btnTxt.textContent = 'Girando...';
+
+        try {
+            var j = await post('/client/roleta/girar', {});
+            var res = j.data;
+            if (res.fatias && res.fatias.length) { fatias = res.fatias; desenhar(); }
+            animar(res.indice, function () {
+                girando = false;
+                atualizarProgresso(res.status);
+                abrirModal(res);
+            });
+        } catch (e) {
+            girando = false;
+            mostrarErro(e.message);
+            btnGirar.disabled = !podeGirar;
+            btnTxt.textContent = podeGirar ? 'Girar a roleta' : 'Ainda faltam agendamentos';
+        }
+    });
+
+    if (fatias.length) desenhar();
+})();
+</script>

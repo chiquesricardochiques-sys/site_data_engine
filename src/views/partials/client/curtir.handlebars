@@ -1,0 +1,8 @@
+<span class="cur" data-alvo="{{alvo}}" data-item="{{item}}" data-salao="{{salao_id}}" data-voto="{{meu_voto}}">
+    <button type="button" class="cur-btn cur-up{{#if (eq meu_voto 1)}} on{{/if}}" data-voto="1" aria-pressed="{{#if (eq meu_voto 1)}}true{{else}}false{{/if}}" aria-label="Gostei" title="Gostei">
+        <i class="fas fa-thumbs-up" aria-hidden="true"></i><b class="cur-n">{{curtidas}}</b>
+    </button>
+    <button type="button" class="cur-btn cur-down{{#if (eq meu_voto -1)}} on{{/if}}" data-voto="-1" aria-pressed="{{#if (eq meu_voto -1)}}true{{else}}false{{/if}}" aria-label="Não gostei" title="Não gostei">
+        <i class="fas fa-thumbs-down" aria-hidden="true"></i><b class="cur-n">{{nao_curtidas}}</b>
+    </button>
+</span>

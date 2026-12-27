@@ -1,0 +1,368 @@
+<div class="my-schedules-page">
+
+    <div class="content">
+
+        {{#if logado}}
+
+            <!-- TÍTULO -->
+
+            <div class="title-row">
+                <h1 class="title">
+                    {{titulo}}
+                </h1>
+            </div>
+
+
+            <!-- CENÁRIOS -->
+
+            <div class="cenario-container">
+
+                <a
+                    href="/client/my-schedules"
+                    class="cenario-button {{#unless ehHistorico}}cenario-button-ativo{{/unless}}"
+                >
+                    <i class="far fa-calendar-alt"></i>
+
+                    <span
+                        class="cenario-button-text {{#unless ehHistorico}}cenario-button-text-ativo{{/unless}}"
+                    >
+                        Meus Agendamentos
+                    </span>
+                </a>
+
+
+                <a
+                    href="/client/my-schedules/history"
+                    class="cenario-button {{#if ehHistorico}}cenario-button-ativo{{/if}}"
+                >
+                    <i class="fas fa-history"></i>
+
+                    <span
+                        class="cenario-button-text {{#if ehHistorico}}cenario-button-text-ativo{{/if}}"
+                    >
+                        Histórico
+                    </span>
+                </a>
+
+            </div>
+
+
+            <!-- FILTROS -->
+
+            {{#if filtros}}
+
+                <div class="filtros-tab-container">
+
+                    {{#each filtros}}
+
+                        <a
+                            href="/client/my-schedules{{#if ../ehHistorico}}/history{{/if}}{{#if this.valor}}?status={{this.valor}}{{/if}}"
+                            class="filtro-tab-button {{#if this.ativo}}filtro-tab-button-ativo{{/if}}"
+                        >
+                            <span
+                                class="filtro-tab-button-text {{#if this.ativo}}filtro-tab-button-text-ativo{{/if}}"
+                            >
+                                {{this.rotulo}}
+                            </span>
+                        </a>
+
+                    {{/each}}
+
+                </div>
+
+            {{/if}}
+
+
+            <!-- MENSAGEM DE SUCESSO -->
+
+            {{#if success}}
+
+                <div class="alert-success">
+                    {{success}}
+                </div>
+
+            {{/if}}
+
+
+            <!-- MENSAGEM DE ERRO -->
+
+            {{#if error}}
+
+                <div class="alert-error">
+                    {{error}}
+                </div>
+
+            {{/if}}
+
+
+            <!-- LISTA DE AGENDAMENTOS -->
+
+            <ul class="lista">
+
+                {{#each agendamentos}}
+
+                    <li
+                        class="ag ag-{{status}}"
+                        id="ag-{{id}}"
+                        {{#unless ../ehHistorico}}{{#if inicio_ms}}
+                        data-agora="{{../agoraMs}}"
+                        data-criado="{{criado_ms}}"
+                        data-inicio="{{inicio_ms}}"
+                        data-fim="{{fim_ms}}"
+                        {{/if}}{{/unless}}
+                    >
+
+                        <!-- ETIQUETA COM O TEMPO ANDANDO (só agendamentos atuais com horário) -->
+
+                        {{#unless ../ehHistorico}}
+                            {{#if inicio_ms}}
+                                <div class="ag-etiqueta" role="timer" aria-live="off">
+                                    <i class="fas fa-hourglass-half"></i>
+                                    <span class="ag-et-rot">Sincronizando</span>
+                                    <span class="ag-et-num" hidden>
+                                        <span class="ag-un" data-u="d" hidden><b>00</b>d</span>
+                                        <span class="ag-un" data-u="h"><b>00</b>h</span>
+                                        <span class="ag-un" data-u="m"><b>00</b>m</span>
+                                        <span class="ag-un" data-u="s"><b>00</b>s</span>
+                                    </span>
+                                </div>
+                            {{/if}}
+                        {{/unless}}
+
+                        <!-- TOPO: toque abre e fecha os detalhes -->
+
+                        <button
+                            type="button"
+                            class="ag-topo"
+                            aria-expanded="false"
+                            aria-controls="ag-det-{{id}}"
+                        >
+                            <span class="ag-dot ag-dot-{{status}}"></span>
+
+                            <span class="ag-quando">
+                                <b>{{data}}</b>
+                                <small>
+                                    {{#if usa_horarios}}
+                                        {{#if hora}}{{hora}}{{#if hora_fim}} até {{hora_fim}}{{/if}}{{/if}}
+                                    {{else}}
+                                        Compareça em qualquer horário
+                                    {{/if}}
+                                </small>
+                            </span>
+
+                            <span class="ag-chip ag-chip-{{status}}">{{status_label}}</span>
+
+                            <span class="ag-seta" aria-hidden="true"></span>
+                        </button>
+
+
+                        <!-- SEMPRE VISÍVEL: serviços, profissional e valor -->
+
+                        <p class="ag-servicos">
+                            {{#if servicos.length}}
+                                {{#each servicos}}{{this.nome}}{{#unless @last}}, {{/unless}}{{/each}}
+                            {{else}}
+                                Serviços não informados
+                            {{/if}}
+                        </p>
+
+                        <p class="ag-linha">
+                            <span>com <b>{{profissional}}</b></span>
+                            <span class="ag-valor">R$ {{preco_total_fmt}}</span>
+                        </p>
+
+                        {{#if promocoes.length}}
+                            <span class="ag-selo ag-selo-promo">
+                                <i class="fas fa-tag"></i>
+                                {{#each promocoes}}{{this.nome}} -{{this.pct_fmt}}%{{#unless @last}}, {{/unless}}{{/each}}
+                            </span>
+                        {{/if}}
+
+                        {{#if plano}}
+                            <span class="ag-selo ag-selo-plano">
+                                <i class="fas fa-crown"></i>
+                                Plano {{plano.nome}}{{#if plano.usos_label}} · {{plano.usos_label}}{{/if}}
+                            </span>
+                        {{/if}}
+
+
+                        <!-- CONTAGEM: somente agendamentos atuais com horário -->
+
+                        {{#unless ../ehHistorico}}
+                            {{#if inicio_ms}}
+                                <div class="ag-tempo">
+                                    <div
+                                        class="ag-trilho"
+                                        style="--p:0"
+                                        role="progressbar"
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                        aria-valuenow="0"
+                                        aria-label="Progresso até o horário"
+                                    >
+                                        <span class="ag-fill"></span>
+                                        <span class="ag-knob"></span>
+                                    </div>
+                                </div>
+                            {{/if}}
+                        {{/unless}}
+
+
+                        <!-- DETALHES (abrem ao tocar no topo) -->
+
+                        <div class="ag-det" id="ag-det-{{id}}">
+                            <div class="ag-int">
+
+                                <dl class="ag-grid">
+                                    {{#if salao}}
+                                        <div>
+                                            <dt>Salão</dt>
+                                            <dd>{{salao}}</dd>
+                                        </div>
+                                    {{/if}}
+
+                                    {{#if duracao_total}}
+                                        <div>
+                                            <dt>Duração</dt>
+                                            <dd>{{duracao_total}} min</dd>
+                                        </div>
+                                    {{/if}}
+                                </dl>
+
+                                {{#if observacoes}}
+                                    <p class="ag-obs"><b>Obs:</b> {{observacoes}}</p>
+                                {{/if}}
+
+                                {{#if pode_cancelar}}
+                                    {{#if politica_cancelamento}}
+                                        <div class="ag-politica">
+                                            <span>Política de cancelamento</span>
+                                            <p>{{politica_cancelamento}}</p>
+                                        </div>
+                                    {{/if}}
+                                {{/if}}
+
+                                <div class="ag-acoes">
+
+                                    {{#unless ../ehHistorico}}
+                                        {{#if pendente}}
+                                            <a href="{{url_detalhes}}" class="ag-btn">
+                                                <i class="fas fa-info-circle"></i> Ver detalhes
+                                            </a>
+                                        {{/if}}
+                                    {{/unless}}
+
+                                    {{#if pode_cancelar}}
+                                        <form
+                                            method="POST"
+                                            action="/client/my-schedules/delete"
+                                            data-politica="{{politica_cancelamento}}"
+                                            onsubmit="return confirmarCancelamento(this);"
+                                        >
+                                            <input type="hidden" name="agendamento_id" value="{{id}}">
+                                            <button type="submit" class="ag-btn ag-btn-perigo">
+                                                Cancelar agendamento
+                                            </button>
+                                        </form>
+                                    {{/if}}
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </li>
+
+                {{else}}
+
+                    <!-- LISTA VAZIA -->
+
+                    <li class="empty-message">
+
+                        <i
+                            class="{{#if ../ehHistorico}}fas fa-history{{else}}far fa-calendar-day{{/if}}"
+                        ></i>
+
+
+                        <span class="empty-titulo">
+
+                            Nenhum
+
+                            {{#if ../ehHistorico}}
+                                registro
+                            {{else}}
+                                agendamento
+                            {{/if}}
+
+                        </span>
+
+
+                        <span class="empty-texto">
+
+                            {{#if ../ehHistorico}}
+
+                                Você ainda não possui registros no histórico.
+
+                            {{else}}
+
+                                Você não possui horários agendados no momento.
+
+                            {{/if}}
+
+                        </span>
+
+                    </li>
+
+                {{/each}}
+
+            </ul>
+
+        {{else}}
+
+            <!-- USUÁRIO NÃO LOGADO -->
+
+            <div class="login-card">
+
+                <i class="far fa-user-circle"></i>
+
+                <span class="login-titulo">
+                    Faça seu login
+                </span>
+
+                <span class="login-texto">
+                    Entre na sua conta para conferir seus agendamentos.
+                </span>
+
+                <a
+                    href="/login"
+                    class="btn-login"
+                >
+                    Fazer login
+                </a>
+
+            </div>
+
+        {{/if}}
+
+    </div>
+
+</div>
+
+
+<script>
+// Confirmação de cancelamento: mostra a política do salão, se ele cadastrou.
+function confirmarCancelamento(form) {
+    var politica = (form.dataset.politica || '').trim();
+    var msg = 'Deseja realmente cancelar seu horário?';
+
+    if (politica) {
+        msg += '\n\nPolítica de cancelamento do salão:\n' + politica;
+    }
+
+    return confirm(msg);
+}
+</script>
+
+<script src="/js/meusAgendamentos.js" defer></script>
+
+{{> client/fabs-salao}}

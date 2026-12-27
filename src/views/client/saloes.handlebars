@@ -1,0 +1,552 @@
+<main class="saloes">
+
+    <!-- TÍTULO DA PÁGINA -->
+    <section class="saloes-topo">
+        <span class="saloes-etiqueta">CORTE RÁPIDO</span>
+        <h1>Encontre seu salão</h1>
+        <p>Busque pelo nome ou pela cidade e agende em poucos cliques.</p>
+    </section>
+
+    {{#if erro}}
+        <p class="saloes-erro">{{erro}}</p>
+    {{/if}}
+
+    <!-- BUSCA E FILTROS -->
+    <form class="saloes-busca" id="form-busca" autocomplete="off">
+
+        <div class="saloes-campo">
+            <label for="tipo">O que você procura</label>
+            <select id="tipo" aria-label="Tipo de estabelecimento">
+                <option value="">Todos</option>
+                <option value="salao">Salão de beleza</option>
+                <option value="barbearia">Barbearia</option>
+                <option value="cabeleireiro">Cabeleireiro</option>
+                <option value="unhas">Unhas (manicure)</option>
+            </select>
+        </div>
+
+        <div class="saloes-campo">
+            <label for="busca">Nome do salão</label>
+            <input
+                type="search"
+                id="busca"
+                placeholder="Opcional: nome do salão"
+                value="{{busca}}"
+            >
+        </div>
+
+        <div class="saloes-campo saloes-campo-uf">
+            <label for="uf">Estado</label>
+            <select id="uf" aria-label="Estado">
+                <option value="">Todos</option>
+                {{#each ufs}}<option value="{{this}}">{{this}}</option>{{/each}}
+            </select>
+        </div>
+
+        <div class="saloes-campo">
+            <label for="cidade">Cidade</label>
+            <input
+                type="text"
+                id="cidade"
+                list="lista-cidades"
+                placeholder="Digite ou escolha uma cidade"
+                maxlength="100"
+                autocomplete="off"
+            >
+            <datalist id="lista-cidades"></datalist>
+        </div>
+
+        <button type="submit" id="btn-buscar" class="salao-btn salao-btn-agendar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Buscar
+        </button>
+
+        <button type="button" id="btn-perto" class="saloes-btn-perto">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            Perto de mim
+        </button>
+
+    </form>
+
+    <!-- RESULTADOS -->
+    <section class="saloes-resultados">
+
+        <div class="saloes-resultados-topo">
+            <h2>Salões disponíveis</h2>
+            <p id="status" class="saloes-status" aria-live="polite"></p>
+        </div>
+
+        <ul id="lista" class="saloes-lista"></ul>
+
+        <p class="saloes-atribuicao">Salões marcados com "Via Google Maps": dados e fotos do Google Maps.</p>
+
+        <button type="button" id="mais" class="saloes-mais" hidden>
+            Ver mais salões
+            <i class="fa-solid fa-arrow-down"></i>
+        </button>
+
+    </section>
+
+    <script id="dados-iniciais" type="application/json">{{{dadosIniciais}}}</script>
+    <script id="cidades-cadastradas" type="application/json">{{{cidadesJson}}}</script>
+
+</main>
+
+<script>
+(function () {
+    var lista = document.getElementById('lista');
+    var status = document.getElementById('status');
+    var btnMais = document.getElementById('mais');
+    var busca = document.getElementById('busca');
+    var cidade = document.getElementById('cidade');
+    var uf = document.getElementById('uf');
+    var listaCidades = document.getElementById('lista-cidades');
+    var tipo = document.getElementById('tipo');
+    var btnPerto = document.getElementById('btn-perto');
+
+    var estado = {
+        lat: null,
+        lng: null,
+        offset: 0,
+        tem_mais: false,
+        req: 0
+    };
+
+    var timer = null;
+
+    // ========================================================
+    // AJUDANTES
+    // ========================================================
+
+    // Cria um elemento. O texto entra por textContent (sem risco de XSS).
+    function el(tag, classe, texto, icone) {
+        var e = document.createElement(tag);
+
+        if (classe) e.className = classe;
+
+        if (icone) {
+            var i = document.createElement('i');
+            i.className = icone;
+            e.appendChild(i);
+            e.appendChild(document.createTextNode(' '));
+        }
+
+        if (texto) e.appendChild(document.createTextNode(texto));
+
+        return e;
+    }
+
+    // ========================================================
+    // CRIAR CARD DO SALÃO
+    // ========================================================
+
+    function criarCard(s) {
+        var li = document.createElement('li');
+        var card = el('article', 'salao-card');
+
+        // aparência do salão: cor e formato já no card (animação não vale na busca)
+        if (s.tema && s.origem === 'parceiro') {
+            card.setAttribute('data-paleta', s.tema.paleta);
+            card.setAttribute('data-formato', s.tema.formato);
+            card.setAttribute('data-efeito', s.tema.efeito);
+            card.setAttribute('data-card', s.tema.card);
+            card.setAttribute('data-anim', s.tema.animacao);
+        }
+
+        // CAPA
+        var capa = el('div', 'salao-capa');
+
+        if (s.img_salao) {
+            var imgCapa = el('img', 'salao-capa-img');
+
+            imgCapa.src = s.img_salao;
+            imgCapa.alt = 'Capa de ' + s.nome;
+            imgCapa.loading = 'lazy';
+            imgCapa.onerror = function () { this.style.display = 'none'; };
+
+            capa.appendChild(imgCapa);
+        }
+
+        // LOGO
+        var logo = el('div', 'salao-logo');
+
+        if (s.logo_url) {
+            var imgLogo = document.createElement('img');
+
+            imgLogo.src = s.logo_url;
+            imgLogo.alt = 'Logo de ' + s.nome;
+            imgLogo.loading = 'lazy';
+            imgLogo.onerror = function () { logo.textContent = s.inicial || '?'; };
+
+            logo.appendChild(imgLogo);
+        } else {
+            logo.textContent = s.inicial || '?';
+        }
+
+        capa.appendChild(logo);
+
+        var google = s.origem === 'google';
+
+        if (google) {
+            card.className += ' salao-card-google';
+            capa.appendChild(el('span', 'selo-google', 'Via Google Maps', 'fa-brands fa-google'));
+
+            if (s.foto_credito) {
+                capa.appendChild(el('span', 'foto-credito', 'Foto: ' + s.foto_credito));
+            }
+        }
+
+        // INFORMAÇÕES
+        var info = el('div', 'salao-info');
+
+        // Faixa bem visível: como esse salão agenda
+        if (google) {
+            info.appendChild(el('div', 'salao-origem salao-origem-google',
+                'Não cadastrado · agenda pelo WhatsApp', 'fa-brands fa-whatsapp'));
+        } else {
+            info.appendChild(el('div', 'salao-origem salao-origem-parceiro',
+                'Cadastrado · agenda pela plataforma', 'fa-solid fa-circle-check'));
+        }
+
+        // nome + nota
+        var topo = el('div', 'salao-topo');
+        topo.appendChild(el('strong', 'salao-nome', s.nome || 'Salão'));
+
+        if (s.nota_fmt) {
+            topo.appendChild(el(
+                'span', 'salao-nota',
+                s.nota_fmt + ' (' + s.total_avaliacoes + ')',
+                'fa-solid fa-star'
+            ));
+        } else {
+            topo.appendChild(el('span', 'salao-nota salao-nota-nova', 'Novo'));
+        }
+
+        info.appendChild(topo);
+
+        // endereço
+        var local = s.endereco
+            ? (s.endereco + (s.local ? ' · ' + s.local : ''))
+            : (s.local || '');
+
+        if (local) info.appendChild(el('span', 'salao-endereco', local));
+
+        // TAGS
+        var tags = el('div', 'salao-tags');
+
+        if (s.aberto === true) {
+            tags.appendChild(el('em', 'salao-status aberto', 'Aberto agora'));
+        } else if (s.aberto === false) {
+            tags.appendChild(el('em', 'salao-status fechado', 'Fechado'));
+        }
+
+        if (s.distancia_fmt) {
+            tags.appendChild(el('em', 'salao-distancia', s.distancia_fmt, 'fa-solid fa-location-dot'));
+        }
+
+        if (s.preco_fmt) {
+            tags.appendChild(el('em', 'salao-preco', 'A partir de ' + s.preco_fmt));
+        }
+
+        if (s.total_profissionais > 0) {
+            tags.appendChild(el(
+                'em', 'salao-equipe',
+                s.total_profissionais + (s.total_profissionais === 1 ? ' profissional' : ' profissionais'),
+                'fa-solid fa-user-group'
+            ));
+        }
+
+        if (s.tem_agendamento) {
+            tags.appendChild(el('em', 'tem-horario', 'Você tem horário marcado', 'fa-solid fa-calendar-check'));
+        }
+
+        if (tags.children.length) info.appendChild(tags);
+
+        // ESPECIALIDADES
+        if (s.especialidades && s.especialidades.length) {
+            var esp = el('div', 'salao-especialidades');
+
+            s.especialidades.forEach(function (nome) {
+                esp.appendChild(el('span', 'salao-chip', nome));
+            });
+
+            info.appendChild(esp);
+        }
+
+        // AÇÕES
+        var acoes = el('div', 'salao-acoes');
+
+        var detalhes = el('a', 'salao-btn salao-btn-detalhes', 'Ver detalhes');
+        var agendar = el('a', 'salao-btn salao-btn-agendar', google ? 'Agendar pelo WhatsApp' : 'Agendar', null);
+
+        if (google) {
+            // salão do Google Maps: outra página, sem login
+            detalhes.href = '/google/' + encodeURIComponent(s.place_id);
+            agendar.href = '/google/' + encodeURIComponent(s.place_id) + '#agendar';
+        } else {
+            detalhes.href = '/salao/' + encodeURIComponent(s.slug);
+            agendar.href = '/s/' + encodeURIComponent(s.slug);
+        }
+        agendar.appendChild(document.createTextNode(' '));
+        agendar.appendChild(el('i', 'fa-solid fa-arrow-right'));
+
+        acoes.appendChild(detalhes);
+        acoes.appendChild(agendar);
+        info.appendChild(acoes);
+
+        // MONTAR CARD
+        card.appendChild(capa);
+        card.appendChild(info);
+        li.appendChild(card);
+
+        return li;
+    }
+
+    // ========================================================
+    // RENDERIZAR RESULTADOS
+    // ========================================================
+
+    function render(dados, anexar) {
+        if (!anexar) {
+            lista.innerHTML = '';
+        }
+
+        var ultimo = anexar && lista.lastElementChild
+            ? lista.lastElementChild.dataset.origem || ''
+            : '';
+
+        (dados.saloes || []).forEach(function (s) {
+            var origem = s.origem === 'google' ? 'google' : 'parceiro';
+
+            if (origem !== ultimo) {
+                var titulo = document.createElement('li');
+
+                titulo.className = 'saloes-grupo saloes-grupo-' + origem;
+                titulo.setAttribute('role', 'presentation');
+                titulo.textContent = origem === 'parceiro'
+                    ? 'Cadastrados na plataforma (agendamento online)'
+                    : 'Também no Google Maps (agendamento pelo WhatsApp)';
+
+                lista.appendChild(titulo);
+                ultimo = origem;
+            }
+
+            var item = criarCard(s);
+            item.dataset.origem = origem;
+            lista.appendChild(item);
+        });
+
+        estado.tem_mais = Boolean(dados.tem_mais);
+
+        btnMais.hidden = !estado.tem_mais;
+
+        if (!lista.querySelector('article')) {
+            status.textContent =
+                'Nenhum salão encontrado. Tente outro nome ou cidade.';
+        } else {
+            status.textContent = dados.aviso || '';
+        }
+    }
+
+    // ========================================================
+    // CARREGAR SALÕES
+    // ========================================================
+
+    function carregar(anexar) {
+        var id = ++estado.req;
+        var offset = anexar ? estado.offset + 20 : 0;
+
+        var params = new URLSearchParams();
+
+        if (busca.value.trim()) {
+            params.set('q', busca.value.trim());
+        }
+
+        if (tipo.value) {
+            params.set('tipo', tipo.value);
+        }
+
+        var nomeCidade = cidade.value.trim();
+        var ufEscolhida = uf.value || ufDaCidadeCadastrada(nomeCidade);
+
+        if (nomeCidade) {
+            params.set('cidade', nomeCidade);
+        }
+
+        if (ufEscolhida) {
+            params.set('estado', ufEscolhida);
+        }
+
+        if (estado.lat !== null) {
+            params.set('lat', estado.lat);
+            params.set('lng', estado.lng);
+        }
+
+        if (offset) {
+            params.set('offset', offset);
+        }
+
+        status.textContent = 'Buscando salões...';
+
+        btnMais.disabled = true;
+
+        fetch('/saloes/ajax?' + params.toString(), {
+            headers: {
+                Accept: 'application/json'
+            }
+        })
+        .then(function (r) {
+            if (!r.ok) throw new Error();
+
+            return r.json();
+        })
+        .then(function (dados) {
+            if (id !== estado.req) return;
+
+            estado.offset = offset;
+
+            render(dados, anexar);
+        })
+        .catch(function () {
+            if (id === estado.req) {
+                status.textContent =
+                    'Não foi possível buscar agora. Tente de novo.';
+            }
+        })
+        .finally(function () {
+            if (id === estado.req) {
+                btnMais.disabled = false;
+            }
+        });
+    }
+
+    // ========================================================
+    // ESTADO E CIDADE
+    // ========================================================
+
+    var cadastradas = [];
+
+    try {
+        cadastradas = JSON.parse(document.getElementById('cidades-cadastradas').textContent) || [];
+    } catch (e) { cadastradas = []; }
+
+    function semAcento(t) {
+        return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function ufDaCidadeCadastrada(nome) {
+        var n = semAcento(nome);
+        var achada = cadastradas.filter(function (c) { return semAcento(c.cidade) === n; })[0];
+        return achada ? achada.estado : '';
+    }
+
+    function preencherCidades(nomes) {
+        listaCidades.innerHTML = '';
+
+        nomes.forEach(function (nome) {
+            var o = document.createElement('option');
+            o.value = nome;
+            listaCidades.appendChild(o);
+        });
+    }
+
+    function cadastradasDoEstado() {
+        return cadastradas
+            .filter(function (c) { return !uf.value || c.estado === uf.value; })
+            .map(function (c) { return c.cidade; });
+    }
+
+    preencherCidades(cadastradasDoEstado());
+
+    // Trocar o estado só carrega a lista de cidades daquele estado (não busca salões).
+    uf.addEventListener('change', function () {
+        cidade.value = '';
+        preencherCidades(cadastradasDoEstado());
+
+        if (!uf.value) return;
+
+        fetch('/cidades/ibge?uf=' + encodeURIComponent(uf.value), { headers: { Accept: 'application/json' } })
+            .then(function (r) { return r.ok ? r.json() : { cidades: [] }; })
+            .then(function (d) {
+                var ja = {};
+                var todas = cadastradasDoEstado().concat(d.cidades || []).filter(function (n) {
+                    if (ja[n]) return false;
+                    ja[n] = true;
+                    return true;
+                });
+
+                preencherCidades(todas);
+            })
+            .catch(function () {});
+    });
+
+    // ========================================================
+    // EVENTOS
+    // ========================================================
+
+    // A busca só acontece ao apertar "Buscar" (ou Enter), nunca ao digitar/selecionar.
+
+    btnMais.addEventListener('click', function () {
+        if (!btnMais.disabled && estado.tem_mais) {
+            carregar(true);
+        }
+    });
+
+    document.getElementById('form-busca')
+        .addEventListener('submit', function (e) {
+            e.preventDefault();
+            carregar(false);
+        });
+
+    // ========================================================
+    // PERTO DE MIM
+    // ========================================================
+
+    btnPerto.addEventListener('click', function () {
+        if (!navigator.geolocation) {
+            status.textContent =
+                'Seu navegador não suporta localização.';
+            return;
+        }
+
+        status.textContent = 'Pegando sua localização...';
+
+        navigator.geolocation.getCurrentPosition(
+            function (pos) {
+                estado.lat = pos.coords.latitude;
+                estado.lng = pos.coords.longitude;
+
+                btnPerto.classList.add('ativo');
+
+                carregar(false);
+            },
+            function () {
+                status.textContent =
+                    'Não consegui pegar sua localização. Busque pelo nome ou cidade.';
+            },
+            {
+                enableHighAccuracy: false,
+                timeout: 8000,
+                maximumAge: 300000
+            }
+        );
+    });
+
+    // ========================================================
+    // INICIALIZAÇÃO
+    // ========================================================
+
+    try {
+        var dadosIniciais = JSON.parse(
+            document.getElementById('dados-iniciais').textContent
+        );
+
+        render(dadosIniciais, false);
+    } catch (e) {
+        status.textContent = 'Não foi possível carregar os salões.';
+    }
+
+})();
+
+
+</script>

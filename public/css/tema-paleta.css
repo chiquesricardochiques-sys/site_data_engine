@@ -1,0 +1,240 @@
+/* ============================================================
+   PALETAS DO SALÃO (8): padrao | branco_azul | preto_dourado | rosa_branco | branco_roxo | preto_rosa | preto_branco | verde_branco
+   As folhas do site usam var(--t-*, cor-original). "padrao" não define nada,
+   então continua exatamente como era.
+   As variáveis valem no <html> (telas do cliente) e em cada card da busca.
+   ============================================================ */
+
+/* --- Branco e azul (claro) --- */
+[data-paleta="branco_azul"] {
+    --t-fundo: #f1f5fb;      --t-fundo-rgb: 241, 245, 251;
+    --t-card: #ffffff;
+    --t-card2: #e9f0fa;
+    --t-card3: #dce7f5;
+    --t-borda: #cfdbeb;
+    --t-texto: #0f172a;
+    --t-texto-suave: #475569;
+    --t-overlay-rgb: 15, 23, 42;
+    --t-acento: #1d4ed8;     --t-acento-rgb: 29, 78, 216;
+    --t-acento-claro: #2563eb;
+    --t-acento-texto: #1d4ed8;
+    --t-acento-escuro: #1e40af;
+    --t-acento-suave: #dbeafe;
+    --t-sobre-acento: #ffffff;
+}
+
+/* --- Preto e dourado (escuro) --- */
+[data-paleta="preto_dourado"] {
+    --t-fundo: #0a0a09;      --t-fundo-rgb: 10, 10, 9;
+    --t-card: #141310;
+    --t-card2: #1c1a15;
+    --t-card3: #2a2620;
+    --t-borda: #3d3626;
+    --t-texto: #f6efdc;
+    --t-texto-suave: #a89f8a;
+    --t-overlay-rgb: 255, 244, 214;
+    --t-acento: #d4af37;     --t-acento-rgb: 212, 175, 55;
+    --t-acento-claro: #f1d572;
+    --t-acento-texto: #e8c75a;
+    --t-acento-escuro: #a8841f;
+    --t-acento-suave: #f6ecc8;
+    --t-sobre-acento: #14110a;
+}
+
+/* --- Rosa e branco (3 tons: branco, rosa claro, rosa) --- */
+[data-paleta="rosa_branco"] {
+    --t-fundo: #ffffff;      --t-fundo-rgb: 255, 255, 255;
+    --t-card: #fff0f6;
+    --t-card2: #fbdbe9;
+    --t-card3: #f5bdd5;
+    --t-borda: #efb3cd;
+    --t-texto: #3b1226;
+    --t-texto-suave: #86506a;
+    --t-overlay-rgb: 59, 18, 38;
+    --t-acento: #d81b78;     --t-acento-rgb: 216, 27, 120;
+    --t-acento-claro: #ec4899;
+    --t-acento-texto: #be185d;
+    --t-acento-escuro: #9d174d;
+    --t-acento-suave: #fce7f3;
+    --t-sobre-acento: #ffffff;
+}
+
+/* --- Branco e roxo (3 tons) --- */
+[data-paleta="branco_roxo"] {
+    --t-fundo: #ffffff;      --t-fundo-rgb: 255, 255, 255;
+    --t-card: #f4eeff;
+    --t-card2: #e6dafe;
+    --t-card3: #d3bdfb;
+    --t-borda: #c9b1f5;
+    --t-texto: #21103d;
+    --t-texto-suave: #675588;
+    --t-overlay-rgb: 33, 16, 61;
+    --t-acento: #7c3aed;     --t-acento-rgb: 124, 58, 237;
+    --t-acento-claro: #8b5cf6;
+    --t-acento-texto: #6d28d9;
+    --t-acento-escuro: #5b21b6;
+    --t-acento-suave: #ede9fe;
+    --t-sobre-acento: #ffffff;
+}
+
+/* --- Verde e branco (3 tons) --- */
+[data-paleta="verde_branco"] {
+    --t-fundo: #ffffff;      --t-fundo-rgb: 255, 255, 255;
+    --t-card: #eefaf3;
+    --t-card2: #d5f2e1;
+    --t-card3: #b6e8cb;
+    --t-borda: #a3d9bc;
+    --t-texto: #0b2e1c;
+    --t-texto-suave: #48705d;
+    --t-overlay-rgb: 11, 46, 28;
+    --t-acento: #15803d;     --t-acento-rgb: 21, 128, 61;
+    --t-acento-claro: #22a050;
+    --t-acento-texto: #166534;
+    --t-acento-escuro: #14532d;
+    --t-acento-suave: #dcfce7;
+    --t-sobre-acento: #ffffff;
+}
+
+/* --- Preto e rosa (escuro) --- */
+[data-paleta="preto_rosa"] {
+    --t-fundo: #0b0709;      --t-fundo-rgb: 11, 7, 9;
+    --t-card: #170e13;
+    --t-card2: #231419;
+    --t-card3: #34202a;
+    --t-borda: #54293c;
+    --t-texto: #fbeaf2;
+    --t-texto-suave: #bd98aa;
+    --t-overlay-rgb: 255, 230, 240;
+    --t-acento: #ff3d94;     --t-acento-rgb: 255, 61, 148;
+    --t-acento-claro: #ff7ab8;
+    --t-acento-texto: #ff6aaa;
+    --t-acento-escuro: #c81d6f;
+    --t-acento-suave: #ffd6e8;
+    --t-sobre-acento: #1a0610;
+}
+
+/* --- Preto e branco (escuro, sem cor) --- */
+[data-paleta="preto_branco"] {
+    --t-fundo: #000000;      --t-fundo-rgb: 0, 0, 0;
+    --t-card: #0f0f0f;
+    --t-card2: #1a1a1a;
+    --t-card3: #2a2a2a;
+    --t-borda: #3d3d3d;
+    --t-texto: #ffffff;
+    --t-texto-suave: #a8a8a8;
+    --t-overlay-rgb: 255, 255, 255;
+    --t-acento: #ffffff;     --t-acento-rgb: 255, 255, 255;
+    --t-acento-claro: #ffffff;
+    --t-acento-texto: #ffffff;
+    --t-acento-escuro: #d4d4d4;
+    --t-acento-suave: #e5e5e5;
+    --t-sobre-acento: #000000;
+}
+
+html[data-paleta="branco_azul"], html[data-paleta="rosa_branco"], html[data-paleta="branco_roxo"], html[data-paleta="verde_branco"] { color-scheme: light; }
+html[data-paleta="preto_dourado"], html[data-paleta="preto_rosa"], html[data-paleta="preto_branco"] { color-scheme: dark; }
+
+/* --- Card do salão na busca: pega a cor do próprio salão --- */
+.salao-card[data-paleta]:not([data-paleta="padrao"]) {
+    /* mesmas variáveis do container .saloes, mas resolvidas com a paleta DESTE salão */
+    --bg-screen: var(--t-card);
+    --card: var(--t-card2);
+    --card-date: var(--t-card);
+    --border: var(--t-borda);
+    --primary: var(--t-acento);
+    --on-primary: var(--t-sobre-acento);
+    --text: var(--t-texto);
+    --muted: var(--t-texto-suave);
+    --muted-soft: var(--t-texto-suave);
+    --pill: var(--t-card2);
+    --gold-focus: var(--t-acento-escuro);
+    --sl-destaque: var(--t-acento);
+    --sl-borda: var(--t-borda);
+    --sl-suave: rgba(var(--t-acento-rgb), .12);
+    color: var(--t-texto);
+}
+.salao-card[data-paleta="branco_azul"], .salao-card[data-paleta="rosa_branco"], .salao-card[data-paleta="branco_roxo"], .salao-card[data-paleta="verde_branco"] { color-scheme: light; }
+.salao-card[data-paleta="preto_dourado"], .salao-card[data-paleta="preto_rosa"], .salao-card[data-paleta="preto_branco"] { color-scheme: dark; }
+
+/* --- Formato no card da busca --- */
+.salao-card[data-formato="masculino"] { border-radius: 4px; border-left: 4px solid var(--t-acento); box-shadow: 5px 5px 0 rgba(var(--t-overlay-rgb, 0,0,0), .2); }
+.salao-card[data-formato="masculino"] .salao-nome { font-family: 'Oswald', 'Bebas Neue', Impact, sans-serif; text-transform: uppercase; letter-spacing: .05em; }
+.salao-card[data-formato="masculino"] :is(.salao-btn, .salao-chip, .salao-nota) { border-radius: 2px; }
+.salao-card[data-formato="feminino"] { border-radius: 28px; box-shadow: 0 12px 30px rgba(var(--t-acento-rgb), .18); }
+.salao-card[data-formato="feminino"] .salao-nome { font-family: 'Playfair Display', Georgia, serif; font-style: italic; }
+.salao-card[data-formato="feminino"] :is(.salao-btn, .salao-chip) { border-radius: 999px; }
+.salao-card[data-formato="moderno"] { border-radius: 20px; backdrop-filter: blur(10px); }
+.salao-card[data-formato="moderno"] .salao-btn-agendar { background-image: linear-gradient(135deg, var(--t-acento-claro), var(--t-acento)); }
+
+/* --- ESTILO DO CARD NA BUSCA: padrao | imagem | compacto | horizontal --- */
+/* imagem grande: a foto ocupa o card inteiro, o texto fica por cima */
+.salao-card[data-card="imagem"] { min-height: 340px; justify-content: flex-end; color: #fff; }
+.salao-card[data-card="imagem"] .salao-capa { position: absolute; inset: 0; height: 100%; overflow: hidden; }
+.salao-card[data-card="imagem"] .salao-capa::after { background: linear-gradient(180deg, rgba(0,0,0,.05) 25%, rgba(0,0,0,.88) 100%); }
+.salao-card[data-card="imagem"] .salao-logo { top: 14px; left: 14px; bottom: auto; width: 54px; height: 54px; }
+.salao-card[data-card="imagem"] .salao-info { position: relative; z-index: 3; background: none; padding-top: 0; margin-top: auto; flex: 0 0 auto; }
+.salao-card[data-card="imagem"] .salao-nota { background: rgba(0,0,0,.35); border-radius: 999px; padding: 2px 8px; }
+.salao-card[data-card="imagem"] :is(.salao-nome, .salao-endereco, .salao-nota, .salao-tags em, .salao-chip) { color: #fff; }
+.salao-card[data-card="imagem"] :is(.salao-origem, .salao-especialidades) { display: none; }
+.salao-card[data-card="imagem"] .salao-tags em { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.25); backdrop-filter: blur(4px); }
+.salao-card[data-card="imagem"] .salao-btn-detalhes { background: rgba(255,255,255,.16); color: #fff; border-color: rgba(255,255,255,.35); }
+
+/* compacto: linha enxuta, foto pequena à esquerda, só o essencial */
+.salao-card[data-card="compacto"] { flex-direction: row; align-items: center; gap: 12px; padding: 10px; }
+.salao-card[data-card="compacto"] .salao-capa { width: 84px; height: 84px; flex: 0 0 84px; border-radius: 12px; overflow: hidden; }
+.salao-card[data-card="compacto"] .salao-capa::after { display: none; }
+.salao-card[data-card="compacto"] .salao-logo { display: none; }
+.salao-card[data-card="compacto"] .salao-info { padding: 0; gap: 4px; min-width: 0; flex: 1; }
+.salao-card[data-card="compacto"] :is(.salao-origem, .salao-especialidades, .salao-btn-detalhes, .salao-equipe, .salao-preco) { display: none; }
+.salao-card[data-card="compacto"] .salao-acoes { margin-top: 4px; }
+.salao-card[data-card="compacto"] .salao-btn { padding: 6px 12px; font-size: .78rem; }
+
+/* horizontal: foto grande de um lado, informações do outro */
+.salao-card[data-card="horizontal"] { flex-direction: row; min-height: 190px; }
+.salao-card[data-card="horizontal"] .salao-capa { width: 44%; height: auto; flex: 0 0 44%; overflow: hidden; }
+.salao-card[data-card="horizontal"] .salao-logo { left: 10px; bottom: 10px; width: 52px; height: 52px; }
+.salao-card[data-card="horizontal"] .salao-info { flex: 1; min-width: 0; }
+.salao-card[data-card="horizontal"] .salao-especialidades { display: none; }
+@media (max-width: 420px) {
+    .salao-card[data-card="horizontal"] .salao-capa { width: 38%; flex-basis: 38%; }
+    .salao-card[data-card="horizontal"] .salao-btn-detalhes { display: none; }
+}
+
+/* --- EFEITO NOS CARDS (busca e telas do salão): brilho | flutuar | carrossel | vitrine --- */
+@keyframes tm-varre { 0% { transform: translateX(-130%) skewX(-18deg); } 55%, 100% { transform: translateX(260%) skewX(-18deg); } }
+@keyframes tm-flutua2 { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+.tm-brilho { position: relative; overflow: hidden; }
+.tm-brilho::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent);
+    animation: tm-varre 5.5s ease-in-out infinite; animation-delay: var(--tm-fx, 0s);
+    pointer-events: none; z-index: 4;
+}
+.tm-flutuar { animation: tm-flutua2 4.5s ease-in-out infinite; animation-delay: var(--tm-fx, 0s); }
+/* carrossel: lista que anda sozinha */
+.tm-carrossel {
+    display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 10px; margin: 0; list-style: none;
+}
+.tm-carrossel::-webkit-scrollbar { display: none; }
+.tm-carrossel > li { flex: 0 0 78%; max-width: 78%; scroll-snap-align: start; margin: 0; }
+.detalhes-equipe.tm-carrossel > li { flex-basis: 44%; max-width: 44%; }
+.salao-especialidades.tm-carrossel { gap: 6px; padding: 0; }
+.salao-especialidades.tm-carrossel > * { flex: 0 0 auto; scroll-snap-align: start; }
+@media (min-width: 700px) { .tm-carrossel > li { flex-basis: 46%; max-width: 46%; } }
+.tm-pontos { display: flex; justify-content: center; gap: 6px; margin: -2px 0 8px; }
+.tm-pontos i { width: 7px; height: 7px; border-radius: 50%; background: var(--t-borda, rgba(128,128,128,.4)); transition: all .3s; }
+.tm-pontos i.on { width: 20px; border-radius: 4px; background: var(--t-acento, #ffc107); }
+.salao-card[data-anim="estatica"], .salao-card[data-anim="estatica"] * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .tm-brilho::after, .tm-flutuar { animation: none !important; } }
+
+/* Caixas claras fixas (aviso "sem grade de horários"): texto escuro em qualquer paleta */
+html[data-paleta] .no-hours-card,
+html[data-paleta] .no-hours-card :is(p, strong, span, em) { color: #243447; }
+
+/* Título do salão (texto com degradê): o branco do degradê vira a cor do texto da paleta */
+html[data-paleta]:not([data-paleta="padrao"]) .detalhes-cabecalho h1 {
+    background-image: linear-gradient(100deg, var(--t-texto) 20%, var(--t-acento-claro) 70%, var(--t-acento-escuro) 100%);
+}
+

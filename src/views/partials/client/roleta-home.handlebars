@@ -1,0 +1,58 @@
+{{!--
+  Roleta de prêmios e desconto do primeiro agendamento, na tela do salão.
+  Recebe: roleta (utils/roleta.js), logado, urlRoleta (opcional: para onde o cartão leva)
+--}}
+{{#if roleta}}
+    {{#each roleta.avisos}}
+        <section class="home-section">
+            <div class="rl-home-aviso" role="status">
+                <i class="fas fa-circle-check"></i>
+                <div>
+                    <strong>Você está com a assinatura ganha pela roleta!</strong>
+                    <span>{{this.descricao}}. Ela já está ativa por 1 mês. Depois, renovar é opcional, pagando direto ao salão.</span>
+                </div>
+            </div>
+        </section>
+    {{/each}}
+
+    {{#if roleta.primeiro}}
+        <section class="home-section">
+            <div class="rl-home-primeiro">
+                <span class="rl-home-icone"><i class="fas fa-gift"></i></span>
+                <div>
+                    <strong>{{roleta.primeiro.texto}}</strong>
+                    <span>Aplicado automaticamente quando você agendar pela primeira vez neste salão.</span>
+                </div>
+            </div>
+        </section>
+    {{/if}}
+
+    {{#if roleta.ativa}}
+        <section class="home-section">
+            {{#if roleta.favorito}}
+                <a class="rl-home-card rl-home-on" href="{{#if urlRoleta}}{{urlRoleta}}{{else}}/client/roleta{{/if}}">
+                    <span class="rl-home-roda"><i class="fas fa-dharmachakra"></i></span>
+                    <div class="rl-home-texto">
+                        <strong>Roleta de prêmios</strong>
+                        {{#if roleta.pode_girar}}
+                            <span>Você tem {{roleta.giros}} {{#if (eq roleta.giros 1)}}giro{{else}}giros{{/if}} para usar!</span>
+                        {{else}}
+                            <span>{{roleta.progresso}} de {{roleta.meta}} agendamentos · faltam {{roleta.faltam}} para girar</span>
+                            <i class="rl-home-barra"><b style="width: {{roleta.progresso_pct}}%"></b></i>
+                        {{/if}}
+                    </div>
+                    <i class="fas fa-chevron-right rl-home-seta"></i>
+                </a>
+            {{else}}
+                <div class="rl-home-card">
+                    <span class="rl-home-roda"><i class="fas fa-dharmachakra"></i></span>
+                    <div class="rl-home-texto">
+                        <strong>Este salão tem roleta de prêmios</strong>
+                        <span>A cada {{roleta.meta}} agendamentos concluídos você ganha um giro.
+                            {{#if logado}}Marque este salão como favorito (a estrela) para participar.{{else}}<a href="/login">Entre na sua conta</a> e marque o salão como favorito para participar.{{/if}}</span>
+                    </div>
+                </div>
+            {{/if}}
+        </section>
+    {{/if}}
+{{/if}}

@@ -1,0 +1,28 @@
+/* ============================================================
+   PROMOÇÃO nos serviços do salão
+   ============================================================ */
+
+.detalhes-item-promo {
+    border-color: rgba(var(--t-acento-rgb, 255, 193, 7), 0.55);
+    background: linear-gradient(180deg, rgba(var(--t-acento-rgb, 255, 193, 7), 0.08), transparent);
+}
+
+.promo-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 800;
+    vertical-align: middle;
+    background: var(--t-acento, #FFC107);
+    color: var(--t-sobre-acento, #1a1a1a);
+}
+
+.promo-de {
+    display: block;
+    font-size: .78rem;
+    font-weight: 400;
+    opacity: .6;
+    text-align: right;
+}

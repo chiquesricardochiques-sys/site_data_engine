@@ -1,0 +1,116 @@
+/* ============================================================
+   CORTE RÁPIDO — SALÕES (arquivo principal)
+   Identidade visual: Dark Premium / Gold
+
+   Este arquivo só importa os componentes.
+   Para mexer em algo, abra o arquivo do componente em ./saloes/.
+   A ORDEM dos imports importa: é a mesma ordem do CSS original.
+============================================================ */
+
+/* ---------- COMPARTILHADOS ---------- */
+@import url("./saloes/compartilhados/logo.css");
+@import url("./saloes/compartilhados/botoes.css");
+@import url("./saloes/compartilhados/nota.css");
+@import url("./saloes/compartilhados/tags.css");
+@import url("./saloes/compartilhados/chip.css");
+
+/* ---------- LISTAGEM (.saloes) ---------- */
+@import url("./saloes/listagem/container.css");
+@import url("./saloes/listagem/topo.css");
+@import url("./saloes/listagem/erro.css");
+@import url("./saloes/listagem/busca.css");
+@import url("./saloes/listagem/resultados.css");
+@import url("./saloes/listagem/grid.css");
+@import url("./saloes/listagem/card.css");
+@import url("./saloes/listagem/card-capa.css");
+@import url("./saloes/listagem/card-info.css");
+@import url("./saloes/listagem/card-acoes.css");
+@import url("./saloes/listagem/ver-mais.css");
+
+/* ---------- DETALHES (.detalhes) ---------- */
+@import url("./saloes/detalhes/container.css");
+@import url("./saloes/detalhes/voltar.css");
+@import url("./saloes/detalhes/capa.css");
+@import url("./saloes/detalhes/identidade.css");
+@import url("./saloes/detalhes/secoes.css");
+@import url("./saloes/detalhes/servicos.css");
+@import url("./saloes/detalhes/profissionais.css");
+@import url("./saloes/detalhes/horarios.css");
+@import url("./saloes/detalhes/avaliacoes.css");
+@import url("./saloes/detalhes/planos.css");
+@import url("./saloes/detalhes/favorito.css");
+@import url("./saloes/detalhes/promocao.css");
+@import url("./saloes/detalhes/redes.css");
+@import url("./saloes/detalhes/vazio.css");
+@import url("./saloes/detalhes/cta.css");
+
+/* ---------- ACESSIBILIDADE ---------- */
+@import url("./saloes/acessibilidade.css");
+
+/* ---------- GOOGLE MAPS ---------- */
+@import url("./saloes/google.css");
+
+/* convidar salão para a plataforma */
+.convite-nome { display: block; margin: 8px 0; font-size: .9rem; }
+.convite-nome input { width: 100%; margin-top: 4px; padding: 11px; border-radius: 10px; border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), 0.15); background: var(--t-card, #14161a); color: var(--t-texto, #fff); font: inherit; }
+.convite-previa { margin: 8px 0 12px; color: var(--t-texto-suave, #b9bec6); font-size: .88rem; }
+.convite-previa summary { cursor: pointer; }
+.convite-previa pre { white-space: pre-wrap; margin: 8px 0 0; padding: 12px; border-radius: 10px; background: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.05); font: inherit; line-height: 1.45; }
+
+/* ============================================================
+   ROLETA DE PRÊMIOS — cartão, aviso do primeiro agendamento e botão flutuante
+   ============================================================ */
+
+.detalhes .rl-home-card,
+.detalhes .rl-home-primeiro,
+.detalhes .rl-home-aviso {
+    display: flex; align-items: center; gap: 12px;
+    border-radius: 16px; padding: 14px 16px; text-decoration: none; color: inherit;
+}
+
+.detalhes .rl-home-card { background: var(--t-card2, #1e2125); color: var(--t-texto, #fff); border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1); }
+.detalhes .rl-home-card a { color: var(--t-acento-texto, #ffd54f); font-weight: 700; }
+.detalhes .rl-home-texto { flex: 1; min-width: 0; }
+.detalhes .rl-home-texto strong { display: block; font-size: 15px; }
+.detalhes .rl-home-texto span { display: block; font-size: 12px; opacity: .8; margin-top: 2px; line-height: 1.4; }
+.detalhes .rl-home-seta { opacity: .6; }
+
+.detalhes .rl-home-roda {
+    width: 44px; height: 44px; flex: none; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    background: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1); color: var(--t-acento-texto, #ffd54f);
+}
+
+.detalhes .rl-home-on {
+    background: linear-gradient(135deg, var(--t-card2, #2a2418), var(--t-card2, #1e2125));
+    border: 1px solid rgba(var(--t-acento-rgb, 255, 213, 79), 0.6);
+    box-shadow: 0 0 22px rgba(var(--t-acento-rgb, 255, 193, 7), 0.25);
+}
+.detalhes .rl-home-on .rl-home-roda {
+    background: linear-gradient(135deg, var(--t-acento-claro, #ffd54f), var(--t-acento-escuro, #ffb300)); color: var(--t-sobre-acento, #1a1a1a);
+    animation: rl-home-gira 6s linear infinite;
+    box-shadow: 0 0 16px rgba(var(--t-acento-rgb, 255, 193, 7), 0.7);
+}
+.detalhes .rl-home-barra { display: block; height: 6px; border-radius: 4px; background: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.15); margin-top: 8px; overflow: hidden; }
+.detalhes .rl-home-barra b { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--t-acento, #ffc107), var(--t-acento-claro, #ffd54f)); }
+
+.detalhes .rl-home-primeiro { background: linear-gradient(135deg, var(--t-acento-suave, #fff8e1), var(--t-acento-claro, #ffecb3)); color: var(--t-sobre-acento, #5d4037); border: 1px solid var(--t-acento-claro, #ffd54f); }
+.detalhes .rl-home-primeiro .rl-home-icone {
+    width: 40px; height: 40px; flex: none; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a); font-size: 18px;
+}
+.detalhes .rl-home-primeiro strong { display: block; font-size: 15px; }
+.detalhes .rl-home-primeiro span { display: block; font-size: 12px; opacity: .85; margin-top: 2px; }
+
+.detalhes .rl-home-aviso { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+.detalhes .rl-home-aviso i { font-size: 22px; }
+.detalhes .rl-home-aviso strong { display: block; font-size: 14px; }
+.detalhes .rl-home-aviso span { display: block; font-size: 12px; margin-top: 2px; line-height: 1.4; }
+
+@keyframes rl-home-gira { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .detalhes .rl-home-on .rl-home-roda, .detalhes .fab-roleta i, .detalhes .fab-roleta, .detalhes .roleta-brilho { animation: none; }
+}
+
+.detalhes .rl-detalhes .home-section { margin: 12px 0; }

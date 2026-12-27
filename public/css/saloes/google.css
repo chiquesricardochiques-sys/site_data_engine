@@ -1,0 +1,132 @@
+/* ============================================================
+   SALÕES DO GOOGLE MAPS (origem: google)
+   Selo, crédito de foto e formulário de agendamento por WhatsApp
+============================================================ */
+
+.selo-google {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .72);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 700;
+}
+
+.selo-google-fixo {
+    position: static;
+    margin-bottom: 8px;
+    border: 1px solid var(--border, var(--t-borda, #333));
+}
+
+.foto-credito {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    z-index: 2;
+    max-width: 70%;
+    padding: 2px 8px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, .65);
+    color: #ddd;
+    font-size: .62rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.salao-capa { position: relative; }
+
+.saloes-atribuicao,
+.foto-credito-linha {
+    margin: 10px 0 0;
+    color: var(--muted, var(--t-texto-suave, #808080));
+    font-size: .72rem;
+}
+
+.foto-credito-linha a { color: inherit; }
+
+.g-minis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.g-mini { padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; line-height: 0; }
+.g-mini:focus-visible, .g-mini:hover { border-color: var(--primary, var(--t-acento, #FFC107)); }
+.g-mini img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; }
+
+.g-form { display: grid; gap: 16px; }
+.g-dica { margin: 0; color: var(--muted, var(--t-texto-suave, #808080)); font-size: .9rem; }
+
+.g-cat { margin: 0; padding: 12px; border: 1px solid var(--border, var(--t-borda, #333)); border-radius: 12px; }
+.g-cat legend { padding: 0 6px; color: var(--primary, var(--t-acento-texto, #FFC107)); font-weight: 800; }
+.g-opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.g-opcao { position: relative; }
+.g-opcao input { position: absolute; opacity: 0; pointer-events: none; }
+.g-opcao span {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid var(--border, var(--t-borda, #333));
+    border-radius: 999px;
+    font-size: .85rem;
+    cursor: pointer;
+}
+.g-opcao input:checked + span { border-color: var(--primary, var(--t-acento, #FFC107)); background: var(--primary, var(--t-acento, #FFC107)); color: var(--on-primary, var(--t-sobre-acento, #000)); font-weight: 700; }
+.g-opcao input:focus-visible + span { outline: 2px solid var(--primary, var(--t-acento, #FFC107)); outline-offset: 2px; }
+
+.g-form label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; color: var(--muted, var(--t-texto-suave, #808080)); }
+.g-form input[type=date], .g-form input[type=time], .g-form input[type=text], .g-form textarea {
+    padding: 11px 12px;
+    border: 1px solid var(--border, var(--t-borda, #333));
+    border-radius: 10px;
+    background: var(--card-soft, var(--t-card, #1c1c1c));
+    color: var(--text, var(--t-texto, #fff));
+    font: inherit;
+}
+.g-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.g-erro { margin: 0; padding: 10px 12px; border-left: 4px solid var(--danger, #ff8080); background: rgba(255, 128, 128, .08); color: var(--danger, #ff8080); border-radius: 6px; }
+.g-botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.g-botoes .salao-btn { flex: 1 1 200px; }
+.g-dica + .g-botoes { margin-top: 12px; }
+
+/* ---------- Cadastrado x não cadastrado ---------- */
+.salao-origem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+.salao-origem-parceiro {
+    border: 1px solid var(--primary, var(--t-acento, #FFC107));
+    background: rgba(var(--t-acento-rgb, 255, 193, 7), 0.14);
+    color: var(--primary, var(--t-acento-texto, #FFC107));
+}
+
+.salao-origem-google {
+    border: 1px dashed var(--border, var(--t-borda, #444));
+    background: rgba(37, 211, 102, .10);
+    color: #25D366;
+}
+
+.saloes-grupo {
+    grid-column: 1 / -1;
+    margin: 18px 0 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border, var(--t-borda, #333));
+    font-size: .95rem;
+    font-weight: 800;
+    list-style: none;
+}
+
+.saloes-grupo-parceiro { color: var(--primary, var(--t-acento-texto, #FFC107)); }
+.saloes-grupo-google { color: var(--muted, var(--t-texto-suave, #aaa)); }
+
+.saloes-campo-uf { max-width: 110px; }

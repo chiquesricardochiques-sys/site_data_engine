@@ -1,0 +1,23 @@
+{{#if fabs}}
+<div class="fabs-salao">
+    {{#if fabs.roleta}}
+        <a class="fab-s fab-s-roleta" href="/client/roleta" aria-label="Roleta de prêmios" title="Roleta de prêmios">
+            <span class="fab-s-brilho"></span>
+            <i class="fas fa-dharmachakra"></i>
+            {{#if fabs.roleta.pode_girar}}<b>{{fabs.roleta.giros}}</b>{{/if}}
+        </a>
+    {{/if}}
+    {{#if fabs.provadorEstado}}
+        {{#if (eq fabs.provadorEstado "liberado")}}
+            <a class="fab-s fab-s-provador" href="/client/provador" aria-label="Provar corte com IA" title="Provar corte com IA">
+                <span class="fab-s-brilho"></span>
+                <span class="fab-s-icone"><i class="fas fa-camera"></i><em>+A</em></span>
+            </a>
+        {{else}}
+            <a class="fab-s fab-s-provador fab-s-off" href="/client/home" aria-label="Provar corte com IA (defina este salão como favorito)" title="Provar corte com IA">
+                <span class="fab-s-icone"><i class="fas fa-camera"></i><em>+A</em></span>
+            </a>
+        {{/if}}
+    {{/if}}
+</div>
+{{/if}}

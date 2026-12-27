@@ -1,0 +1,330 @@
+/* ============================================================
+   STATUS DO CLIENTE (home do salão) — minimalista e animado
+   Marcação: views/client/home.handlebars  |  Lógica: js/salaoUi.js
+   A barra de tempo usa UMA variável (--p, 0 a 100): o preenchimento
+   e a bolinha leem o mesmo valor, então nunca desalinham.
+   ============================================================ */
+
+.st {
+    --st-amarelo: var(--t-acento, #FFC107);
+    --st-verde: #8fd19e;
+    --st-cinza: var(--t-texto-suave, #6b7280);
+    --st-texto: var(--t-texto, #ffffff);
+    --st-suave: var(--t-texto-suave, #8c929a);
+
+    position: relative;
+    padding: 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), 0.07);
+    background: linear-gradient(150deg, var(--t-card2, #21252b) 0%, var(--t-card, #14161a) 100%);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+    color: var(--st-texto);
+    overflow: hidden;
+
+    animation: st-entra .55s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* brilho suave que passa de tempos em tempos */
+.st::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(var(--t-overlay-rgb, 255, 255, 255), 0.05) 50%, transparent 60%);
+    transform: translateX(-120%);
+    animation: st-brilho 9s ease-in-out 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes st-entra {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes st-brilho {
+    0%, 60% { transform: translateX(-120%); }
+    100%    { transform: translateX(120%); }
+}
+
+/* ---------- topo ---------- */
+
+.st-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.st-textos { flex: 1; min-width: 0; }
+
+.st-oi {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.st-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--st-suave);
+}
+
+.st-sub.st-troca { animation: st-troca .45s ease both; }
+
+@keyframes st-troca {
+    from { opacity: 0; transform: translateY(5px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ponto de status (pulsa quando há agendamento) */
+
+.st-dot {
+    position: relative;
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--st-cinza);
+}
+
+.st-dot-pendente   { background: var(--st-amarelo); }
+.st-dot-confirmado { background: var(--st-verde); }
+
+.st-dot-pendente::after,
+.st-dot-confirmado::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: st-onda 2.2s ease-out infinite;
+}
+
+@keyframes st-onda {
+    0%   { transform: scale(1);   opacity: .55; }
+    100% { transform: scale(3.2); opacity: 0; }
+}
+
+.st-chip {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--st-amarelo);
+    background: rgba(var(--t-acento-rgb, 255, 193, 7), 0.1);
+    border: 1px solid rgba(var(--t-acento-rgb, 255, 193, 7), 0.25);
+}
+
+.st-chip-confirmado {
+    color: var(--st-verde);
+    background: rgba(143, 209, 158, .10);
+    border-color: rgba(143, 209, 158, .28);
+}
+
+/* ---------- info ---------- */
+
+.st-info {
+    margin: 14px 0 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--st-suave);
+}
+
+.st-info b { color: var(--t-acento-texto, #ffdb4d); font-weight: 600; }
+
+.st-sep {
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    margin: 0 8px 2px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .6;
+}
+
+/* ---------- relógio ---------- */
+
+.st-relogio { margin-top: 16px; }
+
+.st-relogio-rotulo {
+    margin: 0 0 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--st-suave);
+}
+
+.st-segs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.st-seg {
+    padding: 10px 4px 8px;
+    border-radius: 12px;
+    text-align: center;
+    background: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.04);
+    border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), 0.05);
+    transition: opacity .3s, transform .3s;
+}
+
+.st-seg[hidden] { display: none; }
+
+.st-n {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.st-n.st-vira { animation: st-vira .35s ease both; }
+
+@keyframes st-vira {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.st-u {
+    display: block;
+    margin-top: 3px;
+    font-size: 9px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--st-suave);
+}
+
+/* ---------- trilho do tempo ---------- */
+
+.st-trilho {
+    --p: 0;
+    margin-top: 16px;
+}
+
+.st-barra {
+    position: relative;
+    height: 4px;
+    margin: 8px 7px;               /* folga igual ao raio da bolinha */
+    border-radius: 2px;
+    background: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.1);
+}
+
+.st-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: calc(var(--p) * 1%);
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(var(--t-acento-rgb, 255, 193, 7), 0.45), var(--t-acento, #FFC107));
+    transition: width .9s linear;
+}
+
+.st-knob {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--p) * 1%);
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;         /* centro exato sobre o fim do preenchimento */
+    border-radius: 50%;
+    background: var(--t-acento, #FFC107);
+    border: 2px solid var(--t-borda, #14161a);
+    box-shadow: 0 0 0 1px rgba(var(--t-acento-rgb, 255, 193, 7), 0.5), 0 0 12px rgba(var(--t-acento-rgb, 255, 193, 7), 0.55);
+    transition: left .9s linear;
+    animation: st-knob 2.4s ease-in-out infinite;
+}
+
+@keyframes st-knob {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(var(--t-acento-rgb, 255, 193, 7), 0.5), 0 0 8px rgba(var(--t-acento-rgb, 255, 193, 7), 0.35); }
+    50%      { box-shadow: 0 0 0 1px rgba(var(--t-acento-rgb, 255, 193, 7), 0.7), 0 0 16px rgba(var(--t-acento-rgb, 255, 193, 7), 0.75); }
+}
+
+.st-sem .st-fill,
+.st-sem .st-knob { transition: none !important; }
+
+.st-pontas {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 10px;
+    line-height: 1.35;
+    color: var(--st-suave);
+}
+
+.st-pontas span { display: block; }
+.st-pontas span:last-child { text-align: right; }
+.st-pontas em { display: block; font-style: normal; text-transform: uppercase; letter-spacing: .5px; font-size: 9px; opacity: .8; }
+.st-pontas b { font-weight: 600; color: var(--t-texto, #e6e8eb); }
+
+.st-pct {
+    align-self: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--t-acento-texto, #FFC107);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- ações ---------- */
+
+.st-link,
+.st-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform .15s, background .2s, color .2s, gap .2s;
+}
+
+.st-link {
+    margin-top: 16px;
+    padding: 4px 0;
+    color: var(--t-acento-texto, #FFC107);
+}
+
+.st-link i { font-size: 10px; transition: transform .2s; }
+.st-link:hover i { transform: translateX(4px); }
+
+.st-acoes {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.st-acoes .st-link { margin-top: 0; color: var(--t-texto-suave, #8c929a); }
+.st-acoes .st-link:hover { color: var(--t-acento-texto, #ffdb4d); }
+
+.st-btn {
+    min-height: 38px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid var(--t-acento, #FFC107);
+    color: var(--t-acento-texto, #FFC107);
+}
+
+.st-btn:hover { background: rgba(var(--t-acento-rgb, 255, 193, 7), 0.12); }
+.st-btn:active { transform: scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+    .st,
+    .st::after,
+    .st-dot::after,
+    .st-knob,
+    .st-sub.st-troca,
+    .st-n.st-vira { animation: none !important; }
+
+    .st-fill,
+    .st-knob { transition: none !important; }
+}

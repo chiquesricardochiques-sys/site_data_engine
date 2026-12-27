@@ -1,0 +1,949 @@
+/* ============================================================
+   TELA DE AGENDAMENTO
+   Layout escuro com destaque dourado.
+   Cards de serviços maiores e textos mais legíveis.
+   Animações minimalistas (toque final).
+   ============================================================ */
+
+.schedule-page {
+    --bg-screen: var(--t-card, #16181b);
+    --card: var(--t-card2, #222222);
+    --card-date: var(--t-card, #1e1e1e);
+    --border: var(--t-borda, #333333);
+    --primary: var(--t-acento, #FFC107);
+    --on-primary: var(--t-sobre-acento, #000000);
+    --text: var(--t-texto, #FFFFFF);
+    --muted: var(--t-texto-suave, #808080);
+    --muted-soft: var(--t-texto-suave, #6c7278);
+    --no-photo: #777777;
+    --pill: rgba(0, 0, 0, 0.82);
+    --gold-focus: var(--t-acento-escuro, #c8a85a);
+    --danger: #ff8080;
+    --success: #80ff9f;
+
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6px 16px 50px;
+    background: var(--bg-screen);
+    color: var(--text);
+    box-sizing: border-box;
+    overflow-x: clip;
+    width: 100%;
+}
+
+.schedule-page *,
+.schedule-page *::before,
+.schedule-page *::after {
+    box-sizing: border-box;
+}
+
+.schedule-page [hidden] {
+    display: none !important;
+}
+
+.schedule-page a {
+    text-decoration: none;
+}
+
+/* ---------------- AVISOS ---------------- */
+
+.schedule-page .alert {
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid;
+    border-radius: 8px;
+    background: var(--card);
+    font-size: 13px;
+    animation: fadeUp .35s ease-out;
+}
+
+.schedule-page .alert-error {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.schedule-page .alert-success {
+    border-color: var(--success);
+    color: var(--success);
+}
+
+/* ---------------- TÍTULOS ---------------- */
+
+.schedule-page .sel-section {
+    margin-bottom: 14px;
+}
+
+.schedule-page .sel-title {
+    margin: 20px 0 14px;
+    padding: 0 20px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+.schedule-page .sel-title.hours-title {
+    margin-bottom: 10px;
+    padding: 0;
+}
+
+.schedule-page form {
+    overflow-x: hidden;
+}
+
+/* ---------------- ROLAGEM HORIZONTAL ---------------- */
+
+.schedule-page .h-scroll {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    padding: 8px 10px 10px 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.schedule-page .h-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* ---------------- PROFISSIONAIS ---------------- */
+
+.schedule-page .pro-card {
+    position: relative;
+    display: block;
+    flex: 0 0 110px;
+    width: 110px;
+    height: 110px;
+    padding: 0;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    font-family: inherit;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.schedule-page .pro-card.selected {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(var(--t-acento-rgb, 255, 193, 7), 0.2);
+}
+
+/* ---------------- IMAGENS ---------------- */
+
+.schedule-page .pro-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s;
+}
+
+.schedule-page .pro-card.selected .pro-img {
+    transform: scale(1.05);
+}
+
+.schedule-page .no-photo {
+    position: absolute;
+    inset: 0 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--no-photo);
+}
+
+/* ---------------- NOME DO PROFISSIONAL ---------------- */
+
+.schedule-page .name-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: 95%;
+    padding: 7px 9px;
+    border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), 0.15);
+    border-radius: 14px;
+    background: var(--pill);
+    transform: translateX(-50%);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.schedule-page .name-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    color: var(--text);
+}
+
+.schedule-page .pro-card.selected .name-pill {
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+.schedule-page .pro-card.selected .name-text {
+    color: var(--on-primary);
+}
+
+/* ============================================================
+   SERVIÇOS
+   CARDS MAIORES E MAIS FÁCEIS DE ENXERGAR
+   ============================================================ */
+
+.schedule-page .svc-card {
+    position: relative;
+    display: block;
+    flex: 0 0 140px;
+    width: 140px;
+    cursor: pointer;
+}
+
+.schedule-page .svc-face {
+    position: relative;
+    display: block;
+    width: 140px;
+    height: 140px;
+    padding: 0;
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--card);
+    box-shadow: 0 4px 7px rgba(0, 0, 0, 0.3);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.schedule-page .svc-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.schedule-page .svc-face .pro-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.schedule-page .svc-face .no-photo {
+    inset: 0 0 58px;
+    font-size: 14px;
+}
+
+/* Nome e duração com fundo mais forte para leitura */
+
+.schedule-page .svc-face .name-pill {
+    position: absolute;
+    left: 50%;
+    bottom: 9px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 94%;
+    max-width: 94%;
+    min-height: 52px;
+    padding: 8px 7px;
+    border: 1px solid rgba(var(--t-overlay-rgb, 255, 255, 255), 0.2);
+    border-radius: 12px;
+    background: rgba(var(--t-fundo-rgb, 0, 0, 0), 0.88);
+    transform: translateX(-50%);
+}
+
+.schedule-page .svc-face .name-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--t-texto, #FFFFFF);
+    text-shadow: none;
+}
+
+.schedule-page .svc-face .dur-text {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--t-texto, #FFFFFF);
+    opacity: 1;
+}
+
+/* Serviço selecionado */
+
+.schedule-page .svc-input:checked + .svc-face {
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 0 2px rgba(var(--t-acento-rgb, 255, 193, 7), 0.2);
+}
+
+.schedule-page .svc-input:checked + .svc-face .name-pill {
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+.schedule-page .svc-input:checked + .svc-face .name-text,
+.schedule-page .svc-input:checked + .svc-face .dur-text {
+    color: var(--t-sobre-acento, #000000);
+    text-shadow: none;
+}
+
+/* Foco de acessibilidade */
+
+.schedule-page .svc-input:focus-visible + .svc-face {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Check maior e mais visível */
+
+.schedule-page .check-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--t-borda, #000000);
+    border-radius: 50%;
+    background: var(--primary);
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--t-sobre-acento, #000000);
+}
+
+.schedule-page .svc-input:checked + .svc-face .check-badge {
+    display: flex;
+}
+
+/* ---------------- DATAS ---------------- */
+
+.schedule-page .dates-scroll {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.schedule-page .date-card {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 58px;
+    height: 46px;
+    margin-right: 8px;
+    padding: 0 13px;
+    border: 1px solid transparent;
+    border-radius: 22px;
+    background: var(--card-date);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.schedule-page .date-day {
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.schedule-page .date-card.selected {
+    border-color: var(--primary);
+    background: var(--primary);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    color: var(--on-primary);
+}
+
+/* ---------------- HORÁRIOS ---------------- */
+
+.schedule-page .hours-section {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.schedule-page .hours-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.schedule-page .hour-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(25% - 6px);
+    min-height: 44px;
+    padding: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.schedule-page .hour-card.selected {
+    border-color: var(--primary);
+    background: var(--primary);
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+    font-weight: 900;
+    color: var(--on-primary);
+}
+
+.schedule-page .hour-card.disabled {
+    border-color: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.08);
+    background: rgba(var(--t-overlay-rgb, 255, 255, 255), 0.03);
+    font-weight: 500;
+    text-decoration: line-through;
+    color: var(--muted-soft);
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.schedule-page .empty-text {
+    margin: 0;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted-soft);
+}
+
+/* ---------------- AVISO SEM HORÁRIOS ---------------- */
+
+.schedule-page .no-hours-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 12px 0 18px;
+    padding: 16px;
+    border: 1px solid #d8e4f0;
+    border-radius: 12px;
+    background: #f3f8fc;
+    color: #243447;
+    animation: fadeUp .4s ease-out;
+}
+
+.schedule-page .no-hours-card[hidden] {
+    display: none !important;
+}
+
+.schedule-page .no-hours-icon {
+    flex: 0 0 auto;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.schedule-page .no-hours-content strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 15px;
+}
+
+.schedule-page .no-hours-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--t-texto-suave, #526273);
+}
+
+/* ---------------- OBSERVAÇÕES ---------------- */
+
+.schedule-page .notes-section {
+    margin: 14px 0 20px;
+}
+
+.schedule-page .notes-title {
+    margin: 0 0 12px;
+    padding: 0 4px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+.schedule-page .notes-input {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    background: var(--t-card, #181818);
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--t-texto, #FFFFFF);
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.schedule-page .notes-input::placeholder {
+    color: var(--t-texto-suave, #777777);
+}
+
+.schedule-page .notes-input:focus {
+    border-color: var(--gold-focus);
+    box-shadow: 0 0 4px rgba(var(--t-acento-rgb, 200, 168, 90), 0.2);
+}
+
+/* ---------------- RESUMO + CONFIRMAR ---------------- */
+
+.schedule-page .footer-summary {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 100, 0.08);
+    margin-bottom: 70px;
+}
+
+.schedule-page .summary-box {
+    margin-bottom: 12px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    transition: border-color 0.4s;
+}
+
+.schedule-page .summary-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text);
+}
+
+.schedule-page .confirm-btn {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--primary);
+    box-shadow: 0 2px 3px rgba(var(--t-acento-rgb, 255, 193, 7), 0.3);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: var(--on-primary);
+    cursor: pointer;
+    transition: box-shadow 0.4s, transform 0.15s;
+}
+
+.schedule-page .confirm-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* ---------------- TELAS PEQUENAS ---------------- */
+
+@media (max-width: 380px) {
+    .schedule-page .svc-card,
+    .schedule-page .svc-face {
+        flex-basis: 130px;
+        width: 130px;
+    }
+
+    .schedule-page .svc-face {
+        height: 130px;
+    }
+
+    .schedule-page .svc-face .name-text {
+        font-size: 14px;
+    }
+}
+
+/* ============================================================
+   ANIMAÇÕES — TOQUE FINAL
+   Tudo discreto: curto, suave e sem exagero.
+   ============================================================ */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes selPop {
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.045);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes badgePop {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-35deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.18) rotate(0deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes sheen {
+    0% {
+        transform: translateX(-130%) skewX(-20deg);
+    }
+
+    30%,
+    100% {
+        transform: translateX(330%) skewX(-20deg);
+    }
+}
+
+@keyframes flashText {
+    from {
+        opacity: 0.35;
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- ENTRADA DOS BLOCOS (um depois do outro) ---------- */
+
+.schedule-page form > section,
+.schedule-page .footer-summary {
+    animation: fadeUp .5s ease-out backwards;
+}
+
+.schedule-page form > section:nth-of-type(1) { animation-delay: .05s; }
+.schedule-page form > section:nth-of-type(2) { animation-delay: .12s; }
+.schedule-page form > section:nth-of-type(3) { animation-delay: .19s; }
+.schedule-page form > section:nth-of-type(4) { animation-delay: .26s; }
+.schedule-page form > section:nth-of-type(5) { animation-delay: .33s; }
+.schedule-page .footer-summary               { animation-delay: .40s; }
+
+/* ---------- DATAS (cascata curta) ---------- */
+
+.schedule-page .date-card {
+    animation: fadeUp .35s ease-out backwards;
+}
+
+.schedule-page .date-card:nth-child(1) { animation-delay: .20s; }
+.schedule-page .date-card:nth-child(2) { animation-delay: .24s; }
+.schedule-page .date-card:nth-child(3) { animation-delay: .28s; }
+.schedule-page .date-card:nth-child(4) { animation-delay: .32s; }
+.schedule-page .date-card:nth-child(5) { animation-delay: .36s; }
+.schedule-page .date-card:nth-child(6) { animation-delay: .40s; }
+.schedule-page .date-card:nth-child(n+7) { animation-delay: .44s; }
+
+/* ---------- HORÁRIOS (reaparecem ao trocar o dia) ---------- */
+
+.schedule-page .hour-card {
+    animation: fadeUp .3s ease-out backwards;
+}
+
+.schedule-page .hour-card:nth-child(1)  { animation-delay: .02s; }
+.schedule-page .hour-card:nth-child(2)  { animation-delay: .04s; }
+.schedule-page .hour-card:nth-child(3)  { animation-delay: .06s; }
+.schedule-page .hour-card:nth-child(4)  { animation-delay: .08s; }
+.schedule-page .hour-card:nth-child(5)  { animation-delay: .10s; }
+.schedule-page .hour-card:nth-child(6)  { animation-delay: .12s; }
+.schedule-page .hour-card:nth-child(7)  { animation-delay: .14s; }
+.schedule-page .hour-card:nth-child(8)  { animation-delay: .16s; }
+.schedule-page .hour-card:nth-child(9)  { animation-delay: .18s; }
+.schedule-page .hour-card:nth-child(10) { animation-delay: .20s; }
+.schedule-page .hour-card:nth-child(11) { animation-delay: .22s; }
+.schedule-page .hour-card:nth-child(12) { animation-delay: .24s; }
+.schedule-page .hour-card:nth-child(n+13) { animation-delay: .26s; }
+
+/* ---------- SERVIÇOS (entram ao trocar de profissional) ---------- */
+
+.schedule-page .svc-card {
+    animation: fadeUp .4s ease-out backwards;
+}
+
+.schedule-page .svc-card:nth-child(1) { animation-delay: .04s; }
+.schedule-page .svc-card:nth-child(2) { animation-delay: .09s; }
+.schedule-page .svc-card:nth-child(3) { animation-delay: .14s; }
+.schedule-page .svc-card:nth-child(4) { animation-delay: .19s; }
+.schedule-page .svc-card:nth-child(n+5) { animation-delay: .24s; }
+
+/* ---------- SELEÇÃO: pop leve ---------- */
+
+.schedule-page .pro-card.selected {
+    animation: selPop .35s ease-out;
+}
+
+.schedule-page .svc-input:checked + .svc-face {
+    animation: selPop .35s ease-out;
+}
+
+.schedule-page .date-card.selected {
+    animation: selPop .3s ease-out;
+}
+
+.schedule-page .hour-card.selected {
+    animation: selPop .3s ease-out;
+}
+
+.schedule-page .svc-input:checked + .svc-face .check-badge {
+    animation: badgePop .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ---------- TOQUE: afunda de leve ---------- */
+
+.schedule-page .pro-card:active,
+.schedule-page .svc-card:active .svc-face,
+.schedule-page .date-card:active,
+.schedule-page .hour-card:not(.disabled):active,
+.schedule-page .confirm-btn:not(:disabled):active {
+    transform: scale(0.96);
+}
+
+/* ---------- RESUMO: borda dourada quando há serviço marcado ---------- */
+
+.schedule-page:has(.svc-input:checked) .summary-box {
+    border-color: rgba(var(--t-acento-rgb, 255, 193, 7), 0.45);
+}
+
+/* texto do resumo pisca suave ao mudar (classe aplicada pelo JS) */
+
+.schedule-page .summary-text.flash {
+    animation: flashText .35s ease-out;
+}
+
+/* ---------- BOTÃO CONFIRMAR: brilho suave quando está pronto ---------- */
+
+.schedule-page .confirm-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 30%;
+    background: linear-gradient(
+        90deg,
+        rgba(var(--t-overlay-rgb, 255, 255, 255), 0),
+        rgba(var(--t-overlay-rgb, 255, 255, 255), 0.45),
+        rgba(var(--t-overlay-rgb, 255, 255, 255), 0)
+    );
+    transform: translateX(-130%) skewX(-20deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.schedule-page:has(.svc-input:checked) .confirm-btn:not(:disabled) {
+    box-shadow: 0 4px 16px rgba(var(--t-acento-rgb, 255, 193, 7), 0.3);
+}
+
+.schedule-page:has(.svc-input:checked) .confirm-btn:not(:disabled)::after {
+    opacity: 1;
+    animation: sheen 4.5s ease-in-out 1s infinite;
+}
+
+/* ============================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .schedule-page *,
+    .schedule-page *::before,
+    .schedule-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* ---------------- PLANO DE ASSINATURA ---------------- */
+
+.schedule-page .plano-agendar-usar,
+.schedule-page .plano-agendar-assinar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--t-card, #181818);
+    color: var(--t-texto, #FFFFFF);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.schedule-page .plano-agendar-usar strong,
+.schedule-page .plano-agendar-assinar strong {
+    display: block;
+    font-size: 15px;
+}
+
+.schedule-page .plano-agendar-usar small,
+.schedule-page .plano-agendar-assinar small {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--t-texto-suave, #9aa4af);
+}
+
+.schedule-page .plano-agendar-usar input {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    accent-color: var(--t-acento, #ffc107);
+}
+
+.schedule-page .plano-agendar-usar:has(input:checked) {
+    border-color: var(--t-acento, #ffc107);
+}
+
+.schedule-page .plano-agendar-aviso {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(var(--t-acento-rgb, 255, 193, 7), 0.12);
+    color: var(--t-acento-texto, #ffd666);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   PROMOÇÃO nos cards de serviço (discreto: borda + selo de %)
+   ============================================================ */
+.schedule-page .svc-card.svc-promo .svc-face {
+    border-color: rgba(var(--t-acento-rgb, 255, 193, 7), 0.65);
+    box-shadow: 0 4px 10px rgba(var(--t-acento-rgb, 255, 193, 7), 0.18);
+}
+
+.schedule-page .svc-face .promo-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 3;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    background: var(--t-acento, #FFC107);
+    color: var(--t-sobre-acento, #1a1a1a);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.schedule-page .svc-face .promo-precos {
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--t-acento-texto, #FFC107);
+}
+
+.schedule-page .svc-face .promo-precos s {
+    margin-right: 4px;
+    font-weight: 400;
+    opacity: 0.7;
+    color: var(--t-texto, #fff);
+}
+
+/* Política de agendamento do salão */
+.schedule-page .politica-box .politica-texto {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-line;
+}
+
+/* ---------------- PRÊMIOS DA ROLETA / PRIMEIRO AGENDAMENTO ---------------- */
+
+.schedule-page .premio-agendar { display: grid; gap: 10px; }
+
+.schedule-page .premio-primeiro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--t-acento, #ffc107);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(var(--t-acento-rgb, 255, 193, 7), 0.18), rgba(var(--t-acento-rgb, 255, 193, 7), 0.06));
+    color: var(--t-texto, #FFFFFF);
+}
+
+.schedule-page .premio-primeiro i { font-size: 20px; color: var(--t-acento-texto, #ffd54f); }
+.schedule-page .premio-primeiro strong { display: block; font-size: 15px; }
+.schedule-page .premio-primeiro small { display: block; margin-top: 2px; font-size: 13px; color: var(--t-texto-suave, #c9d0d8); }
+
+.schedule-page .premio-opcao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--t-card, #181818);
+    color: var(--t-texto, #FFFFFF);
+    cursor: pointer;
+}
+
+.schedule-page .premio-opcao-ouro { border-color: rgba(var(--t-acento-rgb, 255, 193, 7), 0.55); }
+.schedule-page .premio-opcao:has(input:checked) { border-color: var(--t-acento, #ffc107); background: rgba(var(--t-acento-rgb, 255, 193, 7), 0.1); }
+.schedule-page .premio-opcao input { width: 20px; height: 20px; flex: none; accent-color: var(--t-acento, #ffc107); }
+.schedule-page .premio-opcao strong { display: block; font-size: 14px; }
+.schedule-page .premio-opcao small { display: block; margin-top: 2px; font-size: 12px; color: var(--t-texto-suave, #9aa4af); }

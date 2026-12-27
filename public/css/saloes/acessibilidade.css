@@ -1,0 +1,18 @@
+/* ============================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   Usado em: Listagem e detalhes
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .saloes *,
+    .saloes *::before,
+    .saloes *::after,
+    .detalhes,
+    .detalhes *,
+    .detalhes *::before,
+    .detalhes *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

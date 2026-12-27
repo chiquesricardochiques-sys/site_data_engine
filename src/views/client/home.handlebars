@@ -1,0 +1,646 @@
+<div class="app-content client-home">
+
+    <!-- ======================================================
+         INFORMAÇÕES DO SALÃO
+         ====================================================== -->
+
+    {{#if salao}}
+
+        <section class="home-section">
+
+            <div class="salon-header">
+
+                {{#if salao.logo_url}}
+
+                    <img
+                        class="salon-logo"
+                        src="{{salao.logo_url}}"
+                        alt="{{salao.nome}}"
+                        loading="lazy"
+                    >
+
+                {{else}}
+
+                    <span class="salon-logo">
+                        <i class="fas fa-cut"></i>
+                    </span>
+
+                {{/if}}
+
+                <div class="salon-info">
+
+                    <h1 class="salon-name">
+                        {{salao.nome}}
+                    </h1>
+
+                    <div class="cur-linha">
+                        {{> client/curtir alvo="salao" item=0 salao_id=salao.id curtidas=curtSalao.curtidas nao_curtidas=curtSalao.nao_curtidas meu_voto=curtSalao.meu_voto}}
+                        {{> client/estrelas estrelas=curtSalao.estrelas}}
+                    </div>
+
+                    {{#if salao.endereco}}
+
+                        <p class="salon-address">
+
+                            {{salao.endereco}}
+
+                            {{#if salao.cidade}}
+                                · {{salao.cidade}}{{#if salao.estado}} - {{salao.estado}}{{/if}}
+                            {{/if}}
+
+                        </p>
+
+                    {{else}}
+
+                        {{#if salao.cidade}}
+
+                            <p class="salon-address">
+                                {{salao.cidade}}{{#if salao.estado}} - {{salao.estado}}{{/if}}
+                            </p>
+
+                        {{/if}}
+
+                    {{/if}}
+
+                </div>
+
+            </div>
+
+        </section>
+
+    {{/if}}
+
+
+    <!-- ======================================================
+         IMAGEM PRINCIPAL DO SALÃO
+         ====================================================== -->
+
+    {{#if imagensSalao.img_salao}}
+
+        <section class="home-section salon-image-section">
+
+            <div class="salon-main-image">
+
+                <img
+                    src="{{imagensSalao.img_salao}}"
+                    alt="Espaço do {{salao.nome}}"
+                    loading="lazy"
+                >
+
+            </div>
+
+        </section>
+
+    {{/if}}
+
+
+    <!-- ======================================================
+         GALERIA DE IMAGENS DO SALÃO
+         ====================================================== -->
+
+    {{#if imagensSalao.imagens.length}}
+
+        <section class="home-section salon-gallery-section">
+
+            <div class="salon-gallery-header">
+
+                <h2 class="section-title">
+                    Conheça nosso espaço
+                </h2>
+
+            </div>
+
+            <div class="salon-gallery-scroll">
+
+                {{#each imagensSalao.imagens}}
+
+                    <div class="salon-gallery-item">
+
+                        <img
+                            src="{{this.url}}"
+                            alt="{{#if this.descricao}}{{this.descricao}}{{else}}Foto do salão{{/if}}"
+                            loading="lazy"
+                        >
+
+                        {{#if this.descricao}}
+
+                            <p class="salon-gallery-description">
+                                {{this.descricao}}
+                            </p>
+
+                        {{/if}}
+
+                    </div>
+
+                {{/each}}
+
+            </div>
+
+        </section>
+
+    {{/if}}
+
+
+    <!-- ======================================================
+         BOTÃO CENTRAL: AGENDAR HORÁRIO
+         ====================================================== -->
+
+    <section class="home-section">
+
+        <a class="cta-agendar" href="{{urlAgendar}}">
+
+            <i class="far fa-calendar-plus"></i>
+
+            Agendar horário
+
+        </a>
+
+    </section>
+
+
+    <!-- ======================================================
+         ROLETA DE PRÊMIOS e desconto do primeiro agendamento
+         ====================================================== -->
+
+    {{> client/roleta-home roleta=roleta slug=slugSalao logado=logado}}
+
+
+    <!-- ======================================================
+         STATUS DO CLIENTE / CONVITE PARA ENTRAR
+         ====================================================== -->
+
+    <section class="home-section">
+
+        <div class="status-wrap">
+
+            <h2 class="section-title">
+                {{#if logado}}O seu status{{else}}Sua conta{{/if}}
+            </h2>
+
+            {{#if logado}}
+
+                {{#if proximoAgendamento}}
+
+                    {{#with proximoAgendamento}}
+                    <div
+                        class="st st-agendado"
+                        id="st"
+                        data-agora="{{../agoraMs}}"
+                        data-criado="{{criado_ms}}"
+                        data-inicio="{{inicio_ms}}"
+                        data-fim="{{fim_ms}}"
+                        data-criado-fmt="{{criado_fmt}}"
+                        data-inicio-fmt="{{inicio_fmt}}"
+                        data-hora="{{hora}}"
+                        data-hora-fim="{{hora_fim}}"
+                    >
+                        <div class="st-topo">
+                            <span class="st-dot st-dot-{{status}}"></span>
+                            <div class="st-textos">
+                                <p class="st-oi">Olá, {{../cliente.nome}}</p>
+                                <p class="st-sub" id="st-sub">Seu horário está marcado</p>
+                            </div>
+                            <span class="st-chip st-chip-{{status}}">{{status_label}}</span>
+                        </div>
+
+                        <p class="st-info">
+                            Com <b>{{profissional}}</b>
+                            <span class="st-sep"></span>
+                            {{data_fmt}} às {{hora}}{{#if hora_fim}} até {{hora_fim}}{{/if}}
+                        </p>
+
+                        {{#if inicio_ms}}
+                        <div class="st-relogio" role="timer" aria-live="off">
+                            <p class="st-relogio-rotulo" id="st-rotulo">Faltam</p>
+                            <div class="st-segs">
+                                <div class="st-seg" data-u="d"><span class="st-n">00</span><span class="st-u">dias</span></div>
+                                <div class="st-seg" data-u="h"><span class="st-n">00</span><span class="st-u">horas</span></div>
+                                <div class="st-seg" data-u="m"><span class="st-n">00</span><span class="st-u">min</span></div>
+                                <div class="st-seg" data-u="s"><span class="st-n">00</span><span class="st-u">seg</span></div>
+                            </div>
+
+                            <div class="st-trilho" id="st-trilho" style="--p:0">
+                                <div class="st-barra">
+                                    <span class="st-fill"></span>
+                                    <span class="st-knob"></span>
+                                </div>
+                                <div class="st-pontas">
+                                    <span><em id="st-e1-t">Agendado</em><b id="st-e1-v"></b></span>
+                                    <span class="st-pct" id="st-pct"></span>
+                                    <span><em id="st-e2-t">Horário</em><b id="st-e2-v"></b></span>
+                                </div>
+                            </div>
+                        </div>
+                        {{/if}}
+
+                        <a href="/client/my-schedules" class="st-link">
+                            Ver meus agendamentos <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    {{/with}}
+
+                {{else}}
+
+                    <div class="st st-vazio">
+                        <div class="st-topo">
+                            <span class="st-dot st-dot-nenhum"></span>
+                            <div class="st-textos">
+                                <p class="st-oi">Olá, {{cliente.nome}}</p>
+                                <p class="st-sub">Você não tem horário agendado neste salão no momento.</p>
+                            </div>
+                        </div>
+
+                        <a href="{{urlAgendar}}" class="st-link">
+                            Agendar um horário <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                {{/if}}
+
+            {{else}}
+
+                <div class="st st-visitante">
+                    <div class="st-topo">
+                        <span class="st-dot st-dot-nenhum"></span>
+                        <div class="st-textos">
+                            <p class="st-oi">Bem-vindo!</p>
+                            <p class="st-sub">Escolha seu profissional e agende à vontade. Você só precisa entrar na hora de confirmar.</p>
+                        </div>
+                    </div>
+
+                    <div class="st-acoes">
+                        <a href="/login" class="st-btn">Entrar</a>
+                        <a href="/register" class="st-link">Criar minha conta</a>
+                    </div>
+                </div>
+
+            {{/if}}
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         NOSSOS SERVIÇOS
+         ====================================================== -->
+
+    {{#if servicos.length}}
+
+        <section class="home-section services-section">
+
+            <div class="services-header">
+
+                <h2 class="services-title">
+                    Nossos Serviços
+                </h2>
+
+                <p class="services-subtitle">
+                    Confira nossos serviços e escolha o seu
+                </p>
+
+            </div>
+
+            <div class="services-scroll">
+
+                {{#each servicos}}
+
+                    <article class="service-card">
+
+                        {{#if this.imagem}}
+
+                            <div class="service-image-wrap">
+
+                                <img
+                                    class="service-image"
+                                    src="{{this.imagem}}"
+                                    alt="{{this.nome}}"
+                                    loading="lazy"
+                                >
+
+                            </div>
+
+                        {{else}}
+
+                            <div class="service-image-wrap service-image-placeholder">
+
+                                <i class="fas fa-cut"></i>
+
+                            </div>
+
+                        {{/if}}
+
+                        <div class="service-info">
+
+                            <h3 class="service-name">
+                                {{this.nome}}
+                            </h3>
+
+                            {{#if this.descricao}}
+
+                                <p class="service-description">
+                                    {{this.descricao}}
+                                </p>
+
+                            {{/if}}
+
+                            <div class="cur-linha">
+                                {{> client/curtir alvo="servico" item=this.servico_id salao_id=@root.salao.id}}
+                            </div>
+
+                            <div class="service-details">
+
+                                <span class="service-price">
+                                    {{#if this.em_promocao}}
+                                        <s class="service-price-de">{{this.preco_original_fmt}}</s>
+                                        <span class="service-promo-tag">-{{this.promo_pct_fmt}}%</span>
+                                    {{/if}}
+                                    {{this.preco_fmt}}
+                                </span>
+
+                                {{#if this.duracao_fmt}}
+
+                                    <span class="service-duration">
+                                        <i class="far fa-clock"></i>
+                                        {{this.duracao_fmt}}
+                                    </span>
+
+                                {{/if}}
+
+                            </div>
+
+                            <a
+                                class="service-btn"
+                                href="{{this.url_agendar}}"
+                            >
+
+                                <i class="far fa-calendar-plus"></i>
+
+                                Agendar serviço
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {{/each}}
+
+            </div>
+
+        </section>
+
+    {{/if}}
+
+
+    <!-- ======================================================
+         NOSSOS ESPECIALISTAS
+         ====================================================== -->
+
+    {{#if profissionais.length}}
+
+        <section class="home-section">
+
+            <div class="specialists-header">
+
+                <h2 class="specialists-title">
+                    Nossos Especialistas
+                </h2>
+
+                <p class="specialists-subtitle">
+                    Selecione seu profissional de confiança
+                </p>
+
+            </div>
+
+
+            <div class="specialists-scroll">
+
+                {{#each profissionais}}
+
+                    <a
+                        class="specialist-card"
+                        href="{{this.url_agendar}}"
+                    >
+
+                        {{#if this.foto_url}}
+
+                            <img
+                                class="specialist-photo"
+                                src="{{this.foto_url}}"
+                                alt="{{this.nome}}"
+                                loading="lazy"
+                            >
+
+                        {{else}}
+
+                            <span class="specialist-initial">
+                                {{this.inicial}}
+                            </span>
+
+                        {{/if}}
+
+
+                        {{#if this.especialidade}}
+
+                            <span class="specialty-badge">
+                                {{this.especialidade}}
+                            </span>
+
+                        {{/if}}
+
+
+                        <div class="specialist-name">
+                            {{this.nome}}
+                        </div>
+
+
+                        <div class="cur-linha">
+                            {{> client/estrelas}}
+                        </div>
+                        <div class="cur-linha">
+                            {{> client/curtir alvo="profissional" item=this.id salao_id=@root.salao.id}}
+                        </div>
+
+                        <span class="specialist-btn">
+                            Agendar horário
+                        </span>
+
+
+                    </a>
+
+                {{/each}}
+
+            </div>
+
+        </section>
+
+    {{/if}}
+
+
+    <!-- ======================================================
+         INFORMAÇÕES DO SALÃO (sobre, horário, redes, políticas)
+         ====================================================== -->
+
+    {{> client/info-salao info=info classeSecao="home-section"}}
+
+
+    <!-- ======================================================
+         AÇÃO RÁPIDA: SAIR (somente logado)
+         ====================================================== -->
+
+    {{#if logado}}
+
+        <section class="home-section">
+
+            <div class="actions-row">
+
+                <a
+                    class="action-item"
+                    style="--tint: #e35d5d"
+                    href="/logout"
+                >
+
+                    <span class="action-card">
+
+                        <i class="fas fa-sign-out-alt"></i>
+
+                    </span>
+
+                    <span class="action-label">
+                        Sair
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    {{/if}}
+
+
+    <!-- ======================================================
+         BOTÕES FLUTUANTES
+         trocar salão | mapa | whatsapp
+         ====================================================== -->
+
+    <div class="fab-stack">
+
+        {{#if roleta.ativa}}{{#if roleta.favorito}}
+            <a class="fab fab-roleta" href="/client/roleta" aria-label="Roleta de prêmios" title="Roleta de prêmios">
+                <span class="roleta-brilho"></span>
+                <i class="fas fa-dharmachakra"></i>
+                {{#if roleta.pode_girar}}<b>{{roleta.giros}}</b>{{/if}}
+            </a>
+        {{/if}}{{/if}}
+
+        {{#if provadorEstado}}
+            {{#if (eq provadorEstado "liberado")}}
+                <a class="fab fab-provador fab-provador-on" href="/client/provador" aria-label="Provar corte com IA" title="Provar corte com IA">
+                    <span class="provador-brilho"></span>
+                    <span class="provador-icone"><i class="fas fa-camera"></i><b>+A</b></span>
+                    <span class="provador-dica">Provar corte com IA</span>
+                </a>
+            {{else}}
+                <button type="button" class="fab fab-provador fab-provador-off" id="provador-fab-off" aria-label="Provar corte com IA (indisponível neste salão)">
+                    <span class="provador-icone"><i class="fas fa-camera"></i><b>+A</b></span>
+                </button>
+            {{/if}}
+        {{/if}}
+
+        {{#if slugSalao}}
+            <form method="post" action="/salao/{{slugSalao}}/favorito" class="fab-form">
+                <input type="hidden" name="voltar" value="home">
+                {{#if ehFavorito}}
+                    <input type="hidden" name="acao" value="remover">
+                    <button type="submit" class="fab fab-favorito fab-favorito-ativo" aria-label="Remover dos favoritos" title="Seu salão favorito (clique para remover)">
+                        <i class="fas fa-star"></i>
+                    </button>
+                {{else}}
+                    <input type="hidden" name="acao" value="definir">
+                    <button type="submit" class="fab fab-favorito" aria-label="Definir como salão favorito" title="Definir como salão favorito">
+                        <i class="far fa-star"></i>
+                    </button>
+                {{/if}}
+            </form>
+        {{/if}}
+
+        <a
+            class="fab fab-trocar"
+            href="/trocar-salao"
+            aria-label="Trocar salão"
+        >
+            <i class="fas fa-exchange-alt"></i>
+        </a>
+
+        {{#if urlMapa}}
+
+            <a
+                class="fab fab-mapa"
+                href="{{urlMapa}}"
+                target="_blank"
+                rel="noopener"
+                aria-label="Ver no mapa"
+            >
+                <i class="fas fa-map-marker-alt"></i>
+            </a>
+
+        {{/if}}
+
+        {{#if urlWhatsapp}}
+
+            <a
+                class="fab fab-whatsapp"
+                href="{{urlWhatsapp}}"
+                target="_blank"
+                rel="noopener"
+                aria-label="Chamar no WhatsApp"
+            >
+                <i class="fab fa-whatsapp"></i>
+            </a>
+
+        {{/if}}
+
+    </div>
+
+    {{!-- aviso do provador (salão que não é o favorito) --}}
+    {{#if provadorEstado}}{{#unless (eq provadorEstado "liberado")}}
+    <div class="pv-aviso-fundo" id="pv-aviso-fundo" hidden>
+        <div class="pv-aviso-caixa" role="dialog" aria-labelledby="pv-aviso-titulo">
+            <div class="pv-aviso-icone"><i class="fas fa-camera"></i><b>+A</b></div>
+            {{#if (eq provadorEstado "deslogado")}}
+                <h3 id="pv-aviso-titulo">Entre para provar um corte</h3>
+                <p>Com o provador de IA você vê como fica com cada corte, cor e barba antes de cortar. Entre na sua conta e defina este salão como favorito.</p>
+                <a class="pv-aviso-btn" href="/login">Entrar na conta</a>
+            {{else}}
+                {{#if (eq provadorEstado "outro-favorito")}}
+                    <h3 id="pv-aviso-titulo">Este salão não é o seu favorito</h3>
+                    <p>O provador de IA só funciona no seu <strong>salão favorito</strong>, o que você costuma frequentar. Quer usar no <strong>{{salao.nome}}</strong>? Defina ele como favorito (o favorito atual será trocado).</p>
+                {{else}}
+                    <h3 id="pv-aviso-titulo">Adicione como favorito para usar</h3>
+                    <p>Adicione o <strong>{{salao.nome}}</strong> como seu salão favorito e comece a usar a geração de imagem no salão onde você costuma agendar.</p>
+                {{/if}}
+                <form method="post" action="/salao/{{slugSalao}}/favorito">
+                    <input type="hidden" name="voltar" value="home">
+                    <input type="hidden" name="acao" value="definir">
+                    <button type="submit" class="pv-aviso-btn"><i class="fas fa-star"></i> Definir como salão favorito</button>
+                </form>
+            {{/if}}
+            <button type="button" class="pv-aviso-fechar" id="pv-aviso-fechar">Agora não</button>
+        </div>
+    </div>
+    <script>
+    (function () {
+        var fab = document.getElementById('provador-fab-off');
+        var fundo = document.getElementById('pv-aviso-fundo');
+        if (!fab || !fundo) return;
+        function fechar() { fundo.hidden = true; }
+        fab.addEventListener('click', function () { fundo.hidden = false; });
+        document.getElementById('pv-aviso-fechar').addEventListener('click', fechar);
+        fundo.addEventListener('click', function (e) { if (e.target === fundo) fechar(); });
+    })();
+    </script>
+    {{/unless}}{{/if}}
+
+</div>

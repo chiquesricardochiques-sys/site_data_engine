@@ -1,0 +1,301 @@
+<div class="detalhes" data-nome="{{salao.nome}}" data-whatsapp="{{salao.whatsapp}}" data-site="{{site_url}}">
+
+    <a href="/" class="detalhes-voltar">
+        <i class="fa-solid fa-arrow-left"></i> Voltar aos salões
+    </a>
+
+    <!-- FOTOS -->
+    {{#if salao.fotos.length}}
+        <section class="detalhes-capa g-fotos">
+            <img src="{{salao.fotos.0.url}}" alt="Foto de {{salao.nome}}" class="detalhes-capa-img" id="g-foto-principal">
+        </section>
+
+        <p class="foto-credito-linha" id="g-credito">
+            {{#if salao.fotos.0.credito}}Foto: {{#if salao.fotos.0.credito_url}}<a href="{{salao.fotos.0.credito_url}}" target="_blank" rel="noopener noreferrer">{{salao.fotos.0.credito}}</a>{{else}}{{salao.fotos.0.credito}}{{/if}}{{/if}}
+        </p>
+
+        {{#if salao.fotos.[1]}}
+            <div class="g-minis">
+                {{#each salao.fotos}}
+                    <button type="button" class="g-mini" data-url="{{this.url}}" data-credito="{{this.credito}}" data-credito-url="{{this.credito_url}}" aria-label="Ver foto {{@index}}">
+                        <img src="{{this.url}}" alt="" loading="lazy">
+                    </button>
+                {{/each}}
+            </div>
+        {{/if}}
+    {{/if}}
+
+    <!-- IDENTIDADE -->
+    <section class="detalhes-cabecalho">
+        <span class="selo-google selo-google-fixo"><i class="fa-brands fa-google"></i> Via Google Maps</span>
+        <h1>{{salao.nome}}</h1>
+
+        {{#if salao.endereco}}<p class="detalhes-endereco">{{salao.endereco}}</p>{{/if}}
+
+        <div class="salao-tags">
+            {{#if salao.nota_fmt}}
+                <em class="salao-nota"><i class="fa-solid fa-star"></i> {{salao.nota_fmt}} ({{salao.total_avaliacoes}})</em>
+            {{/if}}
+            {{#if salao.categoria}}<span class="salao-chip">{{salao.categoria}}</span>{{/if}}
+            {{#if salao.maps}}
+                <a class="salao-chip" href="{{salao.maps}}" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-map-location-dot"></i> Google Maps
+                </a>
+            {{/if}}
+            {{#if salao.site}}
+                <a class="salao-chip" href="{{salao.site}}" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-globe"></i> Site
+                </a>
+            {{/if}}
+        </div>
+    </section>
+
+    <!-- AGENDAR -->
+    <section class="detalhes-secao" id="agendar">
+        <h2>Agendar</h2>
+
+        {{#if salao.whatsapp}}
+            <form id="g-form" class="g-form" autocomplete="off" novalidate>
+
+                <p class="g-dica">Escolha o que você quer fazer. Vamos abrir o WhatsApp do salão com a mensagem pronta.</p>
+
+                {{#each categorias}}
+                    <fieldset class="g-cat">
+                        <legend>{{this.nome}}</legend>
+                        <div class="g-opcoes">
+                            {{#each this.servicos}}
+                                <label class="g-opcao">
+                                    <input type="checkbox" name="servico" value="{{this}}">
+                                    <span>{{this}}</span>
+                                </label>
+                            {{/each}}
+                        </div>
+                    </fieldset>
+                {{/each}}
+
+                <div class="g-linha">
+                    <label>Dia
+                        <input type="date" name="data" min="{{data_min}}">
+                    </label>
+                    <label>Horário
+                        <input type="time" name="hora" step="900">
+                    </label>
+                </div>
+
+                <label>Seu nome
+                    <input type="text" name="nome" maxlength="80" placeholder="Como você se chama?">
+                </label>
+
+                <label>Observação (opcional)
+                    <textarea name="descricao" rows="2" maxlength="300" placeholder="Ex.: degradê baixo, quero a Fulana"></textarea>
+                </label>
+
+                <p class="g-erro" id="g-erro" role="alert" hidden></p>
+
+                <div class="g-botoes">
+                    <button type="submit" class="salao-btn salao-btn-agendar" id="g-enviar">
+                        <i class="fa-brands fa-whatsapp"></i> Agendar pelo WhatsApp
+                    </button>
+                    {{#if salao.ligar}}
+                        <a class="salao-btn salao-btn-detalhes" href="tel:{{salao.ligar}}">
+                            <i class="fa-solid fa-phone"></i> Ligar
+                        </a>
+                    {{/if}}
+                </div>
+            </form>
+        {{else}}
+            {{#if salao.ligar}}
+                <p class="g-dica">Este salão não parece ter WhatsApp. Ligue e marque o seu horário.</p>
+                <div class="g-botoes">
+                    <a class="salao-btn salao-btn-agendar" href="tel:{{salao.ligar}}">
+                        <i class="fa-solid fa-phone"></i> Ligar para o salão {{salao.telefone}}
+                    </a>
+                </div>
+            {{else}}
+                <p class="detalhes-vazio">O Google não tem telefone deste salão.{{#if salao.maps}} Veja no <a href="{{salao.maps}}" target="_blank" rel="noopener noreferrer">Google Maps</a>.{{/if}}</p>
+            {{/if}}
+        {{/if}}
+    </section>
+
+    <!-- CONVIDAR SALÃO PARA A PLATAFORMA -->
+    <section class="detalhes-secao convite" id="convidar"
+             data-plataforma="{{convite.plataforma}}" data-site="{{convite.site}}" data-contato="{{convite.contato}}"
+             data-whatsapp="{{salao.whatsapp}}" data-salao="{{salao.nome}}">
+        <h2><i class="fa-solid fa-handshake"></i> Convidar este salão</h2>
+        <p class="g-dica">Este salão ainda não está na plataforma <strong>{{convite.plataforma}}</strong>. Convide: você manda uma mensagem pronta explicando como entrar, e quando ele entrar você agenda direto pelo site.</p>
+
+        <label class="convite-nome">Seu nome
+            <input type="text" id="convite-nome" maxlength="60" value="{{convite.meuNome}}" placeholder="Como você se chama?">
+        </label>
+
+        <details class="convite-previa">
+            <summary>Ver a mensagem</summary>
+            <pre id="convite-texto"></pre>
+        </details>
+
+        <div class="g-botoes">
+            {{#if salao.whatsapp}}
+                <a class="salao-btn salao-btn-agendar" id="convite-wpp" href="#" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i> Convidar pelo WhatsApp
+                </a>
+            {{/if}}
+            <button type="button" class="salao-btn salao-btn-detalhes" id="convite-copiar">
+                <i class="fa-regular fa-copy"></i> Copiar convite
+            </button>
+        </div>
+        <p class="g-dica" id="convite-ok" hidden>Convite copiado!</p>
+    </section>
+
+    <script>
+    (function () {
+        var raiz = document.getElementById('convidar');
+        if (!raiz) return;
+        var d = raiz.dataset;
+        var campo = document.getElementById('convite-nome');
+        var pre = document.getElementById('convite-texto');
+        var wpp = document.getElementById('convite-wpp');
+
+        function texto() {
+            var quem = campo.value.trim() || 'um cliente';
+            var l = [];
+            l.push('Olá! Tudo bem? Sou ' + quem + ' e encontrei o ' + d.salao + ' pelo Google Maps.');
+            l.push('');
+            l.push('Eu gostaria de agendar com vocês pela plataforma ' + d.plataforma + ', e queria convidar o salão para entrar nela.');
+            l.push('');
+            l.push('Com a ' + d.plataforma + ' o salão recebe:');
+            l.push('- agendamento online: o cliente escolhe serviço, profissional e horário pelo site;');
+            l.push('- página própria do salão, com serviços, fotos, horários e redes sociais;');
+            l.push('- planos de assinatura e promoções para os clientes;');
+            l.push('- provador de corte com IA, para o cliente ver como fica antes de cortar.');
+            l.push('');
+            l.push('Conheça: ' + d.site);
+            if (d.contato) l.push('Para cadastrar o salão, fale com a ' + d.plataforma + ': ' + d.contato);
+            return l.join('\n');
+        }
+
+        function atualizar() {
+            var t = texto();
+            pre.textContent = t;
+            if (wpp) wpp.href = 'https://wa.me/' + d.whatsapp + '?text=' + encodeURIComponent(t);
+        }
+        campo.addEventListener('input', atualizar);
+        atualizar();
+
+        document.getElementById('convite-copiar').addEventListener('click', function () {
+            var ok = document.getElementById('convite-ok');
+            function mostrar() { ok.hidden = false; setTimeout(function () { ok.hidden = true; }, 2500); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto()).then(mostrar, function () { window.prompt('Copie o convite:', texto()); });
+            } else {
+                window.prompt('Copie o convite:', texto());
+            }
+        });
+    })();
+    </script>
+
+    <!-- HORÁRIOS -->
+    {{#if salao.horarios.length}}
+        <section class="detalhes-secao">
+            <h2>Horário de funcionamento</h2>
+            <ul class="detalhes-horarios">
+                {{#each salao.horarios}}
+                    <li><span>{{this}}</span></li>
+                {{/each}}
+            </ul>
+        </section>
+    {{/if}}
+
+    <p class="saloes-atribuicao">Dados e fotos: Google Maps. O horário combinado é com o salão, pelo WhatsApp ou telefone.</p>
+</div>
+
+<script>
+(function () {
+    var raiz = document.querySelector('.detalhes');
+    var nomeSalao = raiz.dataset.nome;
+    var whatsapp = raiz.dataset.whatsapp;
+    var siteUrl = raiz.dataset.site;
+    var form = document.getElementById('g-form');
+
+    // trocar a foto principal
+    var principal = document.getElementById('g-foto-principal');
+    var credito = document.getElementById('g-credito');
+
+    document.querySelectorAll('.g-mini').forEach(function (b) {
+        b.addEventListener('click', function () {
+            if (principal) principal.src = b.dataset.url;
+            if (credito) {
+                credito.textContent = '';
+                if (b.dataset.credito) {
+                    credito.appendChild(document.createTextNode('Foto: '));
+                    if (/^https?:\/\//i.test(b.dataset.creditoUrl || '')) {
+                        var a = document.createElement('a');
+                        a.href = b.dataset.creditoUrl;
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                        a.textContent = b.dataset.credito;
+                        credito.appendChild(a);
+                    } else {
+                        credito.appendChild(document.createTextNode(b.dataset.credito));
+                    }
+                }
+            }
+        });
+    });
+
+    if (!form) return;
+
+    var DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+
+    function quando(data, hora) {
+        var p = data.split('-').map(Number);
+        var d = new Date(p[0], p[1] - 1, p[2]);
+        return DIAS[d.getDay()] + ' ' + String(p[2]).padStart(2, '0') + '/' + String(p[1]).padStart(2, '0') + ' às ' + hora;
+    }
+
+    function mostrarErro(msg) {
+        var e = document.getElementById('g-erro');
+        e.textContent = msg;
+        e.hidden = !msg;
+    }
+
+    form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+
+        var servicos = Array.prototype.map.call(
+            form.querySelectorAll('input[name=servico]:checked'),
+            function (i) { return i.value; }
+        );
+
+        var data = form.data.value;
+        var hora = form.hora.value;
+        var nome = form.nome.value.trim();
+        var obs = form.descricao.value.trim();
+
+        if (!servicos.length) return mostrarErro('Escolha pelo menos um serviço.');
+        if (!data || !hora) return mostrarErro('Escolha o dia e o horário.');
+        if (new Date(data + 'T' + hora) < new Date()) return mostrarErro('Esse horário já passou.');
+        if (nome.length < 2) return mostrarErro('Diga seu nome para o salão saber quem é.');
+
+        mostrarErro('');
+
+        var linhas = [
+            'Olá! Conheci o salão *' + nomeSalao + '* pela plataforma Corte Rápido e quero fazer o meu primeiro agendamento com vocês.',
+            '',
+            'Nome: ' + nome,
+            'Serviço: ' + servicos.join(', '),
+            'Quando: ' + quando(data, hora)
+        ];
+
+        if (obs) linhas.push('Observação: ' + obs);
+
+        linhas.push('', 'Esse horário está disponível? Se não, qual outro vocês têm?');
+        linhas.push('', 'Conheça a plataforma Corte Rápido: ' + siteUrl);
+
+        window.open(
+            'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(linhas.join('\n')),
+            '_blank',
+            'noopener'
+        );
+    });
+})();
+</script>

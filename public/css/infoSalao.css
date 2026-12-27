@@ -1,0 +1,241 @@
+/* ============================================================
+   INFORMAÇÕES DO SALÃO (home e página do salão)
+   Sobre, horário, redes e políticas — só aparece o que existe.
+   Partial: views/partials/client/info-salao.handlebars
+   Lógica (abrir/fechar e entrada ao rolar): js/salaoUi.js
+   Cores neutras (cinza com transparência) para servir nas duas telas.
+   ============================================================ */
+
+.info-salao {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-bloco {
+    padding: 16px;
+    border: 1px solid rgba(128, 128, 128, .22);
+    border-radius: 18px;
+    background: rgba(128, 128, 128, .06);
+}
+
+/* entrada suave ao rolar (só quando o JS está ativo) */
+.js .info-bloco[data-rev] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.js .info-bloco[data-rev].rev-ok {
+    opacity: 1;
+    transform: none;
+}
+
+.info-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .85;
+}
+
+.info-titulo i {
+    color: var(--t-acento-texto, #FFC107);
+    font-size: .9rem;
+}
+
+.info-lead {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.info-texto {
+    margin: 0;
+    line-height: 1.65;
+    opacity: .8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- redes: ícones redondos ---------- */
+
+.info-redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.info-redes li {
+    animation: info-pop .5s cubic-bezier(.2, .9, .3, 1.2) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+
+@keyframes info-pop {
+    from { opacity: 0; transform: scale(.7) translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.info-rede {
+    --cor: var(--t-acento, #FFC107);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 76px;
+    text-decoration: none;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.info-rede-ico {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(128, 128, 128, .28);
+    background: rgba(128, 128, 128, .08);
+    font-size: 1.15rem;
+    transition: transform .25s cubic-bezier(.2, .9, .3, 1.3), border-color .25s, background .25s, box-shadow .25s;
+}
+
+.info-rede-ico i { color: var(--cor); transition: transform .25s; }
+
+.info-rede-nome {
+    max-width: 100%;
+    font-size: .68rem;
+    font-weight: 600;
+    text-align: center;
+    opacity: .7;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: opacity .2s;
+}
+
+.info-rede:hover .info-rede-ico,
+.info-rede:focus-visible .info-rede-ico {
+    transform: translateY(-4px);
+    border-color: var(--cor);
+    background: rgba(128, 128, 128, .14);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .25);
+}
+
+.info-rede:hover .info-rede-ico i { transform: scale(1.12); }
+.info-rede:hover .info-rede-nome { opacity: 1; }
+.info-rede:active .info-rede-ico { transform: scale(.92); }
+
+.info-rede.rede-instagram   { --cor: #e1306c; }
+.info-rede.rede-facebook    { --cor: #1877f2; }
+.info-rede.rede-youtube     { --cor: #ff0000; }
+.info-rede.rede-whatsapp    { --cor: #25d366; }
+.info-rede.rede-tiktok      { --cor: #25f4ee; }
+.info-rede.rede-google_maps { --cor: #ea4335; }
+.info-rede.rede-site        { --cor: var(--t-acento, #FFC107); }
+.info-rede.rede-email       { --cor: var(--t-acento, #FFC107); }
+
+/* ---------- políticas: blocos que abrem e fecham ---------- */
+
+.pol {
+    border-radius: 14px;
+    border: 1px solid rgba(128, 128, 128, .2);
+    background: rgba(128, 128, 128, .05);
+    transition: border-color .3s, background .3s;
+}
+
+.pol + .pol { margin-top: 8px; }
+
+.pol.pol-aberta {
+    border-color: rgba(var(--t-acento-rgb, 255, 193, 7), 0.45);
+    background: rgba(var(--t-acento-rgb, 255, 193, 7), 0.05);
+}
+
+.pol-cab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 14px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    font-size: .92rem;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pol-ico {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: rgba(var(--t-acento-rgb, 255, 193, 7), 0.12);
+    color: var(--t-acento-texto, #FFC107);
+    font-size: .85rem;
+}
+
+.pol-tit { flex: 1; }
+
+.pol-seta {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    margin-right: 4px;
+    border-right: 2px solid var(--t-acento, #FFC107);
+    border-bottom: 2px solid var(--t-acento, #FFC107);
+    transform: rotate(45deg) translate(-2px, -2px);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+.pol-aberta .pol-seta { transform: rotate(225deg) translate(-2px, -2px); }
+
+/* altura animada sem medir nada: a linha vai de 0fr a 1fr */
+.js .pol-painel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .4s cubic-bezier(.2, .8, .2, 1);
+}
+
+.js .pol-aberta .pol-painel { grid-template-rows: 1fr; }
+
+.pol-int { overflow: hidden; }
+
+.js .pol-int { opacity: 0; transition: opacity .3s ease; }
+.js .pol-aberta .pol-int { opacity: 1; transition-delay: .1s; }
+
+.pol-int p {
+    margin: 0;
+    padding: 0 16px 16px 58px;
+    line-height: 1.65;
+    font-size: .9rem;
+    opacity: .85;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.pol-cab:focus-visible,
+.info-rede:focus-visible { outline: 2px solid var(--t-acento, #FFC107); outline-offset: 3px; border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .info-redes li { animation: none; }
+    .js .info-bloco[data-rev],
+    .js .pol-painel,
+    .js .pol-int,
+    .pol-seta,
+    .info-rede-ico { transition: none; }
+}

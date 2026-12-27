@@ -1,0 +1,749 @@
+<style>
+    .no-hours-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin: 12px 0 18px;
+        padding: 16px;
+        border: 1px solid #d8e4f0;
+        border-radius: 12px;
+        background: #f3f8fc;
+        color: #243447;
+    }
+    .no-hours-card[hidden] {
+        display: none !important;
+    }
+    .no-hours-icon {
+        flex: 0 0 auto;
+        font-size: 22px;
+        line-height: 1.2;
+    }
+    .no-hours-content strong {
+        display: block;
+        margin-bottom: 4px;
+    }
+    .no-hours-content p {
+        margin: 0;
+        line-height: 1.45;
+        color: var(--t-texto-suave, #526273);
+    }
+
+/* Escolha entre horário e só o dia */
+.schedule-page .modo-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.schedule-page .modo-opcao {
+    display: flex; flex-direction: column; gap: 2px; text-align: left;
+    padding: 12px 14px; border-radius: 14px; cursor: pointer;
+    border: 1px solid var(--t-borda, #3a3f45); background: var(--t-card2, #26292d); color: var(--t-texto, #fff);
+    transition: border-color .2s, background .2s;
+}
+.schedule-page .modo-opcao small { color: var(--t-texto-suave, #9aa0a6); font-size: .75rem; }
+.schedule-page .modo-opcao.ativo { border-color: var(--t-acento, #ffc107); background: rgba(var(--t-acento-rgb, 255, 193, 7), .12); }
+</style>
+
+<div class="app-content schedule-page">
+
+    <!-- Avisos (erro/sucesso vindos do servidor) -->
+    {{#if error}}
+        <div class="alert alert-error">{{error}}</div>
+    {{/if}}
+    {{#if success}}
+        <div class="alert alert-success">{{success}}</div>
+    {{/if}}
+    <div class="alert alert-error" id="erroCliente" hidden></div>
+
+    <form id="formAgendamento" action="/client/schedule" method="POST">
+
+        <input type="hidden" name="profissional_id" id="profissionalInput" value="{{selectedProfissional}}">
+        <input type="hidden" name="data" id="dataInput" value="{{selectedData}}">
+        <input type="hidden" name="hora" id="horaInput" value="{{selectedHora}}">
+        <input type="hidden" name="modo_horario" id="modoInput" value="{{#if modoDia}}dia{{else}}horario{{/if}}">
+
+        <!-- ================= PROFISSIONAL ================= -->
+        <section class="sel-section">
+            <h3 class="sel-title">Profissional</h3>
+
+            <div class="h-scroll" id="profissionaisScroll">
+                {{#each profissionais}}
+                    <button type="button"
+                            class="pro-card {{#if this.selecionado}}selected{{/if}}"
+                            data-id="{{this.id}}"
+                            data-nome="{{this.nome}}"
+                            data-escolhe="{{#if this.cliente_escolhe_horario}}1{{else}}0{{/if}}">
+
+                        {{#if this.foto_url}}
+                            <img class="pro-img" src="{{this.foto_url}}" alt="{{this.nome}}" loading="lazy">
+                        {{else}}
+                            <span class="no-photo">Sem foto</span>
+                        {{/if}}
+
+                        <span class="name-pill">
+                            <span class="name-text">{{this.nome}}</span>
+                        </span>
+                    </button>
+                {{/each}}
+            </div>
+        </section>
+
+        <!-- ================= DATA ================= -->
+        <section class="sel-section">
+            <h3 class="sel-title">Data</h3>
+            <div class="h-scroll dates-scroll" id="datesScroll">
+                <!-- gerado via JS -->
+            </div>
+        </section>
+
+        <!-- ================= ESCOLHA: HORÁRIO OU SÓ O DIA (se o profissional permitir) ================= -->
+        <section class="sel-section modo-horario" id="modoSecao" hidden>
+            <h3 class="sel-title">Como prefere ser atendido?</h3>
+            <div class="modo-opcoes" role="radiogroup" aria-label="Como prefere ser atendido">
+                <button type="button" class="modo-opcao" data-modo="horario" role="radio" aria-checked="true">
+                    <strong>Escolher horário</strong>
+                    <small>Marco uma hora exata</small>
+                </button>
+                <button type="button" class="modo-opcao" data-modo="dia" role="radio" aria-checked="false">
+                    <strong>Só o dia</strong>
+                    <small>Sem horário marcado</small>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= HORÁRIO ================= -->
+        <section class="sel-section hours-section" id="horariosSection" {{#if semHorarios}}hidden{{/if}}>
+            <h3 class="sel-title hours-title">Horário</h3>
+
+            <div class="hours-grid" id="horariosGrid">
+                {{#each horariosDisponiveis}}
+                    <div class="hour-card {{#if this.selecionado}}selected{{/if}} {{#unless this.disponivel}}disabled {{this.motivo}}{{/unless}}"
+                         data-hora="{{this.hora}}"
+                         {{#unless this.disponivel}}title="Horário indisponível"{{/unless}}>{{this.hora}}</div>
+                {{else}}
+                    <p class="empty-text">Nenhum horário disponível.</p>
+                {{/each}}
+            </div>
+        </section>
+
+        <!-- AVISO: PROFISSIONAL SEM GRADE DE HORÁRIOS -->
+        <div class="no-hours-card"
+             id="semHorariosAviso"
+             role="status"
+             aria-live="polite"
+             {{#unless semHorarios}}hidden{{/unless}}>
+            <span class="no-hours-icon" aria-hidden="true">ℹ️</span>
+            <div class="no-hours-content">
+                <strong>Atendimento sem horário marcado</strong>
+                <p>Este profissional não utiliza grade de horários. Selecione o dia e os serviços desejados.</p>
+            </div>
+        </div>
+
+        <!-- ================= SERVIÇOS ================= -->
+        <section class="sel-section">
+            <h3 class="sel-title">Serviços</h3>
+
+            <div class="h-scroll" id="servicosScroll">
+                {{#each servicos}}
+                    <label class="svc-card{{#if this.em_promocao}} svc-promo{{/if}}"
+                           data-nome="{{this.nome}}"
+                           data-duracao="{{this.duracao_minutos}}"
+                           data-preco="{{this.preco}}">
+
+                        <input class="svc-input"
+                               type="checkbox"
+                               name="servico_id"
+                               value="{{this.id}}"
+                               {{#if this.selecionado}}checked{{/if}}>
+
+                        <span class="svc-face">
+                            {{#if this.foto_url}}
+                                <img class="pro-img" src="{{this.foto_url}}" alt="{{this.nome}}" loading="lazy">
+                            {{else}}
+                                <span class="no-photo">Sem foto</span>
+                            {{/if}}
+
+                            {{#if this.em_promocao}}
+                                <span class="promo-badge">-{{this.promo_pct_fmt}}%</span>
+                            {{/if}}
+
+                            <span class="name-pill">
+                                <span class="name-text">{{this.nome}}</span>
+                                <span class="dur-text">{{this.duracao_minutos}} min</span>
+                                {{#if this.em_promocao}}
+                                    <span class="promo-precos"><s>R$ {{this.preco_original_fmt}}</s> R$ {{this.preco_fmt}}</span>
+                                {{/if}}
+                            </span>
+
+                            <span class="check-badge">✓</span>
+                        </span>
+                    </label>
+                {{/each}}
+            </div>
+        </section>
+
+        <!-- ================= PLANO DE ASSINATURA ================= -->
+        {{#if planoInfo}}
+        <section class="notes-section plano-agendar">
+            {{#if (eq planoInfo.modo "usar")}}
+                <label class="plano-agendar-usar">
+                    <input type="checkbox" name="usar_plano" id="usarPlano" value="on" {{#if usarPlano}}checked{{/if}}
+                           data-ids="{{planoInfo.idsJson}}">
+                    <span>
+                        <strong>Usar meu plano</strong>
+                        <small>{{planoInfo.plano_nome}} · restam {{planoInfo.restantes}} de {{planoInfo.total}} atendimentos neste mês</small>
+                    </span>
+                </label>
+            {{/if}}
+            {{#if (eq planoInfo.modo "aviso")}}
+                <p class="plano-agendar-aviso">{{planoInfo.texto}}</p>
+            {{/if}}
+            {{#if (eq planoInfo.modo "assinar")}}
+                <a class="plano-agendar-assinar" href="{{planoInfo.link}}">
+                    <strong>Assinar um plano</strong>
+                    <small>Economize com atendimentos mensais neste salão</small>
+                </a>
+            {{/if}}
+        </section>
+        {{/if}}
+
+        <!-- ================= PRÊMIOS DA ROLETA / PRIMEIRO AGENDAMENTO ================= -->
+        {{#if beneficios}}
+        <section class="notes-section premio-agendar" id="beneficios">
+            {{#if beneficios.primeiro}}
+                <div class="premio-primeiro" id="primeiroInfo" data-pct="{{beneficios.primeiro.pct}}">
+                    <i class="fas fa-gift" aria-hidden="true"></i>
+                    <span>
+                        <strong>{{beneficios.primeiro.texto}}</strong>
+                        <small>Aplicado automaticamente neste agendamento.</small>
+                    </span>
+                </div>
+            {{/if}}
+
+            {{#if beneficios.premios.length}}
+                <h3 class="notes-title">Prêmios da roleta</h3>
+
+                <label class="premio-opcao">
+                    <input type="radio" name="premio_id" value="0" {{#unless beneficios.temMarcado}}checked{{/unless}}>
+                    <span><strong>Não usar prêmio agora</strong></span>
+                </label>
+
+                {{#each beneficios.premios}}
+                    <label class="premio-opcao premio-opcao-ouro">
+                        <input type="radio" name="premio_id" value="{{this.id}}"
+                               data-tipo="{{this.tipo}}"
+                               data-pct="{{this.percentual}}"
+                               data-servico="{{this.servico_id}}"
+                               data-servico-nome="{{this.servico_nome}}"
+                               {{#if this.marcado}}checked{{/if}}>
+                        <span>
+                            <strong>{{this.nome}}</strong>
+                            <small>{{this.descricao}}{{#if this.validade_fmt}} · vale até {{this.validade_fmt}}{{/if}}</small>
+                        </span>
+                    </label>
+                {{/each}}
+            {{/if}}
+        </section>
+        {{/if}}
+
+        <!-- ================= OBSERVAÇÕES ================= -->
+        <section class="notes-section">
+            <h3 class="notes-title">Observações</h3>
+            <textarea name="observacoes"
+                      class="notes-input"
+                      rows="3"
+                      placeholder="Ex: Prefiro sala climatizada, se possível.">{{observacoes}}</textarea>
+        </section>
+
+        <!-- ================= POLÍTICA DE AGENDAMENTO ================= -->
+        {{#if textos.politica_agendamento}}
+        <section class="notes-section politica-box">
+            <h3 class="notes-title">Política de agendamento</h3>
+            <p class="politica-texto">{{textos.politica_agendamento}}</p>
+        </section>
+        {{/if}}
+
+        <!-- ================= RESUMO + CONFIRMAR ================= -->
+        <div class="footer-summary">
+            <div class="summary-box">
+                <p class="summary-text" id="summaryText">
+                    Toque nos serviços desejados para começar.
+                </p>
+            </div>
+
+            <button type="submit" class="confirm-btn" id="confirmBtn">
+                {{#if logado}}Confirmar{{else}}Entrar e confirmar{{/if}}
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+(function () {
+    const form = document.getElementById('formAgendamento');
+    const profissionalInput = document.getElementById('profissionalInput');
+    const dataInput = document.getElementById('dataInput');
+    const horaInput = document.getElementById('horaInput');
+    const profissionaisScroll = document.getElementById('profissionaisScroll');
+    const datesScroll = document.getElementById('datesScroll');
+    const horariosSection = document.getElementById('horariosSection');
+    const horariosGrid = document.getElementById('horariosGrid');
+    const semHorariosAviso = document.getElementById('semHorariosAviso');
+    const servicosScroll = document.getElementById('servicosScroll');
+    const summaryText = document.getElementById('summaryText');
+    const erroCliente = document.getElementById('erroCliente');
+    const confirmBtn = document.getElementById('confirmBtn');
+
+    const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+
+    // "hoje" vem do servidor (horário de Brasília), não do relógio do aparelho
+    const HOJE = '{{currentDate}}';
+
+    const LOGADO = {{#if logado}}true{{else}}false{{/if}};
+
+    let usaHorarios = {{#if semHorarios}}false{{else}}true{{/if}};
+    // gradeReal: o profissional trabalha com grade. usaHorarios: este agendamento vai ter hora
+    // (é falso também quando o cliente escolhe "só o dia", nos profissionais que deixam).
+    let gradeReal = usaHorarios;
+    let modoDia = {{#if modoDia}}true{{else}}false{{/if}};
+    let ultimosHorarios = [];
+    let ultimaBusca = 0;
+
+    const modoSecao = document.getElementById('modoSecao');
+    const modoInput = document.getElementById('modoInput');
+
+    function aplicarModo() {
+        const card = profissionaisScroll.querySelector('.pro-card.selected');
+        const podeEscolher = gradeReal && !!card && card.dataset.escolhe === '1';
+        modoSecao.hidden = !podeEscolher;
+        if (!podeEscolher) modoDia = false;
+        usaHorarios = gradeReal && !modoDia;
+        modoInput.value = modoDia ? 'dia' : 'horario';
+        modoSecao.querySelectorAll('.modo-opcao').forEach(function (b) {
+            const ativo = (b.dataset.modo === 'dia') === modoDia;
+            b.classList.toggle('ativo', ativo);
+            b.setAttribute('aria-checked', ativo ? 'true' : 'false');
+        });
+        horariosSection.hidden = !usaHorarios;
+        if (gradeReal) semHorariosAviso.hidden = true;
+        if (!usaHorarios) {
+            horaInput.value = '00:00:00';
+        } else if (horaInput.value === '00:00:00') {
+            horaInput.value = '';
+        }
+    }
+
+
+    // ---------- avisos ----------
+
+    function mostrarErro(mensagem) {
+        erroCliente.textContent = mensagem;
+        erroCliente.hidden = false;
+        erroCliente.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function limparErro() {
+        erroCliente.hidden = true;
+    }
+
+    // ---------- datas ----------
+
+    function paraISO(d) {
+        const mes = String(d.getMonth() + 1).padStart(2, '0');
+        const dia = String(d.getDate()).padStart(2, '0');
+        return `${d.getFullYear()}-${mes}-${dia}`;
+    }
+
+    function dataDeISO(iso) {
+        return new Date(iso + 'T00:00:00');
+    }
+
+    function gerarDatas(diasNoFuturo = 14) {
+        datesScroll.innerHTML = '';
+
+        const base = HOJE ? dataDeISO(HOJE) : new Date();
+        const selecionada = dataInput.value || paraISO(base);
+        dataInput.value = selecionada;
+
+        for (let i = 0; i < diasNoFuturo; i++) {
+            const d = new Date(base);
+            d.setDate(base.getDate() + i);
+            const iso = paraISO(d);
+
+            const pilula = document.createElement('button');
+            pilula.type = 'button';
+            pilula.className = 'date-card' + (iso === selecionada ? ' selected' : '');
+            pilula.dataset.data = iso;
+            pilula.innerHTML =
+                '<span class="date-month">' + meses[d.getMonth()] + '</span>' +
+                '<span class="date-day">' + d.getDate() + '</span>';
+
+            pilula.addEventListener('click', () => selecionarData(iso));
+            datesScroll.appendChild(pilula);
+        }
+    }
+
+    async function selecionarData(iso) {
+        dataInput.value = iso;
+        [...datesScroll.children].forEach(c =>
+            c.classList.toggle('selected', c.dataset.data === iso)
+        );
+        await carregarHorarios();
+    }
+
+    // ---------- profissional & serviços ----------
+
+    profissionaisScroll.addEventListener('click', async (e) => {
+        const card = e.target.closest('.pro-card');
+        if (!card) return;
+
+        profissionalInput.value = card.dataset.id;
+        [...profissionaisScroll.querySelectorAll('.pro-card')]
+            .forEach(c => c.classList.toggle('selected', c === card));
+
+        // 1. Busca e atualiza os serviços exclusivos do profissional selecionado
+        await carregarServicosDoProfissional(card.dataset.id);
+
+        // 2. Atualiza os horários disponíveis para a data e o novo profissional
+        await carregarHorarios();
+    });
+
+    async function carregarServicosDoProfissional(profissionalId) {
+        try {
+            const res = await fetch('/client/schedule/servicos', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ profissional_id: profissionalId })
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const json = await res.json();
+
+            if (json.success && json.servicos) {
+                renderizarServicos(json.servicos);
+            }
+        } catch (err) {
+            console.error('Erro ao carregar serviços do profissional:', err);
+        }
+    }
+
+    function renderizarServicos(servicos) {
+        servicosScroll.innerHTML = '';
+        if (!servicos.length) {
+            servicosScroll.innerHTML = '<p class="empty-text">Nenhum serviço disponível para este profissional.</p>';
+            atualizarResumo();
+            return;
+        }
+
+        servicos.forEach(servico => {
+            const label = document.createElement('label');
+            label.className = 'svc-card' + (servico.em_promocao ? ' svc-promo' : '');
+            label.dataset.nome = servico.nome;
+            label.dataset.duracao = servico.duracao_minutos;
+            label.dataset.preco = servico.preco;
+
+            const fotoHtml = servico.foto_url
+                ? `<img class="pro-img" src="${servico.foto_url}" alt="${servico.nome}" loading="lazy">`
+                : `<span class="no-photo">Sem foto</span>`;
+
+            label.innerHTML = `
+                <input class="svc-input"
+                       type="checkbox"
+                       name="servico_id"
+                       value="${servico.id}">
+                <span class="svc-face">
+                    ${fotoHtml}
+                    ${servico.em_promocao ? `<span class="promo-badge">-${servico.promo_pct_fmt}%</span>` : ''}
+                    <span class="name-pill">
+                        <span class="name-text">${servico.nome}</span>
+                        <span class="dur-text">${servico.duracao_minutos} min</span>
+                        ${servico.em_promocao ? `<span class="promo-precos"><s>R$ ${servico.preco_original_fmt}</s> R$ ${servico.preco_fmt}</span>` : ''}
+                    </span>
+                    <span class="check-badge">✓</span>
+                </span>
+            `;
+            servicosScroll.appendChild(label);
+        });
+
+        atualizarResumo();
+    }
+
+    // ---------- horários ----------
+
+    function mensagemNaGrade(texto) {
+        horariosGrid.innerHTML = '';
+        const p = document.createElement('p');
+        p.className = 'empty-text';
+        p.textContent = texto;
+        horariosGrid.appendChild(p);
+    }
+
+    function desenharHorarios(horarios) {
+        horariosSection.hidden = !usaHorarios;
+        semHorariosAviso.hidden = usaHorarios || gradeReal;
+        horariosGrid.innerHTML = '';
+
+        // Sem grade de horários, usamos meia-noite como marcador interno.
+        // O cliente continua escolhendo a data e os serviços normalmente.
+        if (!usaHorarios) {
+            horaInput.value = '00:00:00';
+            return;
+        }
+
+        // Para quem usa grade, a hora só é preenchida após escolher um card.
+        if (horaInput.value === '00:00:00') {
+            horaInput.value = '';
+        }
+
+        if (!horarios.length) {
+            mensagemNaGrade('Nenhum horário disponível.');
+            return;
+        }
+
+        horarios.forEach(h => {
+            const card = document.createElement('div');
+            card.className = 'hour-card' +
+                (h.disponivel ? '' : ' disabled ' + (h.motivo || 'agendado'));
+            card.dataset.hora = h.hora;
+            card.textContent = h.hora;
+            if (!h.disponivel) card.title = 'Horário indisponível';
+            horariosGrid.appendChild(card);
+        });
+    }
+
+    async function carregarHorarios() {
+        const busca = ++ultimaBusca; // ignora respostas antigas (cliques rápidos)
+
+        // Evita enviar um horário antigo enquanto a configuração do profissional
+        // selecionado ainda está sendo consultada.
+        horaInput.value = '';
+        limparErro();
+        atualizarResumo();
+
+        if (usaHorarios) {
+            mensagemNaGrade('Carregando...');
+        }
+
+        try {
+            const params = new URLSearchParams({
+                profissional_id: profissionalInput.value,
+                data: dataInput.value
+            });
+
+            const res = await fetch('/client/ajax/horarios?' + params);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+
+            const json = await res.json();
+            if (busca !== ultimaBusca) return;
+
+            gradeReal = Number(json.usa_horarios) !== 0;
+            ultimosHorarios = json.horarios || [];
+            aplicarModo();
+            desenharHorarios(ultimosHorarios);
+            atualizarResumo();
+
+        } catch (err) {
+            if (busca !== ultimaBusca) return;
+            horariosSection.hidden = false;
+            semHorariosAviso.hidden = true;
+            mensagemNaGrade('Erro ao carregar horários.');
+            horaInput.value = '';
+            console.error('Erro ao carregar horários:', err);
+        }
+    }
+
+    modoSecao.addEventListener('click', (e) => {
+        const b = e.target.closest('.modo-opcao');
+        if (!b) return;
+        modoDia = b.dataset.modo === 'dia';
+        horaInput.value = '';
+        aplicarModo();
+        desenharHorarios(ultimosHorarios);
+        limparErro();
+        atualizarResumo();
+    });
+
+    horariosGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('.hour-card');
+        if (!card || card.classList.contains('disabled')) return;
+
+        horaInput.value = card.dataset.hora;
+        [...horariosGrid.querySelectorAll('.hour-card')]
+            .forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+
+        limparErro();
+        atualizarResumo();
+    });
+
+    // ---------- resumo ----------
+
+    // Atualiza o texto do resumo e faz uma piscada suave quando ele muda
+    function definirResumo(texto) {
+        if (summaryText.textContent === texto) return;
+
+        summaryText.textContent = texto;
+        summaryText.classList.remove('flash');
+        void summaryText.offsetWidth; // reinicia a animação
+        summaryText.classList.add('flash');
+    }
+
+    // Benefício que vale agora: prêmio escolhido ou desconto do primeiro agendamento.
+    // É só uma prévia: quem confirma o preço é o servidor.
+    function beneficioAtual() {
+        const plano = document.getElementById('usarPlano');
+        if (plano && plano.checked) return null;
+
+        const premio = document.querySelector('input[name="premio_id"]:checked');
+        if (premio && Number(premio.value) > 0) {
+            return {
+                origem: 'premio',
+                pct: premio.dataset.tipo === 'gratis' ? 100 : (Number(premio.dataset.pct) || 0),
+                servico: Number(premio.dataset.servico) || 0
+            };
+        }
+
+        const primeiro = document.getElementById('primeiroInfo');
+        if (primeiro) {
+            return { origem: 'primeiro', pct: Number(primeiro.dataset.pct) || 0, servico: 0 };
+        }
+
+        return null;
+    }
+
+    function atualizarResumo() {
+        const marcados = [...document.querySelectorAll('.svc-input:checked')]
+            .map(cb => cb.closest('.svc-card'));
+
+        if (!marcados.length) {
+            definirResumo('Toque nos serviços desejados para começar.');
+            return;
+        }
+
+        const duracaoTotal = marcados.reduce((acc, c) => acc + Number(c.dataset.duracao), 0);
+
+        const beneficio = beneficioAtual();
+        let aplicou = false;
+
+        const precoTotal = marcados.reduce((acc, c) => {
+            const preco = Number(c.dataset.preco);
+            const id = Number(c.querySelector('.svc-input').value);
+
+            if (beneficio && beneficio.pct > 0 && (!beneficio.servico || beneficio.servico === id)) {
+                aplicou = true;
+                return acc + Math.round(preco * (1 - beneficio.pct / 100) * 100) / 100;
+            }
+
+            return acc + preco;
+        }, 0);
+
+        const proSelecionado = profissionaisScroll.querySelector('.pro-card.selected');
+        const nomePro = proSelecionado ? proSelecionado.dataset.nome : '';
+
+        const dataTexto = dataInput.value.split('-').reverse().join('/');
+        const hora = horaInput.value;
+
+        const infoHorario = usaHorarios
+            ? (hora ? ' às ' + hora : '')
+            : (gradeReal ? ' (só o dia, sem horário)' : ' (Horário flexível)');
+
+        definirResumo(
+            (nomePro ? 'Com ' + nomePro : '') +
+            ' • ' + dataTexto + infoHorario +
+            ' • ' + duracaoTotal + 'min' +
+            ' • R$ ' + precoTotal.toFixed(2).replace('.', ',') +
+            (aplicou ? (beneficio.origem === 'premio' ? ' (com prêmio)' : ' (1º agendamento)') : '')
+        );
+    }
+
+    // Delegação de eventos no formulário para tratar os checkboxes gerados dinamicamente
+    form.addEventListener('change', (e) => {
+        if (e.target.classList.contains('svc-input')) {
+            limparErro();
+            atualizarResumo();
+        }
+
+        // prêmio ou plano mudou: recalcula a prévia do preço
+        if (e.target.name === 'premio_id' || e.target.id === 'usarPlano') {
+            limparErro();
+            atualizarResumo();
+        }
+    });
+
+    // ---------- envio ----------
+
+    form.addEventListener('submit', (e) => {
+        limparErro();
+
+        if (!profissionalInput.value) {
+            e.preventDefault();
+            mostrarErro('Selecione um profissional.');
+            return;
+        }
+
+        if (!document.querySelector('.svc-input:checked')) {
+            e.preventDefault();
+            mostrarErro('Selecione pelo menos um serviço.');
+            return;
+        }
+
+        if (usaHorarios && !horaInput.value) {
+            e.preventDefault();
+            mostrarErro('Selecione um horário.');
+            return;
+        }
+
+        // Usar o plano: todos os serviços escolhidos precisam estar no plano
+        const usarPlano = document.getElementById('usarPlano');
+
+        if (usarPlano && usarPlano.checked) {
+            let doPlano = [];
+
+            try { doPlano = JSON.parse(usarPlano.dataset.ids || '[]').map(Number); } catch (_) {}
+
+            // Lista vazia/desconhecida: quem decide é o servidor (não bloqueia aqui).
+            const fora = doPlano.length > 0 && Array.from(document.querySelectorAll('.svc-input:checked'))
+                .some(i => !doPlano.includes(Number(i.value)));
+
+            if (fora) {
+                e.preventDefault();
+                mostrarErro('Algum serviço escolhido não faz parte do seu plano. Desmarque "Usar meu plano" ou troque o serviço.');
+                return;
+            }
+        }
+
+        // Prêmio da roleta: não junta com o plano e precisa valer para os serviços escolhidos
+        const premio = document.querySelector('input[name="premio_id"]:checked');
+
+        if (premio && Number(premio.value) > 0) {
+            if (usarPlano && usarPlano.checked) {
+                e.preventDefault();
+                mostrarErro('O prêmio não pode ser usado junto com o plano. Desmarque um dos dois.');
+                return;
+            }
+
+            const alvo = Number(premio.dataset.servico) || 0;
+
+            if (alvo && !Array.from(document.querySelectorAll('.svc-input:checked')).some(i => Number(i.value) === alvo)) {
+                e.preventDefault();
+                mostrarErro('Este prêmio vale só para ' + (premio.dataset.servicoNome || 'um serviço específico') + '. Escolha esse serviço ou desmarque o prêmio.');
+                return;
+            }
+        }
+
+        if (confirmBtn) {
+            confirmBtn.disabled = true;
+            confirmBtn.textContent = LOGADO ? 'Agendando...' : 'Indo para o login...';
+        }
+    });
+
+    // Se a página já abriu com profissional sem grade, prepara o marcador.
+    if (!usaHorarios) {
+        horaInput.value = '00:00:00';
+        semHorariosAviso.hidden = false;
+        horariosSection.hidden = true;
+    }
+
+    aplicarModo();
+    gerarDatas();
+    atualizarResumo();
+})();
+</script>
+
+{{> client/fabs-salao}}
