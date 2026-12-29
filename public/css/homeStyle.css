@@ -1147,13 +1147,14 @@
 .client-home .fab-stack {
     position: fixed;
     right: 14px;
-    bottom: 50px;
+    /* acima do menu de baixo (58px + área segura do celular) com folga */
+    bottom: calc(88px + env(safe-area-inset-bottom));
     z-index: 900;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 18px;
 
     pointer-events: none;
 }
@@ -1432,7 +1433,7 @@
 
     .client-home .fab-stack {
         right: 22px;
-        bottom: 70px;
+        bottom: calc(88px + env(safe-area-inset-bottom));
     }
 }
 

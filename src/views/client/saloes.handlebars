@@ -115,6 +115,56 @@
     var timer = null;
 
     // ========================================================
+    // LEMBRAR A BUSCA (ao abrir um salão e voltar, a busca continua)
+    // ========================================================
+
+    var CHAVE = 'cr_busca_salao_v1';
+    var restaurando = false;
+
+    function guardar(extra) {
+        if (restaurando) return;
+
+        try {
+            var antigo = {};
+            try { antigo = JSON.parse(sessionStorage.getItem(CHAVE)) || {}; } catch (e) {}
+
+            var dado = {
+                q: busca.value,
+                tipo: tipo.value,
+                uf: uf.value,
+                cidade: cidade.value,
+                lat: estado.lat,
+                lng: estado.lng,
+                buscou: Boolean(antigo.buscou),
+                paginas: antigo.paginas || 1,
+                scroll: antigo.scroll || 0
+            };
+
+            if (extra) {
+                for (var k in extra) dado[k] = extra[k];
+            }
+
+            sessionStorage.setItem(CHAVE, JSON.stringify(dado));
+        } catch (e) { /* navegador sem sessionStorage: segue sem lembrar */ }
+    }
+
+    function lembrado() {
+        try { return JSON.parse(sessionStorage.getItem(CHAVE)); } catch (e) { return null; }
+    }
+
+    [busca, cidade].forEach(function (c) { c.addEventListener('input', function () { guardar(); }); });
+    [tipo, uf].forEach(function (c) { c.addEventListener('change', function () { guardar(); }); });
+
+    // guarda onde a pessoa estava na rolagem ao sair da tela
+    function guardarRolagem() {
+        guardar({ scroll: window.pageYOffset || document.documentElement.scrollTop || 0 });
+    }
+    window.addEventListener('pagehide', guardarRolagem);
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') guardarRolagem();
+    });
+
+    // ========================================================
     // AJUDANTES
     // ========================================================
 
@@ -352,7 +402,7 @@
     // CARREGAR SALÕES
     // ========================================================
 
-    function carregar(anexar) {
+    function carregar(anexar, depois) {
         var id = ++estado.req;
         var offset = anexar ? estado.offset + 20 : 0;
 
@@ -406,6 +456,10 @@
             estado.offset = offset;
 
             render(dados, anexar);
+
+            guardar({ buscou: true, paginas: Math.floor(offset / 20) + 1 });
+
+            if (typeof depois === 'function') depois();
         })
         .catch(function () {
             if (id === estado.req) {
@@ -542,6 +596,44 @@
         );
 
         render(dadosIniciais, false);
+
+        // Voltou da tela de um salão (ou reabriu a busca): refaz a última busca.
+        // Se o endereço já traz uma busca (?q=, ?cidade= ...), ele manda.
+        var salvo = lembrado();
+        var urlTemBusca = /[?&](q|cidade|estado|tipo|lat)=/.test(location.search);
+
+        if (salvo && !urlTemBusca) {
+            restaurando = true;
+
+            busca.value = salvo.q || '';
+            tipo.value = salvo.tipo || '';
+            uf.value = salvo.uf || '';
+            cidade.value = salvo.cidade || '';
+
+            if (typeof salvo.lat === 'number' && typeof salvo.lng === 'number') {
+                estado.lat = salvo.lat;
+                estado.lng = salvo.lng;
+                btnPerto.classList.add('ativo');
+            }
+
+            preencherCidades(cadastradasDoEstado());
+            restaurando = false;
+
+            if (salvo.buscou) {
+                var faltam = Math.max(0, Math.min(10, (salvo.paginas || 1) - 1));
+
+                var proximo = function () {
+                    if (faltam > 0 && estado.tem_mais) {
+                        faltam--;
+                        carregar(true, proximo);
+                    } else if (salvo.scroll > 0) {
+                        window.scrollTo(0, salvo.scroll);
+                    }
+                };
+
+                carregar(false, proximo);
+            }
+        }
     } catch (e) {
         status.textContent = 'Não foi possível carregar os salões.';
     }

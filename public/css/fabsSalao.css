@@ -1,7 +1,7 @@
 /* Botões flutuantes da roleta e do provador (telas de agendar e meus agendamentos) */
 .fabs-salao {
-    position: fixed; right: 14px; bottom: 70px; z-index: 900;
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    position: fixed; right: 14px; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 900;
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
 }
 .fabs-salao .fab-s {
     position: relative; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
