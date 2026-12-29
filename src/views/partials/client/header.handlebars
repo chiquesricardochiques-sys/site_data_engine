@@ -33,6 +33,7 @@
                 <li><a href="/client/schedule" class="header-link"><i class="far fa-calendar-alt"></i> Agendar</a></li>
                 <li><a href="/client/my-schedules" class="header-link"><i class="fas fa-list"></i> Meus agendamentos</a></li>
                 <li><a href="/client/profile" class="header-link"><i class="far fa-user-circle"></i> Perfil</a></li>
+                <li><a href="#" class="header-link" data-abrir-ajustes><i class="fas fa-sliders-h"></i> Ajustes</a></li>
                 {{#if clienteLogado}}
                 <li><a href="/logout" class="header-link header-sair"><i class="fas fa-sign-out-alt"></i> Sair</a></li>
                 {{else}}
@@ -82,7 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const currentPath = window.location.pathname;
 
-    navList.querySelectorAll("a").forEach(function (link) {
+    navList.querySelectorAll("a:not([data-abrir-ajustes])").forEach(function (link) {
         const itemPath = new URL(link.href, window.location.origin).pathname;
         const ativo = currentPath === itemPath;
 

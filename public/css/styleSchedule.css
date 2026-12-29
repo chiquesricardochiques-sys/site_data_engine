@@ -947,3 +947,89 @@
 .schedule-page .premio-opcao input { width: 20px; height: 20px; flex: none; accent-color: var(--t-acento, #ffc107); }
 .schedule-page .premio-opcao strong { display: block; font-size: 14px; }
 .schedule-page .premio-opcao small { display: block; margin-top: 2px; font-size: 12px; color: var(--t-texto-suave, #9aa4af); }
+
+
+/* ============================================================
+   MODO CONVERSA DO AGENDAMENTO (cliente logado)
+   ============================================================ */
+.schedule-page .modo-agendar {
+    display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 0; align-items: center;
+    margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; cursor: pointer;
+    border: 1px solid var(--t-borda, #3a3f45); background: var(--t-card2, #26292d); color: var(--t-texto, #fff);
+}
+.schedule-page .modo-agendar input { grid-row: 1 / 3; width: 22px; height: 22px; accent-color: var(--t-acento, #ffc107); }
+.schedule-page .modo-agendar-txt { font-weight: 700; }
+.schedule-page .modo-agendar small { color: var(--t-texto-suave, #9aa0a6); font-size: .75rem; }
+
+.schedule-page.modo-chat #formAgendamento { display: none; }
+
+.schedule-page .chat-agendar { display: flex; flex-direction: column; gap: 10px; padding-bottom: 130px; }
+.schedule-page .chat-agendar[hidden] { display: none; }
+.schedule-page .chat-msgs { display: flex; flex-direction: column; gap: 8px; }
+.schedule-page .chat-bolha {
+    max-width: 86%; padding: 10px 14px; border-radius: 18px; line-height: 1.4; font-size: .95rem;
+    white-space: pre-line; animation: chat-entra .25s ease both;
+}
+.schedule-page .chat-bot {
+    align-self: flex-start; border-bottom-left-radius: 6px;
+    background: var(--t-card, #1f2226); color: var(--t-texto, #fff); border: 1px solid var(--t-borda, #3a3f45);
+}
+.schedule-page .chat-eu {
+    align-self: flex-end; border-bottom-right-radius: 6px;
+    background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a); font-weight: 600;
+}
+.schedule-page .chat-digitando { display: flex; gap: 5px; padding: 14px 16px; }
+.schedule-page .chat-digitando i {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--t-texto-suave, #9aa0a6);
+    animation: chat-pulo 1s ease-in-out infinite;
+}
+.schedule-page .chat-digitando i:nth-child(2) { animation-delay: .15s; }
+.schedule-page .chat-digitando i:nth-child(3) { animation-delay: .3s; }
+
+.schedule-page .chat-grade { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.schedule-page .grade-servicos, .schedule-page .grade-pessoas { flex-direction: column; flex-wrap: nowrap; }
+.schedule-page .chat-chip {
+    display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer;
+    padding: 9px 14px; border-radius: 16px; font: inherit; color: var(--t-texto, #fff);
+    border: 1px solid var(--t-acento, #ffc107); background: transparent;
+    transition: background .15s, transform .15s;
+}
+.schedule-page .chat-chip:active { transform: scale(.97); }
+.schedule-page .chat-chip strong { display: block; font-size: .92rem; }
+.schedule-page .chat-chip small { display: block; font-size: .74rem; color: var(--t-texto-suave, #9aa0a6); }
+.schedule-page .chat-chip img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; flex: 0 0 auto; }
+.schedule-page .chip-pessoa img { border-radius: 50%; }
+.schedule-page .chip-servico, .schedule-page .chip-pessoa { width: 100%; }
+.schedule-page .chip-servico.marcado { background: rgba(var(--t-acento-rgb, 255, 193, 7), .18); box-shadow: inset 0 0 0 1px var(--t-acento, #ffc107); }
+.schedule-page .chip-servico.marcado strong::after { content: ' ✓'; color: var(--t-acento, #ffc107); }
+.schedule-page .chip-hora { padding: 8px 16px; }
+.schedule-page .chip-dia { flex-direction: column; align-items: flex-start; gap: 0; }
+.schedule-page .chip-mais { justify-content: center; border-style: dashed; }
+.schedule-page .chip-confirmar {
+    width: 100%; justify-content: center; background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a); font-weight: 800;
+}
+.schedule-page .chip-confirmar strong { color: inherit; text-align: center; }
+.schedule-page .chat-continuar {
+    margin-top: 10px; width: 100%; padding: 12px; border: 0; border-radius: 14px; font: inherit; font-weight: 800; cursor: pointer;
+    background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a);
+}
+.schedule-page .chat-continuar:disabled { opacity: .45; cursor: not-allowed; }
+.schedule-page .chat-obs { display: flex; gap: 8px; align-items: center; }
+.schedule-page .chat-obs input {
+    flex: 1; min-width: 0; padding: 11px 14px; border-radius: 14px; font: inherit;
+    border: 1px solid var(--t-borda, #3a3f45); background: var(--t-card2, #26292d); color: var(--t-texto, #fff);
+}
+.schedule-page .chat-obs button {
+    padding: 11px 16px; border: 0; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer;
+    background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a);
+}
+.schedule-page .chat-obs .chat-pular { background: transparent; color: var(--t-texto-suave, #9aa0a6); border: 1px solid var(--t-borda, #3a3f45); }
+
+@keyframes chat-entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes chat-pulo { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+    .schedule-page .chat-bolha, .schedule-page .chat-digitando i { animation: none; }
+}
+
+/* no modo conversa os botões flutuantes saem da frente das respostas */
+.schedule-page.modo-chat ~ .fabs-salao { display: none; }

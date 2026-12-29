@@ -1,0 +1,71 @@
+/* Botão "Redes": abre em leque no meio da tela */
+
+.rl-btn {
+    position: fixed; z-index: 905; left: 14px; bottom: calc(154px + env(safe-area-inset-bottom));
+    width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--t-texto, #fff); background: var(--t-card, #1f2226);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .45), 0 0 0 2px var(--t-acento, #ffc107);
+    transition: transform .55s cubic-bezier(.2, .9, .25, 1.1), background .3s, color .3s;
+}
+.rl-btn:active { transform: scale(.94); }
+.rl-btn svg { transition: transform .45s ease; }
+
+/* aberto: o botão vai para o centro e vira o "fechar" */
+.rl-btn.aberto {
+    z-index: 20002;
+    transform: translate(var(--dx, 0), var(--dy, 0)) scale(1.15);
+    background: var(--t-acento, #ffc107); color: var(--t-sobre-acento, #1a1a1a);
+}
+.rl-btn.aberto svg { transform: rotate(135deg); }
+
+.rl-camada {
+    position: fixed; inset: 0; z-index: 20001; pointer-events: none;
+    background: rgba(0, 0, 0, 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0);
+    transition: background .4s ease, backdrop-filter .4s ease, -webkit-backdrop-filter .4s ease;
+}
+.rl-camada.aberta {
+    pointer-events: auto; background: rgba(0, 0, 0, .62);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+}
+
+.rl-item {
+    --cor: var(--t-acento, #ffc107); --sobre: #fff;
+    position: absolute; width: 0; height: 0; display: block; text-decoration: none; outline: none;
+    opacity: 0; transform: translate(var(--sx, 0), var(--sy, 0)) scale(.2);
+    transition: transform .5s cubic-bezier(.2, 1.1, .3, 1), opacity .3s ease;
+}
+.rl-camada.aberta .rl-item { opacity: 1; transform: translate(var(--x, 0), var(--y, 0)) scale(1); }
+
+.rl-bola {
+    position: absolute; left: -29px; top: -29px; width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 1.55rem; font-weight: 800;
+    color: var(--sobre); background: var(--cor);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .5);
+    transition: transform .15s;
+}
+.rl-item:active .rl-bola, .rl-item:focus-visible .rl-bola { transform: scale(1.12); }
+.rl-item:focus-visible .rl-bola { box-shadow: 0 0 0 3px #fff, 0 8px 20px rgba(0, 0, 0, .5); }
+.rl-rotulo {
+    position: absolute; left: 0; top: 34px; transform: translateX(-50%); white-space: nowrap;
+    padding: 2px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; color: #fff; background: rgba(0, 0, 0, .55);
+}
+
+.rl-item[data-rede="instagram"] .rl-bola { background: linear-gradient(45deg, #feda75, #fa7e1e 25%, #d62976 55%, #962fbf 80%, #4f5bd5); }
+.rl-item[data-rede="facebook"] { --cor: #1877f2; }
+.rl-item[data-rede="whatsapp"] { --cor: #25d366; --sobre: #06371a; }
+.rl-item[data-rede="youtube"] { --cor: #ff0000; }
+.rl-item[data-rede="tiktok"] { --cor: #111; }
+.rl-item[data-rede="tiktok"] .rl-bola { box-shadow: -3px 0 0 #25f4ee, 3px 0 0 #fe2c55, 0 8px 20px rgba(0, 0, 0, .5); }
+.rl-item[data-rede="google_maps"] { --cor: #ea4335; }
+.rl-item[data-rede="site"] { --cor: var(--t-acento, #ffc107); --sobre: var(--t-sobre-acento, #1a1a1a); }
+.rl-item[data-rede="email"] { --cor: #5f6b7a; }
+
+@media (prefers-reduced-motion: reduce) {
+    .rl-btn, .rl-btn svg, .rl-camada, .rl-item { transition: none; }
+}
+
+/* versão compacta: menor e um pouco mais acima do menu */
+.rl-btn { width: 40px; height: 40px; bottom: calc(136px + env(safe-area-inset-bottom)); box-shadow: 0 4px 12px rgba(0, 0, 0, .4), 0 0 0 1.5px var(--t-acento, #ffc107); }
+.rl-btn svg { width: 18px; height: 18px; }
+.rl-btn.aberto { transform: translate(var(--dx, 0), var(--dy, 0)) scale(1.3); }

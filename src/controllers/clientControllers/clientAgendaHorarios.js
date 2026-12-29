@@ -13,11 +13,38 @@ function verificarLogin(req) {
     return Boolean(req.session?.cliente?.auth_user_id);
 }
 
+// Próximos agendamentos (pendentes/confirmados) do cliente logado, só com o que o chat mostra.
+// Qualquer falha devolve lista vazia: nunca atrapalha a tela de agendar.
+async function agendamentosMarcados(req) {
+    const authUserId = req.session?.cliente?.auth_user_id;
+    if (!authUserId) return [];
+
+    try {
+        const r = await salaoApi.meusAgendamentos({ auth_user_id: authUserId });
+        const lista = Array.isArray(r?.data?.agendamentos) ? r.data.agendamentos : [];
+
+        return lista
+            .filter(a => a && ['pendente', 'confirmado'].includes(a.status) && /^\d{4}-\d{2}-\d{2}$/.test(String(a.data)))
+            .slice(0, 10)
+            .map(a => ({
+                id: Number(a.id) || 0,
+                data: String(a.data),
+                hora: a.usa_horarios === true ? String(a.hora || '').slice(0, 5) : '',
+                profissional: String(a.profissional || ''),
+                servicos: (Array.isArray(a.servicos) ? a.servicos : []).map(x => String(x.nome || '')).filter(Boolean).join(', '),
+                status: a.status === 'confirmado' ? 'Confirmado' : 'Pendente'
+            }));
+    } catch (e) {
+        return [];
+    }
+}
+
 function dadosViewAgendamento(req, dados = {}) {
     return {
         styleClient: 'styleSchedule.css',
         client: true,
         logado: verificarLogin(req),
+        clienteNome: String(req.session?.cliente?.nome || '').trim().split(/\s+/)[0] || '',
         ...dados
     };
 }
@@ -317,6 +344,9 @@ async function mostrarAgendamento(req, res) {
 
         const planoInfo = await infoPlano(req);
 
+        // Agendamentos que o cliente já tem marcados (o modo conversa mostra antes de começar)
+        const jaAgendados = await agendamentosMarcados(req);
+
         const premioQuery = Number(req.query.premio) > 0
             ? Number(req.query.premio)
             : 0;
@@ -371,6 +401,7 @@ async function mostrarAgendamento(req, res) {
                 semHorarios: Number(usa_horarios) === 0,
                 planoInfo,
                 beneficios,
+                jaAgendadosJson: JSON.stringify(jaAgendados),
                 fabs: await fabsSalao.carregar(req).catch(() => null),
                 usarPlano: req.query.plano === '1'
             })

@@ -51,6 +51,20 @@
     {{/if}}
     <div class="alert alert-error" id="erroCliente" hidden></div>
 
+    {{#if logado}}
+    <!-- Escolha do jeito de agendar: no modo padrão oferece a conversa; na conversa oferece o padrão -->
+    <label class="modo-agendar" id="modoAgendar">
+        <input type="checkbox" id="modoChatCheck">
+        <span class="modo-agendar-txt" id="modoAgendarTxt">Agendar por conversa</span>
+        <small id="modoAgendarDica">Responda perguntas rápidas, como num chat.</small>
+    </label>
+
+    <div class="chat-agendar" id="chatAgendar" data-nome="{{clienteNome}}" data-ja="{{jaAgendadosJson}}" hidden>
+        <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+        <div class="chat-acoes" id="chatAcoes"></div>
+    </div>
+    {{/if}}
+
     <form id="formAgendamento" action="/client/schedule" method="POST">
 
         <input type="hidden" name="profissional_id" id="profissionalInput" value="{{selectedProfissional}}">
@@ -390,10 +404,13 @@
 
     // ---------- profissional & serviços ----------
 
-    profissionaisScroll.addEventListener('click', async (e) => {
+    profissionaisScroll.addEventListener('click', (e) => {
         const card = e.target.closest('.pro-card');
         if (!card) return;
+        escolherProfissional(card);
+    });
 
+    async function escolherProfissional(card) {
         profissionalInput.value = card.dataset.id;
         [...profissionaisScroll.querySelectorAll('.pro-card')]
             .forEach(c => c.classList.toggle('selected', c === card));
@@ -403,7 +420,7 @@
 
         // 2. Atualiza os horários disponíveis para a data e o novo profissional
         await carregarHorarios();
-    });
+    }
 
     async function carregarServicosDoProfissional(profissionalId) {
         try {
@@ -743,6 +760,439 @@
     aplicarModo();
     gerarDatas();
     atualizarResumo();
+
+    // =====================================================================
+    // MODO CONVERSA (só para cliente logado)
+    // Não tem regra própria: faz as perguntas, preenche a mesma tela padrão
+    // (profissional, serviços, dia, horário, plano, prêmio) e envia o mesmo formulário.
+    // =====================================================================
+    (function () {
+        const chat = document.getElementById('chatAgendar');
+        const check = document.getElementById('modoChatCheck');
+        if (!chat || !check) return;
+
+        const page = document.querySelector('.schedule-page');
+        const msgs = document.getElementById('chatMsgs');
+        const acoes = document.getElementById('chatAcoes');
+        const txt = document.getElementById('modoAgendarTxt');
+        const dica = document.getElementById('modoAgendarDica');
+        const CHAVE = 'cr_modo_agendar';
+        const nomeCliente = chat.dataset.nome || '';
+        let jaAgendados = [];
+        try { jaAgendados = JSON.parse(chat.dataset.ja || '[]') || []; } catch (_) {}
+        const esperar = (ms) => new Promise(r => setTimeout(r, ms));
+        let rodando = 0; // identifica a conversa atual (se voltar ao padrão no meio, ela para)
+        let iniciou = false;
+
+        function rolar() {
+            const fim = chat.getBoundingClientRect().bottom + window.pageYOffset - window.innerHeight + 90;
+            window.scrollTo({ top: Math.max(0, fim), behavior: 'smooth' });
+        }
+
+        function bolha(tipo, conteudo) {
+            const b = document.createElement('div');
+            b.className = 'chat-bolha chat-' + tipo;
+            if (typeof conteudo === 'string') b.textContent = conteudo; else b.appendChild(conteudo);
+            msgs.appendChild(b);
+            rolar();
+            return b;
+        }
+
+        async function bot(texto, id) {
+            const dig = document.createElement('div');
+            dig.className = 'chat-bolha chat-bot chat-digitando';
+            dig.innerHTML = '<i></i><i></i><i></i>';
+            msgs.appendChild(dig); rolar();
+            await esperar(450);
+            dig.remove();
+            if (id !== rodando) return false;
+            bolha('bot', texto);
+            return true;
+        }
+
+        function limparAcoes() { acoes.innerHTML = ''; }
+
+        function chip(rotulo, sub, extra) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chat-chip' + (extra && extra.classe ? ' ' + extra.classe : '');
+            if (extra && extra.foto) {
+                const im = document.createElement('img');
+                im.src = extra.foto; im.alt = ''; im.loading = 'lazy';
+                b.appendChild(im);
+            }
+            const t = document.createElement('span');
+            const s1 = document.createElement('strong'); s1.textContent = rotulo; t.appendChild(s1);
+            if (sub) { const s2 = document.createElement('small'); s2.textContent = sub; t.appendChild(s2); }
+            b.appendChild(t);
+            return b;
+        }
+
+        // mostra opções e espera uma escolha
+        function perguntar(opcoes, classeGrade) {
+            return new Promise(resolve => {
+                limparAcoes();
+                const grade = document.createElement('div');
+                grade.className = 'chat-grade' + (classeGrade ? ' ' + classeGrade : '');
+                opcoes.forEach(o => {
+                    o.el.addEventListener('click', () => { limparAcoes(); resolve(o.valor); });
+                    grade.appendChild(o.el);
+                });
+                acoes.appendChild(grade);
+                rolar();
+            });
+        }
+
+        const reais = (n) => 'R$ ' + Number(n).toFixed(2).replace('.', ',');
+        const dataBR = (iso) => iso.split('-').reverse().join('/');
+        const NOMES_DIA = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+
+        // ---------- passos ----------
+
+        function textoAgendado(a) {
+            const dt = dataDeISO(a.data);
+            const quando = (a.data === HOJE ? 'Hoje' : NOMES_DIA[dt.getDay()]) + ', ' + dataBR(a.data) + (a.hora ? ' às ' + a.hora : ' (só o dia)');
+            return quando + '\n' + (a.servicos || 'Serviços') + (a.profissional ? ' com ' + a.profissional : '') + ' · ' + a.status;
+        }
+
+        // Antes de começar: mostra o que o cliente já tem marcado
+        async function passoJaAgendados(id) {
+            const ativos = jaAgendados.filter(a => a.data >= HOJE);
+            if (!ativos.length) {
+                return await bot((nomeCliente ? nomeCliente + ', ' : '') + 'você ainda não tem agendamento marcado. Vamos agendar!', id) ? 'ok' : null;
+            }
+            if (!await bot((nomeCliente ? nomeCliente + ', ' : '') + (ativos.length === 1 ? 'você já tem 1 agendamento marcado:' : 'você já tem ' + ativos.length + ' agendamentos marcados:'), id)) return null;
+            for (const a of ativos) {
+                if (id !== rodando) return null;
+                bolha('bot', textoAgendado(a));
+                await esperar(150);
+            }
+            if (!await bot('O que você quer fazer?', id)) return null;
+            const r = await perguntar([
+                { valor: 'novo', el: chip('Fazer outro agendamento', '', { classe: 'chip-dia' }) },
+                { valor: 'ver', el: chip('Ver meus agendamentos', 'Abrir a lista completa', { classe: 'chip-dia' }) }
+            ], 'grade-dias');
+            if (id !== rodando) return null;
+            if (r === 'ver') { window.location.href = '/client/my-schedules'; return null; }
+            bolha('eu', 'Fazer outro agendamento');
+            return 'ok';
+        }
+
+        async function passoProfissional(id) {
+            const cards = [...profissionaisScroll.querySelectorAll('.pro-card')];
+            if (!cards.length) { await bot('Este salão ainda não tem profissionais para agendar.', id); return null; }
+
+            if (!await bot(nomeCliente ? 'Oi, ' + nomeCliente + '! Com quem você quer agendar?' : 'Com quem você quer agendar?', id)) return null;
+
+            let escolhido;
+            if (cards.length === 1) {
+                escolhido = cards[0];
+            } else {
+                const v = await perguntar(cards.map(c => ({
+                    valor: c,
+                    el: chip(c.dataset.nome, '', { foto: (c.querySelector('img') || {}).src, classe: 'chip-pessoa' })
+                })), 'grade-pessoas');
+                escolhido = v;
+            }
+            if (id !== rodando) return null;
+            bolha('eu', escolhido.dataset.nome);
+            await escolherProfissional(escolhido);
+            return escolhido;
+        }
+
+        async function passoServicos(id) {
+            const cards = () => [...servicosScroll.querySelectorAll('.svc-card')];
+            if (!cards().length) {
+                await bot('Esse profissional não tem serviços disponíveis agora. Vamos escolher outro?', id);
+                return 'voltar';
+            }
+            if (!await bot('Quais serviços você quer? Toque em um ou mais e depois em "Continuar".', id)) return null;
+
+            limparAcoes();
+            const grade = document.createElement('div');
+            grade.className = 'chat-grade grade-servicos';
+            const botoes = new Map();
+
+            cards().forEach(c => {
+                const input = c.querySelector('.svc-input');
+                const preco = Number(c.dataset.preco);
+                const promo = c.classList.contains('svc-promo');
+                const b = chip(c.dataset.nome, c.dataset.duracao + ' min · ' + reais(c.querySelector('.promo-precos') ? preco : preco) + (promo ? ' (promoção)' : ''),
+                    { foto: (c.querySelector('img') || {}).src, classe: 'chip-servico' });
+                b.setAttribute('aria-pressed', input.checked ? 'true' : 'false');
+                if (input.checked) b.classList.add('marcado');
+                b.addEventListener('click', () => {
+                    input.click(); // usa o mesmo checkbox da tela padrão
+                    b.classList.toggle('marcado', input.checked);
+                    b.setAttribute('aria-pressed', input.checked ? 'true' : 'false');
+                    ok.disabled = !document.querySelector('.svc-input:checked');
+                });
+                botoes.set(c, b);
+                grade.appendChild(b);
+            });
+
+            const ok = document.createElement('button');
+            ok.type = 'button';
+            ok.className = 'chat-continuar';
+            ok.textContent = 'Continuar';
+            ok.disabled = !document.querySelector('.svc-input:checked');
+
+            acoes.appendChild(grade);
+            acoes.appendChild(ok);
+            rolar();
+
+            await new Promise(r => ok.addEventListener('click', r));
+            if (id !== rodando) return null;
+            limparAcoes();
+            const nomes = cards().filter(c => c.querySelector('.svc-input').checked).map(c => c.dataset.nome);
+            bolha('eu', nomes.join(', '));
+            return 'ok';
+        }
+
+        async function passoDia(id) {
+            if (!await bot('Para qual dia?', id)) return null;
+            const datas = [...datesScroll.querySelectorAll('.date-card')];
+            let mostrar = 7;
+            for (;;) {
+                const lista = datas.slice(0, mostrar).map((d, i) => {
+                    const iso = d.dataset.data;
+                    const dt = dataDeISO(iso);
+                    const rot = (iso === HOJE ? 'Hoje' : (i === 1 ? 'Amanhã' : NOMES_DIA[dt.getDay()]));
+                    return { valor: iso, el: chip(rot, dt.getDate() + '/' + String(dt.getMonth() + 1).padStart(2, '0'), { classe: 'chip-dia' }) };
+                });
+                if (mostrar < datas.length) {
+                    const mais = chip('Mais dias', '', { classe: 'chip-dia chip-mais' });
+                    lista.push({ valor: 'mais', el: mais });
+                }
+                const v = await perguntar(lista, 'grade-dias');
+                if (id !== rodando) return null;
+                if (v === 'mais') { mostrar = datas.length; continue; }
+                const dt = dataDeISO(v);
+                bolha('eu', (v === HOJE ? 'Hoje' : NOMES_DIA[dt.getDay()]) + ', ' + dataBR(v));
+
+                // já tem agendamento nesse dia? avisa antes de seguir
+                const mesmoDia = jaAgendados.filter(a => a.data === v);
+                if (mesmoDia.length) {
+                    await bot('Atenção: você já tem agendamento nesse dia:', id);
+                    mesmoDia.forEach(a => bolha('bot', textoAgendado(a)));
+                    if (!await bot('Quer agendar mais um mesmo assim?', id)) return null;
+                    const c = await perguntar([
+                        { valor: true, el: chip('Sim, agendar mais um', '', { classe: 'chip-dia' }) },
+                        { valor: false, el: chip('Escolher outro dia', '', { classe: 'chip-dia' }) }
+                    ], 'grade-dias');
+                    if (id !== rodando) return null;
+                    bolha('eu', c ? 'Sim, agendar mais um' : 'Escolher outro dia');
+                    if (!c) { await esperar(150); continue; }
+                }
+
+                await selecionarData(v);
+                return v;
+            }
+        }
+
+        async function passoHorario(id) {
+            // grade real: escolher horário (ou só o dia, se o profissional deixar)
+            if (!gradeReal) {
+                await bot('Esse profissional atende sem horário marcado: você escolhe o dia e ele te encaixa.', id);
+                return 'ok';
+            }
+
+            if (!modoSecao.hidden) {
+                if (!await bot('Como prefere ser atendido?', id)) return null;
+                const m = await perguntar([
+                    { valor: 'horario', el: chip('Escolher horário', 'Marco uma hora exata', { classe: 'chip-dia' }) },
+                    { valor: 'dia', el: chip('Só o dia', 'Sem horário marcado', { classe: 'chip-dia' }) }
+                ], 'grade-dias');
+                if (id !== rodando) return null;
+                bolha('eu', m === 'dia' ? 'Só o dia' : 'Escolher horário');
+                const botao = modoSecao.querySelector('.modo-opcao[data-modo="' + m + '"]');
+                if (botao) botao.click();
+                if (m === 'dia') return 'ok';
+            }
+
+            const livres = ultimosHorarios.filter(h => h.disponivel);
+            if (!livres.length) {
+                await bot('Não há horários livres nesse dia. Vamos escolher outro dia?', id);
+                return 'outro-dia';
+            }
+            if (!await bot('Esses são os horários livres:', id)) return null;
+            const h = await perguntar(livres.map(x => ({ valor: x.hora, el: chip(x.hora, '', { classe: 'chip-hora' }) })), 'grade-horas');
+            if (id !== rodando) return null;
+            bolha('eu', h);
+            const card = horariosGrid.querySelector('.hour-card[data-hora="' + h + '"]');
+            if (card) card.click(); else { horaInput.value = h; atualizarResumo(); }
+            return 'ok';
+        }
+
+        async function passoExtras(id) {
+            const plano = document.getElementById('usarPlano');
+            if (plano) {
+                if (!await bot('Você tem plano ativo neste salão. Quer usar o plano neste agendamento?', id)) return null;
+                const r = await perguntar([
+                    { valor: true, el: chip('Usar meu plano', '', { classe: 'chip-dia' }) },
+                    { valor: false, el: chip('Não usar', '', { classe: 'chip-dia' }) }
+                ], 'grade-dias');
+                if (id !== rodando) return null;
+                bolha('eu', r ? 'Usar meu plano' : 'Não usar');
+                if (plano.checked !== r) plano.click();
+            }
+
+            const premios = [...document.querySelectorAll('input[name="premio_id"]')].filter(i => Number(i.value) > 0);
+            if (premios.length && !(plano && plano.checked)) {
+                if (!await bot('Você tem prêmios da roleta. Quer usar algum agora?', id)) return null;
+                const opc = [{ valor: null, el: chip('Não usar prêmio', '', { classe: 'chip-dia' }) }];
+                premios.forEach(p => {
+                    const lbl = p.closest('label');
+                    const nome = (lbl.querySelector('strong') || {}).textContent || 'Prêmio';
+                    const desc = (lbl.querySelector('small') || {}).textContent || '';
+                    opc.push({ valor: p, el: chip(nome, desc, { classe: 'chip-dia' }) });
+                });
+                const p = await perguntar(opc, 'grade-dias');
+                if (id !== rodando) return null;
+                if (p) { bolha('eu', (p.closest('label').querySelector('strong') || {}).textContent || 'Prêmio'); p.click(); }
+                else {
+                    bolha('eu', 'Não usar prêmio');
+                    const zero = document.querySelector('input[name="premio_id"][value="0"]');
+                    if (zero) zero.click();
+                }
+            }
+            return 'ok';
+        }
+
+        async function passoObs(id) {
+            if (!await bot('Quer deixar alguma observação para o salão?', id)) return null;
+            limparAcoes();
+            const caixa = document.createElement('div');
+            caixa.className = 'chat-obs';
+            const campo = document.createElement('input');
+            campo.type = 'text'; campo.maxLength = 300; campo.placeholder = 'Ex: prefiro sala climatizada';
+            const enviar = document.createElement('button');
+            enviar.type = 'button'; enviar.textContent = 'Enviar';
+            const pular = document.createElement('button');
+            pular.type = 'button'; pular.className = 'chat-pular'; pular.textContent = 'Pular';
+            caixa.appendChild(campo); caixa.appendChild(enviar); caixa.appendChild(pular);
+            acoes.appendChild(caixa); rolar();
+            const v = await new Promise(r => {
+                enviar.addEventListener('click', () => r(campo.value.trim()));
+                pular.addEventListener('click', () => r(''));
+                campo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); r(campo.value.trim()); } });
+            });
+            if (id !== rodando) return null;
+            limparAcoes();
+            const area = form.querySelector('textarea[name="observacoes"]');
+            if (area) area.value = v;
+            bolha('eu', v || 'Sem observação');
+            return 'ok';
+        }
+
+        async function passoResumo(id) {
+            const nomes = [...document.querySelectorAll('.svc-input:checked')].map(i => i.closest('.svc-card').dataset.nome);
+            const pro = profissionaisScroll.querySelector('.pro-card.selected');
+            const linhas = [
+                'Confere se está tudo certo:',
+                '• Profissional: ' + (pro ? pro.dataset.nome : '-'),
+                '• Serviços: ' + nomes.join(', '),
+                '• Dia: ' + dataBR(dataInput.value) + (usaHorarios ? ' às ' + horaInput.value : (gradeReal ? ' (só o dia)' : ' (horário flexível)')),
+                '• ' + summaryText.textContent.split('•').slice(-1)[0].trim()
+            ];
+            if (!await bot(linhas.join('\n'), id)) return null;
+            const r = await perguntar([
+                { valor: 'ok', el: chip('Confirmar agendamento', '', { classe: 'chip-confirmar' }) },
+                { valor: 'profissional', el: chip('Trocar profissional', '', { classe: 'chip-dia' }) },
+                { valor: 'servicos', el: chip('Trocar serviços', '', { classe: 'chip-dia' }) },
+                { valor: 'dia', el: chip('Trocar dia ou horário', '', { classe: 'chip-dia' }) }
+            ], 'grade-dias');
+            if (id !== rodando) return null;
+            return r;
+        }
+
+        // ---------- fluxo ----------
+
+        async function fluxo(comecar) {
+            const id = ++rodando;
+            let etapa = comecar || 'ja';
+            limparAcoes();
+
+            while (id === rodando) {
+                let r;
+                if (etapa === 'ja') {
+                    r = await passoJaAgendados(id);
+                    if (r === null) return;
+                    etapa = 'profissional';
+                } else if (etapa === 'profissional') {
+                    r = await passoProfissional(id);
+                    if (r === null) return;
+                    etapa = 'servicos';
+                } else if (etapa === 'servicos') {
+                    r = await passoServicos(id);
+                    if (r === null) return;
+                    etapa = r === 'voltar' ? 'profissional' : 'dia';
+                } else if (etapa === 'dia') {
+                    r = await passoDia(id);
+                    if (r === null) return;
+                    etapa = 'horario';
+                } else if (etapa === 'horario') {
+                    r = await passoHorario(id);
+                    if (r === null) return;
+                    etapa = r === 'outro-dia' ? 'dia' : 'extras';
+                } else if (etapa === 'extras') {
+                    r = await passoExtras(id);
+                    if (r === null) return;
+                    etapa = 'obs';
+                } else if (etapa === 'obs') {
+                    r = await passoObs(id);
+                    if (r === null) return;
+                    etapa = 'resumo';
+                } else if (etapa === 'resumo') {
+                    r = await passoResumo(id);
+                    if (r === null) return;
+                    if (r === 'ok') {
+                        bolha('eu', 'Confirmar agendamento');
+                        limparErro();
+                        form.requestSubmit(confirmBtn || undefined);
+                        // se o envio foi barrado pela validação, o erro aparece: volta para a etapa certa
+                        if (!erroCliente.hidden) {
+                            const m = erroCliente.textContent;
+                            await bot(m, id);
+                            etapa = /hor[aá]rio/i.test(m) ? 'horario' : (/servi[cç]o/i.test(m) ? 'servicos' : (/profissional/i.test(m) ? 'profissional' : 'resumo'));
+                            continue;
+                        }
+                        await bot('Agendando...', id);
+                        return;
+                    }
+                    etapa = r === 'profissional' ? 'profissional' : (r === 'servicos' ? 'servicos' : 'dia');
+                }
+            }
+        }
+
+        // ---------- troca de modo ----------
+
+        function aplicarModoTela(chatLigado, salvar) {
+            check.checked = chatLigado;
+            page.classList.toggle('modo-chat', chatLigado);
+            chat.hidden = !chatLigado;
+            txt.textContent = chatLigado ? 'Voltar ao modo padrão' : 'Agendar por conversa';
+            dica.textContent = chatLigado ? 'Veja todas as opções numa tela só.' : 'Responda perguntas rápidas, como num chat.';
+            if (salvar) { try { localStorage.setItem(CHAVE, chatLigado ? 'chat' : 'padrao'); } catch (_) {} }
+
+            if (chatLigado) {
+                if (!iniciou) { iniciou = true; msgs.innerHTML = ''; fluxo('ja'); }
+            } else {
+                rodando++;      // para a conversa em andamento
+                iniciou = false;
+                limparAcoes();
+                window.scrollTo({ top: 0 });
+            }
+        }
+
+        check.addEventListener('change', () => aplicarModoTela(check.checked, true));
+
+        let salvo = 'padrao';
+        try { salvo = localStorage.getItem(CHAVE) || 'padrao'; } catch (_) {}
+        // se o servidor devolveu um erro (ex.: horário ocupado), mostra o modo padrão, onde tudo está visível
+        const veioErro = !!document.querySelector('.schedule-page > .alert-error:not([hidden]):not(#erroCliente)');
+        if (salvo === 'chat' && !veioErro) aplicarModoTela(true, false);
+    })();
 })();
 </script>
 

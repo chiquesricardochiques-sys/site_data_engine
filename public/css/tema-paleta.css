@@ -238,3 +238,173 @@ html[data-paleta]:not([data-paleta="padrao"]) .detalhes-cabecalho h1 {
     background-image: linear-gradient(100deg, var(--t-texto) 20%, var(--t-acento-claro) 70%, var(--t-acento-escuro) 100%);
 }
 
+
+
+/* ============================================================
+   PALETAS EXTRAS (9) — escolhidas pelo cliente em Ajustes (valem só no aparelho dele)
+   ============================================================ */
+
+/* --- Preto e vermelho (escuro) --- */
+[data-paleta="preto_vermelho"] {
+    --t-fundo: #0b0606;      --t-fundo-rgb: 11,6,6;
+    --t-card: #160c0c;
+    --t-card2: #221111;
+    --t-card3: #331a1a;
+    --t-borda: #5a2222;
+    --t-texto: #fdecec;
+    --t-texto-suave: #c49a9a;
+    --t-overlay-rgb: 253,236,236;
+    --t-acento: #ef4444;     --t-acento-rgb: 239,68,68;
+    --t-acento-claro: #f87171;
+    --t-acento-texto: #f87171;
+    --t-acento-escuro: #b91c1c;
+    --t-acento-suave: #fee2e2;
+    --t-sobre-acento: #ffffff;
+}
+
+/* --- Azul noite (escuro) --- */
+[data-paleta="azul_noite"] {
+    --t-fundo: #060b18;      --t-fundo-rgb: 6,11,24;
+    --t-card: #0d1526;
+    --t-card2: #142038;
+    --t-card3: #1d2e50;
+    --t-borda: #2a4170;
+    --t-texto: #e8f0ff;
+    --t-texto-suave: #8fa6cf;
+    --t-overlay-rgb: 232,240,255;
+    --t-acento: #38bdf8;     --t-acento-rgb: 56,189,248;
+    --t-acento-claro: #7dd3fc;
+    --t-acento-texto: #7dd3fc;
+    --t-acento-escuro: #0284c7;
+    --t-acento-suave: #e0f2fe;
+    --t-sobre-acento: #04121f;
+}
+
+/* --- Vinho e rosé (escuro) --- */
+[data-paleta="vinho_rose"] {
+    --t-fundo: #12070b;      --t-fundo-rgb: 18,7,11;
+    --t-card: #1e0c13;
+    --t-card2: #2c121c;
+    --t-card3: #401a28;
+    --t-borda: #6b2a42;
+    --t-texto: #fbe9ee;
+    --t-texto-suave: #c39aa8;
+    --t-overlay-rgb: 251,233,238;
+    --t-acento: #e8a0b4;     --t-acento-rgb: 232,160,180;
+    --t-acento-claro: #f4c2d0;
+    --t-acento-texto: #f0b0c2;
+    --t-acento-escuro: #b5607a;
+    --t-acento-suave: #fbe3ea;
+    --t-sobre-acento: #2a0a14;
+}
+
+/* --- Floresta (escuro) --- */
+[data-paleta="floresta"] {
+    --t-fundo: #060d08;      --t-fundo-rgb: 6,13,8;
+    --t-card: #0d1810;
+    --t-card2: #142418;
+    --t-card3: #1d3623;
+    --t-borda: #2e5238;
+    --t-texto: #e9f7ec;
+    --t-texto-suave: #8fb59a;
+    --t-overlay-rgb: 233,247,236;
+    --t-acento: #a3e635;     --t-acento-rgb: 163,230,53;
+    --t-acento-claro: #bef264;
+    --t-acento-texto: #bef264;
+    --t-acento-escuro: #65a30d;
+    --t-acento-suave: #ecfccb;
+    --t-sobre-acento: #0a1405;
+}
+
+/* --- Preto e laranja (escuro) --- */
+[data-paleta="preto_laranja"] {
+    --t-fundo: #0a0705;      --t-fundo-rgb: 10,7,5;
+    --t-card: #150e09;
+    --t-card2: #20150d;
+    --t-card3: #322112;
+    --t-borda: #5a3a1c;
+    --t-texto: #fff1e3;
+    --t-texto-suave: #c4a183;
+    --t-overlay-rgb: 255,241,227;
+    --t-acento: #f97316;     --t-acento-rgb: 249,115,22;
+    --t-acento-claro: #fb923c;
+    --t-acento-texto: #fb923c;
+    --t-acento-escuro: #c2410c;
+    --t-acento-suave: #ffedd5;
+    --t-sobre-acento: #1a0b02;
+}
+
+/* --- Lavanda noite (escuro) --- */
+[data-paleta="lavanda_noite"] {
+    --t-fundo: #0d0a1a;      --t-fundo-rgb: 13,10,26;
+    --t-card: #161228;
+    --t-card2: #20193a;
+    --t-card3: #2e2552;
+    --t-borda: #473a7d;
+    --t-texto: #efeaff;
+    --t-texto-suave: #a99bd6;
+    --t-overlay-rgb: 239,234,255;
+    --t-acento: #a78bfa;     --t-acento-rgb: 167,139,250;
+    --t-acento-claro: #c4b5fd;
+    --t-acento-texto: #c4b5fd;
+    --t-acento-escuro: #7c5ce0;
+    --t-acento-suave: #ede9fe;
+    --t-sobre-acento: #130a2e;
+}
+
+/* --- Preto e turquesa (escuro) --- */
+[data-paleta="preto_turquesa"] {
+    --t-fundo: #050b0b;      --t-fundo-rgb: 5,11,11;
+    --t-card: #0b1717;
+    --t-card2: #112525;
+    --t-card3: #183838;
+    --t-borda: #245454;
+    --t-texto: #e6fbfa;
+    --t-texto-suave: #86b8b5;
+    --t-overlay-rgb: 230,251,250;
+    --t-acento: #2dd4bf;     --t-acento-rgb: 45,212,191;
+    --t-acento-claro: #5eead4;
+    --t-acento-texto: #5eead4;
+    --t-acento-escuro: #0f9488;
+    --t-acento-suave: #ccfbf1;
+    --t-sobre-acento: #03130f;
+}
+
+/* --- Areia e terracota (claro) --- */
+[data-paleta="areia_terracota"] {
+    --t-fundo: #faf5ee;      --t-fundo-rgb: 250,245,238;
+    --t-card: #fffaf3;
+    --t-card2: #f1e6d6;
+    --t-card3: #e6d3bb;
+    --t-borda: #dcc7aa;
+    --t-texto: #3a2416;
+    --t-texto-suave: #7d6450;
+    --t-overlay-rgb: 58,36,22;
+    --t-acento: #c2410c;     --t-acento-rgb: 194,65,12;
+    --t-acento-claro: #ea580c;
+    --t-acento-texto: #b43a0a;
+    --t-acento-escuro: #9a3412;
+    --t-acento-suave: #ffedd5;
+    --t-sobre-acento: #ffffff;
+}
+
+/* --- Céu claro (claro) --- */
+[data-paleta="ceu_claro"] {
+    --t-fundo: #f0f9ff;      --t-fundo-rgb: 240,249,255;
+    --t-card: #ffffff;
+    --t-card2: #e0f2fe;
+    --t-card3: #bae6fd;
+    --t-borda: #a5d8f3;
+    --t-texto: #082f49;
+    --t-texto-suave: #3f6c87;
+    --t-overlay-rgb: 8,47,73;
+    --t-acento: #0284c7;     --t-acento-rgb: 2,132,199;
+    --t-acento-claro: #0ea5e9;
+    --t-acento-texto: #0369a1;
+    --t-acento-escuro: #075985;
+    --t-acento-suave: #e0f2fe;
+    --t-sobre-acento: #ffffff;
+}
+
+html[data-paleta="areia_terracota"], html[data-paleta="ceu_claro"] { color-scheme: light; }
+html[data-paleta="preto_vermelho"], html[data-paleta="azul_noite"], html[data-paleta="vinho_rose"], html[data-paleta="floresta"], html[data-paleta="preto_laranja"], html[data-paleta="lavanda_noite"], html[data-paleta="preto_turquesa"] { color-scheme: dark; }

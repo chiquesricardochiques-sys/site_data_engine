@@ -34,8 +34,8 @@
                     </h1>
 
                     <div class="cur-linha">
-                        {{> client/curtir alvo="salao" item=0 salao_id=salao.id curtidas=curtSalao.curtidas nao_curtidas=curtSalao.nao_curtidas meu_voto=curtSalao.meu_voto}}
-                        {{> client/estrelas estrelas=curtSalao.estrelas}}
+                        {{> client/curtir alvo="salao" item=0 salao_id=salao.id curtidas=curtSalao.curtidas nao_curtidas=curtSalao.nao_curtidas meu_voto=curtSalao.meu_voto visivel=curtSalao.visivel pode_votar=curtSalao.pode_votar ve_numeros=curtSalao.ve_numeros}}
+                        {{> client/estrelas estrelas=curtSalao.estrelas visivel=curtSalao.visivel ve_numeros=curtSalao.ve_numeros}}
                     </div>
 
                     {{#if salao.endereco}}
@@ -603,6 +603,27 @@
         {{/if}}
 
     </div>
+
+    {{#if redesLeque}}
+    <button type="button" class="rl-btn" id="rlAbrir" aria-expanded="false" aria-label="Redes sociais e contatos do salão">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.2-2.9-2.8-2.9z"/></svg>
+    </button>
+    <script id="redes-leque-dados" type="application/json">{{{redesLeque}}}</script>
+    <link rel="stylesheet" href="/css/redes-leque.css">
+    <script src="/js/redes-leque.js" defer></script>
+    {{/if}}
+
+    {{#if apresentacaoJson}}
+    <button type="button" class="ap-btn" id="apAbrir" aria-haspopup="dialog" aria-label="Ver a apresentação do salão">
+        <span class="ap-btn-play" aria-hidden="true">&#9654;</span>
+        <span class="ap-btn-txt">Apresentação</span>
+    </button>
+    <script id="apresentacao-dados" type="application/json">{{{apresentacaoJson}}}</script>
+    <link rel="stylesheet" href="/css/apresentacao.css">
+    <script src="/js/apresentacao.js" defer></script>
+    <link rel="stylesheet" href="/css/home-chat.css">
+    <script src="/js/home-chat.js" defer></script>
+    {{/if}}
 
     {{!-- aviso do provador (salão que não é o favorito) --}}
     {{#if provadorEstado}}{{#unless (eq provadorEstado "liberado")}}

@@ -130,6 +130,103 @@ function prepararServicos(lista) {
 }
 
 // ============================================================
+// Apresentação do salão (botão "Apresentação" da home)
+// Só dados que a home já mostra publicamente. Nada de pesos da roleta nem
+// números de curtidas escondidos pelo salão.
+// ============================================================
+
+function urlOuNull(v) {
+    const t = String(v || '').trim();
+    return /^(https?:\/\/|\/)/i.test(t) ? t : null;
+}
+
+// Botão "Redes" em leque: redes do salão + WhatsApp e mapa (sem repetir)
+function montarRedesLeque(info, urlMapa, urlWhatsapp) {
+    const lista = ((info && info.redes) || []).slice(0, 8).map(r => ({
+        chave: String(r.chave || '').replace(/[^a-z_]/g, '').slice(0, 20),
+        icone: /^[a-z0-9 -]{1,40}$/i.test(String(r.icone || '')) ? String(r.icone) : '',
+        rotulo: String(r.rotulo || '').slice(0, 30),
+        url: r.url
+    }));
+    const tem = k => lista.some(r => r.chave === k);
+    if (!tem('whatsapp') && urlWhatsapp) lista.unshift({ chave: 'whatsapp', icone: 'fa-brands fa-whatsapp', rotulo: 'WhatsApp', url: urlWhatsapp });
+    if (!tem('google_maps') && urlMapa) lista.push({ chave: 'google_maps', icone: 'fa-solid fa-location-dot', rotulo: 'Como chegar', url: urlMapa });
+    return lista.slice(0, 8);
+}
+
+function montarApresentacao({ salao, info, imagensSalao, profissionais, servicos, roleta, provadorDisponivel, curtSalao, urlMapa, urlWhatsapp, logado, cliente, proximoAgendamento, provadorEstado }) {
+    if (!salao) return null;
+
+    const texto = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
+    const nota = curtSalao && curtSalao.visivel && curtSalao.ve_numeros && curtSalao.estrelas && curtSalao.estrelas.total > 0
+        ? { media: curtSalao.estrelas.media_fmt, total: curtSalao.estrelas.total }
+        : null;
+
+    // fatias só com o nome (sem pesos). 'nenhum' vira "Tente de novo" para a roda ficar igual à de verdade.
+    const fatias = roleta && roleta.ativa
+        ? (roleta.fatias || []).filter(Boolean).slice(0, 8).map(f => ({
+            nome: f.tipo === 'nenhum' ? 'Tente de novo' : texto(f.nome, 28),
+            premio: f.tipo !== 'nenhum'
+        })).filter(f => f.nome)
+        : [];
+
+    return {
+        salao: {
+            nome: texto(salao.nome, 80),
+            logo: urlOuNull(imagensSalao.logo_url),
+            capa: urlOuNull(imagensSalao.img_salao),
+            endereco: texto(salao.endereco, 120),
+            cidade: texto([salao.cidade, salao.estado].filter(Boolean).join(' - '), 60),
+            descricao: texto(info.descricao || info.sobre, 260),
+            horario: texto(info.horario, 120),
+            nota
+        },
+        fotos: (imagensSalao.imagens || []).slice(0, 6).map(i => ({ url: urlOuNull(i.url), descricao: texto(i.descricao, 80) })).filter(i => i.url),
+        profissionais: (profissionais || []).slice(0, 6).map(p => ({
+            id: Number(p.id) || 0,
+            nome: texto(p.nome, 60), especialidade: texto(p.especialidade, 60), foto: urlOuNull(p.foto_url)
+        })),
+        servicos: (servicos || []).slice(0, 12).map(sv => ({
+            id: Number(sv.servico_id) || 0,
+            nome: texto(sv.nome, 60), descricao: texto(sv.descricao, 140), foto: urlOuNull(sv.imagem),
+            preco: sv.preco_fmt, duracao: sv.duracao_fmt || '',
+            promo: sv.em_promocao ? { de: sv.preco_original_fmt, pct: sv.promo_pct_fmt } : null
+        })),
+        provador: Boolean(provadorDisponivel),
+        provadorEstado: provadorEstado || null,
+
+        // dados do cliente para o modo conversa da home
+        cliente: { logado: Boolean(logado), nome: texto(String((cliente && cliente.nome) || '').trim().split(/\s+/)[0], 40) },
+        proximo: proximoAgendamento ? {
+            profissional: texto(proximoAgendamento.profissional, 60),
+            data: texto(proximoAgendamento.data_fmt, 12),
+            hora: texto(proximoAgendamento.hora, 8),
+            horaFim: texto(proximoAgendamento.hora_fim, 8),
+            status: texto(proximoAgendamento.status_label, 20)
+        } : null,
+        roletaCliente: roleta && roleta.ativa ? {
+            favorito: roleta.favorito === true, logado: roleta.logado === true,
+            meta: Number(roleta.meta) || 0, progresso: Number(roleta.progresso) || 0,
+            pct: Number(roleta.progresso_pct) || 0, giros: Number(roleta.giros) || 0,
+            faltam: Number(roleta.faltam) || 0, podeGirar: roleta.pode_girar === true
+        } : null,
+        roleta: roleta && roleta.ativa ? {
+            meta: roleta.meta, fatias
+        } : null,
+        descontoPrimeiro: roleta && roleta.primeiro ? texto(roleta.primeiro.texto, 80) : '',
+        redes: ((info.redes) || []).slice(0, 8).map(r => ({
+            chave: texto(r.chave, 20).replace(/[^a-z_]/g, ''),
+            icone: /^[a-z0-9 -]{1,40}$/i.test(String(r.icone || '')) ? String(r.icone) : '',
+            rotulo: texto(r.rotulo, 30), url: r.url
+        })),
+        urls: {
+            agendar: URL_AGENDAR, mapa: urlMapa || null, whatsapp: urlWhatsapp || null,
+            roleta: '/client/roleta', provador: '/client/provador', meus: '/client/my-schedules', login: '/login'
+        }
+    };
+}
+
+// ============================================================
 // Preparar imagens do salão
 //
 // banner = saloes.img_salao; se vazio, usa a imagem
@@ -358,9 +455,27 @@ async function home(req, res) {
             logado ? cliente.auth_user_id : null
         );
 
+        const infoSalao = prepararInfoSalao(data.textos);
+        const apresentacao = montarApresentacao({
+            salao, info: infoSalao, imagensSalao, profissionais, servicos, roleta,
+            provadorDisponivel, curtSalao: curtidasUtil.doSalao(resumoCurtidas), urlMapa, urlWhatsapp,
+            logado, cliente, proximoAgendamento,
+            provadorEstado: estadoProvador(provadorDisponivel, logado, req.session?.cliente?.salao_favorito_id, salao?.id || req.session?.salao?.id)
+        });
+
+        const redesLeque = montarRedesLeque(infoSalao, urlMapa, urlWhatsapp);
+
         return res.render('client/home', {
             styleClient: 'homeStyle.css',
             client: true,
+
+            redesLeque: redesLeque.length
+                ? JSON.stringify(redesLeque).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
+                : '',
+
+            apresentacaoJson: apresentacao
+                ? JSON.stringify(apresentacao).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
+                : '',
 
             roleta,
             curtSalao: curtidasUtil.doSalao(resumoCurtidas),
@@ -375,8 +490,8 @@ async function home(req, res) {
             salao,
 
             imagensSalao,
-            profissionais: curtidasUtil.anexar(profissionais, resumoCurtidas?.profissionais, 'id'),
-            servicos: curtidasUtil.anexar(servicos, resumoCurtidas?.servicos, 'servico_id'),
+            profissionais: curtidasUtil.anexar(profissionais, resumoCurtidas?.profissionais, 'id', resumoCurtidas, 'profissional'),
+            servicos: curtidasUtil.anexar(servicos, resumoCurtidas?.servicos, 'servico_id', resumoCurtidas, 'servico'),
 
             proximoAgendamento,
 
