@@ -33,7 +33,13 @@
     function el(tag, classe, texto) { var e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; return e; }
 
     // ---------- aplicar na tela ----------
+    // o salão tem estilo próprio? (paleta dele diferente de "padrao")
+    function salaoPropria() {
+        var o = H.hasAttribute('data-paleta-salao') ? H.getAttribute('data-paleta-salao') : (H.getAttribute('data-paleta') || '');
+        return o !== '' && o !== 'padrao';
+    }
     function aplicarPaleta(chave) {
+        if (salaoPropria()) return;     // não sobrepõe o estilo do salão
         if (chave) {
             if (!H.hasAttribute('data-paleta-salao')) H.setAttribute('data-paleta-salao', H.getAttribute('data-paleta') || '');
             H.setAttribute('data-paleta', chave);
@@ -86,7 +92,10 @@
         var prefs = ler();
 
         // cores
-        var sc = secao('Cores do site', 'Só muda aqui no seu aparelho. O salão continua com as cores dele para os outros clientes.');
+        var propria = salaoPropria();
+        var sc = secao('Cores do site', propria
+            ? 'Este salão tem estilo próprio, então aqui ele mantém as cores dele. Sua escolha vale na busca, no perfil e nos salões com visual padrão.'
+            : 'Só muda aqui no seu aparelho. O salão continua com as cores dele para os outros clientes.');
         var grade = el('div', 'aj-paletas');
         function botaoPaleta(chave, nome, f, c, a, tx) {
             var b = el('button', 'aj-pal'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.chave = chave;

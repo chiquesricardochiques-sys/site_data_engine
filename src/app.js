@@ -20,6 +20,34 @@ const app = express();
 
 
 // ========================================
+// ARQUIVOS ESTÁTICOS (CSS, JS, imagens, fontes)
+// ========================================
+// Ficam ANTES da sessão: assim css/js/imagens não passam pelo arquivo de sessão
+// (antes cada arquivo da página lia e regravava a sessão em disco e a tela podia ficar sem estilo).
+// Os links do layout levam ?v=<versão>; com a versão na URL o navegador guarda por 1 ano
+// e a cada novo deploy a versão muda sozinha. Sem ?v= ele sempre confere se mudou (ETag).
+
+const ASSET_V = String(process.env.ASSET_VERSION || process.env.SOURCE_COMMIT || Date.now()).slice(0, 12);
+app.locals.assetV = ASSET_V;
+
+app.use((req, res, next) => {
+    const p = req.path;
+    if (/\.(css|js|mjs)$/i.test(p)) {
+        res.setHeader('Cache-Control', req.query.v ? 'public, max-age=31536000, immutable' : 'no-cache');
+    } else if (p.startsWith('/vendor/')) {
+        res.setHeader('Cache-Control', 'public, max-age=2592000, immutable');
+    }
+    next();
+});
+
+app.use(
+    express.static(
+        path.join(__dirname, '..', 'public'),
+        { etag: true, lastModified: true, maxAge: '1d', index: false }
+    )
+);
+
+// ========================================
 // SESSÃO
 // ========================================
 
@@ -89,17 +117,6 @@ app.use(express.urlencoded({
 }));
 
 app.use(express.json());
-
-
-// ========================================
-// ARQUIVOS ESTÁTICOS
-// ========================================
-
-app.use(
-    express.static(
-        path.join(__dirname, '..', 'public')
-    )
-);
 
 
 // ========================================

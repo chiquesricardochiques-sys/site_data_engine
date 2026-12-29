@@ -4,39 +4,52 @@
     <meta charset="UTF-8">
     <title>{{header_title}} | Serviços e Informações</title>
     <!-- 🔥 CRITICAL: Meta viewport para mobile -->
-    <script src="/js/ajustes-boot.js"></script>
+    <script src="/js/ajustes-boot.js?v={{assetV}}"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <script>
+    // Se algum CSS/JS falhar na rede, tenta de novo uma vez (evita a tela sem estilo)
+    document.addEventListener('error', function (e) {
+        var t = e.target;
+        if (!t || (t.tagName !== 'LINK' && t.tagName !== 'SCRIPT')) return;
+        var url = t.href || t.src;
+        if (!url || url.indexOf(location.origin) !== 0 || t.getAttribute('data-re')) return;
+        if (t.tagName === 'LINK' && t.rel !== 'stylesheet') return;
+        var n = document.createElement(t.tagName);
+        for (var i = 0; i < t.attributes.length; i++) n.setAttribute(t.attributes[i].name, t.attributes[i].value);
+        n.setAttribute('data-re', '1');
+        var novo = url + (url.indexOf('?') > -1 ? '&' : '?') + 'r=' + Date.now();
+        setTimeout(function () { if (t.tagName === 'LINK') n.href = novo; else n.src = novo; t.parentNode.insertBefore(n, t.nextSibling); }, 700);
+    }, true);
+    </script>
     <meta name="description" content="Meu site oferece informações claras, rápidas e seguras sobre nossos serviços e novidades.">
-    <link rel="stylesheet" href="/css/clientHome.css">
-    <link rel="stylesheet" href="/css/loginStyle.css">
-    <link rel="stylesheet" href="/css/{{styleClient}}">
-    <link rel="stylesheet" href="/css/fabsSalao.css">
-    <link rel="stylesheet" href="/css/curtidas.css">
-    <link rel="stylesheet" href="/css/infoSalao.css">
-    <link rel="stylesheet" href="/css/statusSalao.css">
-    <script src="/js/salaoUi.js" defer></script>
-    <script src="/js/curtidas.js" defer></script>
-    <link rel="stylesheet" href="/css/avaliacao.css">
-    <link rel="stylesheet" href="/css/tema-paleta.css">
-    <link rel="stylesheet" href="/css/ajustes.css">
-    <script src="/js/ajustes.js" defer></script>
+    <link rel="stylesheet" href="/css/clientHome.css?v={{assetV}}">
+    <link rel="stylesheet" href="/css/loginStyle.css?v={{assetV}}">
+    {{#if styleClient}}<link rel="stylesheet" href="/css/{{styleClient}}?v={{assetV}}">{{/if}}
+    <link rel="stylesheet" href="/css/fabsSalao.css?v={{assetV}}">
+    <link rel="stylesheet" href="/css/curtidas.css?v={{assetV}}">
+    <link rel="stylesheet" href="/css/infoSalao.css?v={{assetV}}">
+    <link rel="stylesheet" href="/css/statusSalao.css?v={{assetV}}">
+    <script src="/js/salaoUi.js?v={{assetV}}" defer></script>
+    <script src="/js/curtidas.js?v={{assetV}}" defer></script>
+    <link rel="stylesheet" href="/css/avaliacao.css?v={{assetV}}">
+    <link rel="stylesheet" href="/css/tema-paleta.css?v={{assetV}}">
+    <link rel="stylesheet" href="/css/ajustes.css?v={{assetV}}">
+    <script src="/js/ajustes.js?v={{assetV}}" defer></script>
     {{#if tema}}
-    <link rel="stylesheet" href="/css/tema.css">
+    <link rel="stylesheet" href="/css/tema.css?v={{assetV}}">
     {{#if (eq tema.formato "masculino")}}<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">{{/if}}
     {{#if (eq tema.formato "feminino")}}<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">{{/if}}
-    <script src="/js/tema.js" defer></script>
+    <script src="/js/tema.js?v={{assetV}}" defer></script>
     {{/if}}
-    <script src="/js/tema-efeito.js" defer></script>
-    {{#if clienteLogado}}<script src="/js/avaliacao.js" defer></script>{{/if}}
-    <link rel="stylesheet" href="/css/cssConponentes/footerHeader.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="/js/tema-efeito.js?v={{assetV}}" defer></script>
+    {{#if clienteLogado}}<script src="/js/avaliacao.js?v={{assetV}}" defer></script>{{/if}}
+    <link rel="stylesheet" href="/css/cssConponentes/footerHeader.css?v={{assetV}}">
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css?v=6.5.2">
+    <link rel="preload" href="/vendor/fontawesome/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
 
 </head>
 <body>
